@@ -1,0 +1,14 @@
+{
+  "name": "compound-engineering",
+  "version": "3.28.2",
+  "description": "Brainstorm, plan, debug, review, and compound learnings with AI agents",
+  "author": { "name": "Kieran Klaassen and Trevin Chow" },
+  "repository": "https://github.com/EveryInc/compound-engineering-plugin",
+  "license": "MIT",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Compound Engineering",
+    "shortDescription": "Brainstorm, plan, debug, review, and compound learnings with AI agents",
+    "capabilities": ["Interactive", "Read", "Write"]
+  }
+}

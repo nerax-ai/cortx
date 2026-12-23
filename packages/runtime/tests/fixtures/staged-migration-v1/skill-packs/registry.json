@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 0,
+  "packs": [
+    {
+      "schemaVersion": 0,
+      "id": "review-pack",
+      "name": "Review Pack",
+      "version": "1.0.0",
+      "sourcePath": "/fixture/packs/review-pack",
+      "installedAt": 4,
+      "creatorPrincipalId": "developer-1"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "extends": "../tsconfig.json",
+  "include": [
+    "openapi.ts",
+    "generate-lifecycle-openapi.ts",
+    "lifecycle-api-types.ts",
+    "../packages/core/tests/conformance/lifecycle.test.ts",
+    "../packages/runtime/tests/lifecycle.test.ts",
+    "../packages/runtime/tests/approval.test.ts",
+    "../packages/runtime/tests/sub-agent.test.ts",
+    "../packages/server/tests/lifecycle-http.test.ts"
+  ]
+}

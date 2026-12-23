@@ -1,0 +1,11 @@
+/* Deliberately local to the external mount; never reset the host UI. */
+.fixture-ui-panel {
+  border-left: 4px solid rgb(34, 139, 94);
+  padding: 8px 12px;
+}
+.fixture-ui-panel button {
+  color: rgb(18, 92, 61);
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  padding: 4px 8px;
+}

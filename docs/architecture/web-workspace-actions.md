@@ -1,0 +1,13 @@
+# Web Search and Terminal User Actions
+
+Search opens files through the existing Runtime search index and authorized anchors returned by WorkbenchController. It obtains the target directory and preview before showing the file panel. The panel retains the current directory when mounted; a request for the default root must not overwrite navigation. An external selection is consumed only when its target changes, rather than overwriting manual clicks on every snapshot update. When the target is deleted, the old preview and editing entry point are cleared. The backend still validates paths; search results do not grant additional authorization.
+
+The terminal executes through OperationsController and the restricted process capabilities of the official Workspace Provider. Server operations continue when the panel closes and are recovered from the original operation list after a refresh. Cancellation still uses the existing authorization and process tree cleanup. Platforms without an available restricted runner fail explicitly instead of running without isolation.
+
+Starting, sending input, and submitting a preview use synchronous pending state to prevent duplicate clicks in the same panel. Success clears a draft only if it still corresponds to that submission; an old completion cannot overwrite new input. A failed request shows the error in place and retains the draft; successful background polling cannot erase that submission error. After a session switch or unmount, an old request cannot clear input in the new panel. A failed request alone does not prove the server did not execute it; transport retries remain governed by the existing client command contract.
+
+## Isolated verification
+
+`bun --no-env-file run test:web-workspace-actions` starts the original App, a real Server, the official Workspace Provider, and a test-only directory. It covers file search previews, nested search after closing (with controllable delay), editing the correct target, and clearing a selection after deletion; real restricted process output, draft retention on a 401 error, double-click prevention and retention of a new draft, and operation recovery and cancellation after closing or refreshing. Startup or cleanup failures produce a failed result and a nonzero exit without touching user services.
+
+Conditional file saves remain covered by `test:web-files`, including two-tab conflicts, original text formats, binary rejection, draft protection, and readback after a lost response. Browser tests record the actual platform; a passing macOS Seatbelt test does not establish Linux or Windows execution support.

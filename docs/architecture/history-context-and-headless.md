@@ -1,0 +1,47 @@
+# History, Request Context, and Headless
+
+## Single history and compaction projection
+
+`Cortx.messages` is the uncompressed record of accepted conversation facts. Input, reads, replacement, recovery, and copying all use deep snapshots. `beforeInput` can still rewrite accepted input; Runtime's `user_message` retains the original submission, while `input_submitted` represents the accepted input. Temporary system/messages/request transforms do not write back to history.
+
+The existing checkpoint `state.messages` stores history; the new optional `state.compaction: { through, summary }` records compaction. `through` is an exclusive boundary into the history array, not a session sequence. Each request is derived as `summary + messages.slice(through)` and then receives temporary transforms; no second complete activeMessages is stored.
+
+`handleContextOverflow` now receives active `messages`, original `history`, and the previous `compaction`, and returns `{ action: 'recover', through, summary }` rather than replacement messages. A subsequent summary must handle the previous summary passed to it. The boundary cannot move backwards, go out of bounds, or split a tool call from its result. The summary uses an appropriate message role and is not automatically disguised as user input.
+
+With durableStore configured, `compaction.end` is published only after writing a checkpoint with `kind: 'compaction'` through that store. A failed write does not activate the new projection. Cancellation during the write first restores the previous checkpoint; replacing history removes the old task's authority to write back. The store must guarantee atomic commit for each saveCheckpoint. If disk failure also makes rollback fail, report the error and do not claim the save succeeded. durableStore is optional: in-memory Core can also compact and publish `compaction.end`, which then means only the current in-memory projection is active, not that cross-process recovery or disk commit is established.
+
+Core instances sharing the same store object/session in one process use a short-lived write queue and active execution token: compaction writes and compensation cannot cross a new run commit, and a late terminal from an old run cannot overwrite the checkpoint after a new run starts. The queue and token do not store history; execution releases only its own token when finished. The current run's normal abort terminal can still be saved. Concurrent writes across processes or different store objects require the store/Runtime single-writer constraint.
+
+`replaceMessages`/`clearHistory` clear the compaction projection and invalidate an executing old context; `restoreContext({ messages, compaction })` supports recovery and copying. Runtime's new runs, forks, restart recovery, and host cutover pass the same projection. Optional schema 1 fields keep old checkpoints readable; prefixes already discarded and not saved by old implementations cannot be reconstructed and are not guessed.
+
+Synchronous replace/clear also prevents continue on the same Core instance from reading the checkpoint preceding replacement; a late old-run write cannot remove this barrier. Durable resume can be read again only after the current context successfully commits a checkpoint or `restoreContext` is explicitly called. Synchronous replacement itself does not write to disk, so it does not promise to survive a cross-process restart before a new commit.
+
+FileDurable adds a disk envelope `{ format: 'cortx-file-checkpoint', version: 1, checkpoint }`; the internal SDK logical schema remains 1. New readers, list, and staged migration continue reading old schema 1 JSON. Old readers reject the new envelope, so do not downgrade to an old writer and continue writing the same directory. Only explicit message content branches in history, summary, and pending tool results encode file.data: strings stay unchanged, URL and Uint8Array use version 1 url/bytes tags, and bytes use strict standard base64. Tool-result content may recursively contain files, but JSON output, tool input, and metadata do not interpret tags. Unknown envelopes, tag versions, and invalid URL/base64 are rejected. The new format does not silently turn a URL into a base64 string or guess how to repair file data already damaged by an old writer.
+
+## Minimal installation
+
+Core depends only on `AgentLanguageClient = Pick<EndpointLanguageClient, 'stream'>`; a real Synax LanguageClient needs no adapter. The Core package does not depend on the `@synax-ai/core` implementation or install Cortx Runtime, Server, Web, TUI, React, or terminal UI. SDK and necessary shared Nerax dependencies remain. Resource resolution, permissions, and Effect cleanup can still be composed on demand in existing Runtime modules, without a new product package or second host.
+
+See `examples/headless-diagnostic.ts`: inject language and explicitly register only a tool that reads the runtime version, with no ProjectDomain, network, workspace database, or marketplace. `bun --no-env-file run test:headless` reuses release packaging scripts: independent installation of real tarballs, no source aliases, strict declaration consumption, multiple turns with a read-only tool, cancellation, compaction checkpoint recovery, installation closure, and inspection of the actual bundle import graph. This command requires the pinned adjacent Nerax, Synax, and Cortx versions to be built first.
+
+## Runtime and Client fact boundaries
+
+- Model `finish` ends only one model response; tool or model requests may follow.
+- Core `done/error` commits terminal content; external tools and Effect cleanup may still be running. RuntimeRunCoordinator retains run ownership and the admission barrier and publishes idle only at cleanup settlement.
+- Waiting for a user/approval is expressed by pendingInteraction and the corresponding run projection, not inferred from the last text segment.
+- A Runtime-driven AgentStore continues to honor an accepted busy projection after receiving terminal content, clearing busy only on an explicit non-running projection. Event consumers of standalone Core retain their existing usage.
+- Provider reasoning is passed through unchanged, without inventing thinking from tool logs or preset text; terminal content remains in the completed turn.
+
+Pure configuration/input validation functions live in `runtime-config.ts`; history pagination and recovery live in `event-journal/history.ts`. Run admission/settlement remains the responsibility of RuntimeRunCoordinator. The composition root connects existing responsibilities without a new manager or state center.
+
+## Three cursors and public changes
+
+Session sequence is the pagination/recovery position for persisted events; run streamOffset deduplicates ephemeral text/thinking/progress increments; AggregateCommitLog cursor marks cross-aggregate summary positions. They are not interchangeable. Expired history explicitly returns resetRequired; promptHistory must not synthesize a prefix discarded by retention policy into new durable events.
+
+Required `afterSequence` on an ephemeral frame captures the `nextEventSequence` already present when the frame was produced. It references an existing persisted sequence without another counter or journal. SessionController keeps in-memory run/offset watermarks only for the current active Session; it must consume the referenced persisted facts before consuming a frame. Thus frames for a future run or the next model turn of the same run cannot pass an as-yet-unreceived `turn_start` immediately after `user_message`. When history already contains subsequent complete text/thinking or turn boundaries, old body deltas are no longer appended.
+
+Duplicate or older offsets, old runs, and different incarnations are discarded. Parent done/error closes the parent body, but an existing still-running background child can receive agent_progress by toolCallId. After child completion/failure, reject its late progress and do not reopen the parent body. Reconnecting retains watermarks and invalidates callbacks from the old connection; switching Session or incarnation obtains a new baseline and rebuilds watermarks.
+
+Discard frames immediately when afterSequence is missing/invalid or prerequisite facts are below the retention window and cannot be proven; 0 means only an empty baseline. Buffer at most 256 frames for the current Session when prerequisite facts have not yet arrived and release them by run/offset once the facts arrive. References that remain unknown do not cause fabricated history and are cleared on switching or closing. On overflow discard additional ephemeral frames and display a degradation notice. Complete persisted text/thinking from a successful stream can correct the body; failures or cancellation may not commit a complete body, so discarded partials are not guaranteed recoverable. Replay consumes only persisted facts; ephemeral frames are not written to history or replayed across restarts. This guarantee belongs to the existing Session projection controller and does not mean all Remote consumers have completed the same migration.
+
+The public `RuntimeSessionRegistry` constructor now requires `feed`; `maxChanges` and the standalone session-feed fallback are removed. The existing AggregateCommitLog owns the retention window, opaque cursor, subscription replay, and reset. Runtime is wired to that implementation; direct constructors must migrate. There is no second production cursor or permanent compatibility protocol.

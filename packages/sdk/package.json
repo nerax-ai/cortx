@@ -1,0 +1,64 @@
+{
+  "license": "MIT",
+  "name": "@cortx/sdk",
+  "version": "0.2.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    "./ui": {
+      "types": "./dist/ui.d.ts",
+      "import": "./dist/ui.js"
+    },
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./envelopes": {
+      "types": "./dist/envelopes/index.d.ts",
+      "import": "./dist/envelopes/index.js"
+    },
+    "./changes": {
+      "types": "./dist/changes.d.ts",
+      "import": "./dist/changes.js"
+    },
+    "./browser": {
+      "types": "./dist/browser.d.ts",
+      "import": "./dist/browser.js"
+    },
+    "./operations": {
+      "types": "./dist/operations.d.ts",
+      "import": "./dist/operations.js"
+    },
+    "./orchestration": {
+      "types": "./dist/orchestration.d.ts",
+      "import": "./dist/orchestration.js"
+    },
+    "./agents": {
+      "types": "./dist/agents.d.ts",
+      "import": "./dist/agents.js"
+    },
+    "./admin": {
+      "types": "./dist/admin.d.ts",
+      "import": "./dist/admin.js"
+    }
+  },
+  "scripts": {
+    "build": "rm -rf dist tsconfig.tsbuildinfo && tsc",
+    "dev": "tsc --watch",
+    "lint": "tsc --noEmit",
+    "type-test": "tsc --project tsconfig.type-test.json",
+    "clean": "rm -rf dist"
+  },
+  "devDependencies": {
+    "@synax-ai/core": "^0.2.0"
+  },
+  "dependencies": {
+    "@nerax-ai/logger": "^0.2.0",
+    "@nerax-ai/plugin": "^0.2.0",
+    "@synax-ai/sdk": "^0.2.0"
+  }
+}

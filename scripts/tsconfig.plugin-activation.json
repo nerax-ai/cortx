@@ -1,0 +1,9 @@
+{
+  "extends": "../tsconfig.json",
+  "include": [
+    "../packages/runtime/tests/plugin-activation.test.ts",
+    "../packages/runtime/tests/mcp-activation.test.ts",
+    "../packages/core/tests/conformance/activation-boundaries.test.ts",
+    "../packages/server/tests/plugin-activation-http.test.ts"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 0,
+  "sequence": 1,
+  "timestamp": 3,
+  "sessionId": "session-1",
+  "runId": 1,
+  "event": { "type": "text", "content": "fixture event" }
+}

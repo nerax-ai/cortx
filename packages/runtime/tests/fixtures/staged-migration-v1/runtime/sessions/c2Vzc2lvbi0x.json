@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 0,
+  "id": "session-1",
+  "creatorPrincipalId": "developer-1",
+  "createdAt": 2,
+  "lastActivityAt": 3,
+  "workingDirectory": "/fixture/project",
+  "model": "fixture-model",
+  "toolMode": "@cortx-ai/workspace-tools/all",
+  "approvalMode": "interactive",
+  "capabilities": { "skills": true, "subAgents": true, "approval": true },
+  "skillPacks": ["review-pack"],
+  "runId": 1,
+  "nextEventSequence": 1,
+  "runtimeIncarnation": "fixture-runtime",
+  "runPhase": "idle",
+  "sessionHealth": "healthy",
+  "resumable": true,
+  "queuedInputs": [],
+  "metadata": { "projectId": "project-1", "taskId": "task-1" }
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "generation": 1,
+  "artifacts": [
+    {
+      "artifact": {
+        "schemaVersion": 1,
+        "artifactId": "artifact-1",
+        "projectId": "project-1",
+        "taskId": "task-1",
+        "name": "report.txt",
+        "mediaType": "text/plain",
+        "size": 7,
+        "revision": 1,
+        "state": "available",
+        "createdAt": 3,
+        "updatedAt": 3,
+        "source": { "projectId": "project-1", "taskId": "task-1", "sessionId": "session-1" },
+        "renderer": { "kind": "text", "trust": "untrusted", "lineNavigation": true },
+        "trust": "untrusted"
+      },
+      "ownerPrincipalId": "developer-1",
+      "profileId": "profile-1",
+      "contentBase64": "cmVwb3J0Cg=="
+    }
+  ]
+}

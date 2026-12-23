@@ -1,0 +1,38 @@
+{
+  "license": "MIT",
+  "name": "@cortx/runtime",
+  "version": "0.2.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "rm -rf dist tsconfig.tsbuildinfo && tsc",
+    "dev": "tsc --watch",
+    "lint": "tsc --noEmit",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.29.0",
+    "ajv": "8.20.0",
+    "@cortx/core": "workspace:*",
+    "@cortx/sdk": "workspace:*",
+    "@nerax-ai/logger": "^0.2.0",
+    "@nerax-ai/plugin": "^0.2.0",
+    "@synax-ai/core": "^0.2.0",
+    "@synax-ai/sdk": "^0.2.0",
+    "yaml": "2.8.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "bun-types": "^1.3.9"
+  }
+}

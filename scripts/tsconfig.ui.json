@@ -1,0 +1,16 @@
+{
+  "extends": "../tsconfig.json",
+  "include": [
+    "generate-ui-openapi.ts",
+    "ui-api-types.ts",
+    "../packages/client/tests/web-extension.test.ts",
+    "../packages/client/tests/session-receipts.test.ts",
+    "../packages/core/tests/interaction.test.ts",
+    "../packages/runtime/tests/ui-interaction.test.ts",
+    "../packages/server/tests/ui-host-http.test.ts",
+    "../packages/server/tests/web-asset-assembly.test.ts",
+    "../packages/server/tests/ui-openapi.test.ts",
+    "../packages/server/tests/ui-browser-fixture.ts",
+    "../packages/server/tests/recovery-browser-fixture.test.ts"
+  ]
+}

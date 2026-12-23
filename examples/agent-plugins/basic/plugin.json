@@ -1,0 +1,5 @@
+{
+  "name": "basic",
+  "version": "0.1.0",
+  "description": "A minimal declarative Plugin with a review Skill and Markdown Agent."
+}
