@@ -1,4 +1,4 @@
-import type { AgentCatalogEntry, AgentPluginCatalogEntry } from '@cortx/sdk';
+import type { AgentCatalogEntry, AgentPluginCatalogEntry } from '@cortx-ai/sdk';
 import type { InstalledAgentPlugin } from './agent-plugin-registry.js';
 
 export function projectAgentPlugin(entry: InstalledAgentPlugin): AgentPluginCatalogEntry {

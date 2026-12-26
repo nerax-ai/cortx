@@ -11,7 +11,7 @@ import {
   type ChangesDomainService,
   type ProcessDomainService,
   type WorkbenchDomainService,
-} from '@cortx/runtime';
+} from '@cortx-ai/runtime';
 import { mkdir, mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -116,7 +116,7 @@ describe('U10 orchestration Server routes', () => {
     expect(await response.json()).toMatchObject({ error: { code: 'forbidden' } });
   });
 
-  test('runs the real @cortx/client and Web HTTP adapter through Server into file-independent Runtime authority', async () => {
+  test('runs the real @cortx-ai/client and Web HTTP adapter through Server into file-independent Runtime authority', async () => {
     const controller = new OrchestrationController({
       transport: new HttpProductTransport({
         apiKey: 'human-key',

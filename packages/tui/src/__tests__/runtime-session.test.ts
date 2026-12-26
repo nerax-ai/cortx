@@ -2,13 +2,13 @@ import { afterEach, beforeEach, describe, expect, test } from 'bun:test';
 import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import type { AgentEvent } from '@cortx/sdk';
-import { CortxRuntime } from '@cortx/runtime';
+import type { AgentEvent } from '@cortx-ai/sdk';
+import { CortxRuntime } from '@cortx-ai/runtime';
 import type { LanguageClient } from '@synax-ai/core';
 import type { LanguageStreamPart } from '@synax-ai/sdk';
 import { RemoteRuntimeClient } from '../remote-client.js';
 import { createLocalRuntimeSession, createRemoteRuntimeSession } from '../runtime-session.js';
-import { pendingQuestionRequest } from '@cortx/client';
+import { pendingQuestionRequest } from '@cortx-ai/client';
 import { processEvent } from '../renderer.js';
 import { TuiStore } from '../store.js';
 

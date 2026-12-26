@@ -13,7 +13,7 @@ import {
   type CandidateLoader,
   type PluginSourceAdapter,
 } from '@nerax-ai/plugin';
-import type { PortableAdminInventoryItem } from '@cortx/sdk';
+import type { PortableAdminInventoryItem } from '@cortx-ai/sdk';
 import {
   AdminDomainError,
   RestrictedPluginExecutionBoundary,

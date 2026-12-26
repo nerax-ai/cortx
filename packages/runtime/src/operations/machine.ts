@@ -4,7 +4,7 @@ import {
   type PortableOperationEnvelope,
   type PortableOperationKindDescriptor,
   type PortableResourceReference,
-} from '@cortx/sdk';
+} from '@cortx-ai/sdk';
 
 export type OperationTransitionErrorCode =
   'descriptor_mismatch' | 'revision_conflict' | 'unsupported_control' | 'invalid_state';

@@ -1,5 +1,5 @@
-import { snapshotAgentData } from '@cortx/sdk';
-import type { AgentLanguageClient as LanguageClient } from '@cortx/sdk';
+import { snapshotAgentData } from '@cortx-ai/sdk';
+import type { AgentLanguageClient as LanguageClient } from '@cortx-ai/sdk';
 import type { LanguageTokenUsage } from '@synax-ai/sdk';
 import {
   createEmptyAgentRuntimeExtensions,
@@ -11,7 +11,7 @@ import {
   type AgentRuntimeExtensions,
   type LanguageMessage,
   type LanguageToolCallContent,
-} from '@cortx/sdk';
+} from '@cortx-ai/sdk';
 import type { CortxConfig, AgentController, AgentEvent } from './types.js';
 import { AgentLoopController } from './types.js';
 import { isToolCallContent } from './message-helpers.js';
@@ -82,7 +82,7 @@ async function* runAgentLoop(opts: AgentLoopOptions, abortController: AbortContr
     inputMessages.push(...snapshotAgentData(opts.resumeCheckpoint.state.messages));
   }
   const messages = inputMessages;
-  const pendingToolResults: import('@cortx/sdk').LanguageToolResultContent[] =
+  const pendingToolResults: import('@cortx-ai/sdk').LanguageToolResultContent[] =
     snapshotAgentData(opts.resumeCheckpoint?.state.pendingToolResults ?? []);
   const allTools = [...tools, ...extensions.tools];
   const toolNames = new Set<string>();

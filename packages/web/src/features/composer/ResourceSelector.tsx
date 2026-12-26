@@ -1,7 +1,7 @@
 import { useTranslation, useLocale, formatNumber } from '../../locales/locale';
 import { useEffect, useRef, useState } from 'react';
 import { Popover } from '@base-ui-components/react/popover';
-import type { WebAgentInfo, WebAgentPluginInfo } from '@cortx/client';
+import type { WebAgentInfo, WebAgentPluginInfo } from '@cortx-ai/client';
 import { CapabilitiesIcon } from '../../components/Icons';
 import { surface } from '../../design';
 

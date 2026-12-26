@@ -1,5 +1,5 @@
 import { Component, useSyncExternalStore, type ReactNode } from 'react';
-import type { AgentEvent } from '@cortx/sdk';
+import type { AgentEvent } from '@cortx-ai/sdk';
 import type { TuiRegistry } from '../tui-registry.js';
 
 const emptySubscribe = () => () => {};

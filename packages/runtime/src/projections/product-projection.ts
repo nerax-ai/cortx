@@ -2,7 +2,7 @@ import type {
   PortableActorEnvelope,
   PortableProject,
   PortableProjectSession,
-} from '@cortx/sdk';
+} from '@cortx-ai/sdk';
 import type { ProductDomainService } from '../product-sessions/service.js';
 import type { SessionSummaryProjection } from '../sessions/session-registry.js';
 

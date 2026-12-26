@@ -7,14 +7,14 @@ import {
   type PortableAdminInventoryItem,
   type PortableAdminScope,
   type PortableJsonValue,
-} from '@cortx/sdk';
+} from '@cortx-ai/sdk';
 import type {
   AdminCatalogProjection,
   InstalledAgentPlugin,
   RuntimeApprovalMode,
   PluginConnectionInfo,
-} from '@cortx/runtime';
-import { isSensitiveAdminFieldName, projectAgentPlugin } from '@cortx/runtime';
+} from '@cortx-ai/runtime';
+import { isSensitiveAdminFieldName, projectAgentPlugin } from '@cortx-ai/runtime';
 import type { PluginAdminGrant } from '@synax-ai/sdk';
 
 export interface ServerAdminCatalogModel {

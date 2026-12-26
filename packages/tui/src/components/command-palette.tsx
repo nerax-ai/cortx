@@ -8,7 +8,7 @@ import { commandDescription } from '../plugins/command-plugin.js';
  */
 
 import { Box, Text } from 'ink';
-import type { RuntimeCommand } from '@cortx/sdk';
+import type { RuntimeCommand } from '@cortx-ai/sdk';
 import type { SkillItem } from '../plugins/skill-plugin.js';
 
 // ---------------------------------------------------------------------------

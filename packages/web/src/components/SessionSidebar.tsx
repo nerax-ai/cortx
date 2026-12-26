@@ -1,7 +1,7 @@
 import { useLocale, useTranslation } from '../locales/locale';
 import { useMemo, useState } from 'react';
-import type { PortableProject, PortableProjectSession } from '@cortx/sdk';
-import type { WebRuntimeSessionInfo, WebWorkspaceDirectoryListing } from '@cortx/client';
+import type { PortableProject, PortableProjectSession } from '@cortx-ai/sdk';
+import type { WebRuntimeSessionInfo, WebWorkspaceDirectoryListing } from '@cortx-ai/client';
 import type { ProductNavigation } from '../app/ProductShell';
 import { compactPath, sessionDisplayTitle, surface } from '../design';
 import { ActivityIcon, ChevronIcon, ComposeIcon, CortxMark, CapabilitiesIcon, FolderIcon, PlusIcon, SearchIcon, SettingsIcon } from './Icons';

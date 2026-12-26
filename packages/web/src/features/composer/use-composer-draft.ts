@@ -1,6 +1,6 @@
 import { useTranslation } from '../../locales/locale';
 import { useLayoutEffect, useReducer, useRef } from 'react';
-import type { WebAgentInfo } from '@cortx/client';
+import type { WebAgentInfo } from '@cortx-ai/client';
 import { formatComposerSubmission, prepareComposerAttachments, type ComposerAttachment, type ComposerAttachmentCapabilities } from './attachments';
 
 interface Draft {

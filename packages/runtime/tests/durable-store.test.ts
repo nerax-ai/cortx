@@ -4,7 +4,7 @@ import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { mkdtemp } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { AGENT_RUN_CHECKPOINT_SCHEMA_VERSION, type AgentRunCheckpoint } from '@cortx/sdk';
+import { AGENT_RUN_CHECKPOINT_SCHEMA_VERSION, type AgentRunCheckpoint } from '@cortx-ai/sdk';
 import { parseAgentRunCheckpoint } from '../src/durable/migrations';
 import { serializeCheckpointFile } from '../src/durable/checkpoint-file';
 import {

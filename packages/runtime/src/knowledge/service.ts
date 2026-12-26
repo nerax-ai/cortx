@@ -3,7 +3,7 @@ import {
   type PortableKnowledgeSection,
   type PortableProjectKnowledge,
   type WorkspaceRequestContext,
-} from '@cortx/sdk';
+} from '@cortx-ai/sdk';
 import type { WorkspaceCapabilityRuntime } from '../workspaces/runtime.js';
 
 const MAX_SECTION_CHARS = 24_000;

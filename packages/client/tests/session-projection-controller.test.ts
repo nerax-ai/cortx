@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import type { PortableProjectSession, PortableQueryEnvelope } from '@cortx/sdk';
+import type { PortableProjectSession, PortableQueryEnvelope } from '@cortx-ai/sdk';
 import {
   SessionProjectionController,
   type PortableStreamHandlers,
@@ -8,7 +8,7 @@ import {
   type SessionProjectionBaseline,
 } from '../src/index';
 
-describe('@cortx/client SessionProjectionController', () => {
+describe('@cortx-ai/client SessionProjectionController', () => {
   test('loads one Product Session and subscribes using the same Runtime Session identity', async () => {
     const queries: PortableQueryEnvelope[] = [];
     const subscriptions: Array<{ request: Parameters<PortableTransport['subscribe']>[0]; handlers: PortableStreamHandlers }> = [];

@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { readFileSync } from 'node:fs';
-import type { AdminController, AdminControllerSnapshot } from '@cortx/client';
+import type { AdminController, AdminControllerSnapshot } from '@cortx-ai/client';
 import { AdminDiagnostics } from '../src/features/settings/AdminDiagnostics';
 import { adminFirstRun } from '../src/features/settings/admin-surface-state';
 import { SettingsCenter } from '../src/features/settings/SettingsCenter';

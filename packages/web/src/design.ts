@@ -1,5 +1,5 @@
 import { formatDate } from './locales/locale';
-import type { AgentSessionSummary, AgentStatus, TokenUsage, ToolCallEntry } from '@cortx/client';
+import type { AgentSessionSummary, AgentStatus, TokenUsage, ToolCallEntry } from '@cortx-ai/client';
 
 export interface StatusTone {
   label: string;

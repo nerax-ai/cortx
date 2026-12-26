@@ -1,8 +1,8 @@
-import type { Tool } from '@cortx/sdk';
+import type { Tool } from '@cortx-ai/sdk';
 import { RuntimeError } from '../errors.js';
 import type { AgentPlugin, PluginAgentResource, PluginPromptResource } from './agent-plugin.js';
 
-export function parseAgentResourceReference(value: unknown): Pick<import('@cortx/sdk').AgentCatalogEntry, 'plugin' | 'id'> {
+export function parseAgentResourceReference(value: unknown): Pick<import('@cortx-ai/sdk').AgentCatalogEntry, 'plugin' | 'id'> {
   if (!value || typeof value !== 'object' || Array.isArray(value)) throw new RuntimeError('invalid_request', 'agent must be an object');
   const record = value as Record<string, unknown>;
   if (Object.keys(record).some(key => key !== 'plugin' && key !== 'id')) throw new RuntimeError('invalid_request', 'agent accepts only plugin and id');

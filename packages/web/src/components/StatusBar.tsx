@@ -1,5 +1,5 @@
 import { formatNumber, useLocale, useTranslation } from '../locales/locale';
-import type { AgentStatus, TokenUsage, WebRuntimeSessionInfo } from '@cortx/client';
+import type { AgentStatus, TokenUsage, WebRuntimeSessionInfo } from '@cortx-ai/client';
 import { statusTone } from '../design';
 
 interface StatusBarProps {

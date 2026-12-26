@@ -144,7 +144,7 @@ try {
     Object.entries(packedPackages)
       .filter(
         ([name]) =>
-          !name.startsWith('@cortx/') || name === '@cortx/sdk' || name === '@cortx/core' || name === '@cortx/runtime',
+          !name.startsWith('@cortx-ai/') || name === '@cortx-ai/sdk' || name === '@cortx-ai/core' || name === '@cortx-ai/runtime',
       )
       .map(([name, tarball]) => [name, `file:${tarball}`]),
   );
@@ -154,7 +154,7 @@ try {
       name: 'core-package-consumer',
       private: true,
       type: 'module',
-      dependencies: { '@cortx/core': dependencies['@cortx/core'], '@cortx/sdk': dependencies['@cortx/sdk'] },
+      dependencies: { '@cortx-ai/core': dependencies['@cortx-ai/core'], '@cortx-ai/sdk': dependencies['@cortx-ai/sdk'] },
       devDependencies: { typescript: '5.9.3', '@types/node': '25.5.0' },
       overrides: dependencies,
     }),
@@ -170,7 +170,7 @@ try {
     join(consumer, 'smoke.mjs'),
     `
 import assert from 'node:assert/strict';
-import { agentLoop } from '@cortx/core';
+import { agentLoop } from '@cortx-ai/core';
 let executed = 0;
 const language = { async *stream() {
   yield { type: 'tool-input-start', id: 'c', toolName: 'check' };
@@ -233,7 +233,7 @@ console.log('isolated-core-package-ok: schema validation active');
   if (headless.exitCode !== 0) throw new Error(`Headless fixture failed: ${headless.stderr.toString()}`);
   console.log(headless.stdout.toString().trim());
   const forbidden =
-    /^(?:@modelcontextprotocol\/|@cortx\/(?:runtime|server|web|tui)|@synax-ai\/core|react(?:-dom)?|ink|blessed|vite|@xterm\/)/;
+    /^(?:@modelcontextprotocol\/|@cortx-ai\/(?:runtime|server|web|tui)|@synax-ai\/core|react(?:-dom)?|ink|blessed|vite|@xterm\/)/;
   const visited = new Set<string>();
   const installedNames = new Set<string>();
   function inspectInstalled(directory: string): void {
@@ -268,7 +268,7 @@ console.log('isolated-core-package-ok: schema validation active');
     mkdirSync(commandConsumer);
     const overrides = Object.fromEntries(Object.entries(packedPackages).map(([name, tarball]) => [name, `file:${tarball}`]));
     writeFileSync(join(commandConsumer, 'package.json'), JSON.stringify({ name: 'extension-command-consumer', private: true, type: 'module',
-      dependencies: { '@cortx/runtime': overrides['@cortx/runtime'], '@cortx/sdk': overrides['@cortx/sdk'], '@nerax-ai/plugin': overrides['@nerax-ai/plugin'] },
+      dependencies: { '@cortx-ai/runtime': overrides['@cortx-ai/runtime'], '@cortx-ai/sdk': overrides['@cortx-ai/sdk'], '@nerax-ai/plugin': overrides['@nerax-ai/plugin'] },
       devDependencies: { typescript: '5.9.3', '@types/node': '25.5.0' }, overrides }));
     for (const args of [['install', '--ignore-scripts'], ['install', '--frozen-lockfile', '--ignore-scripts']]) {
       const installed = Bun.spawnSync({ cmd: ['bun', '--no-env-file', ...args], cwd: commandConsumer, stdout: 'pipe', stderr: 'pipe' });
@@ -281,7 +281,7 @@ console.log('isolated-core-package-ok: schema validation active');
     const executed = Bun.spawnSync({ cmd: ['bun', '--no-env-file', 'extension-commands.ts'], cwd: commandConsumer, stdout: 'pipe', stderr: 'pipe' });
     if (executed.exitCode !== 0) throw new Error(`Published command execution failed: ${executed.stdout.toString()}${executed.stderr.toString()}`);
     console.log(executed.stdout.toString().trim());
-    for (const name of ['@cortx/tui', '@cortx/server', 'react', 'ink']) {
+    for (const name of ['@cortx-ai/tui', '@cortx-ai/server', 'react', 'ink']) {
       if (existsSync(join(commandConsumer, 'node_modules', name))) throw new Error(`Command consumer installed unexpected UI/server package: ${name}`);
     }
   }
@@ -301,7 +301,7 @@ console.log('isolated-core-package-ok: schema validation active');
       const path = join(temporaryRoot, `${kind}-ui-consumer`); mkdirSync(path);
       const fixture = kind === 'web' ? 'ui-web-author.ts' : 'ui-tui-author.tsx';
       writeFileSync(join(path, 'package.json'), JSON.stringify({ name: `${kind}-ui-consumer`, private: true, type: 'module',
-        dependencies: kind === 'web' ? { '@cortx/client': overrides['@cortx/client'], '@cortx/sdk': overrides['@cortx/sdk'] } : { '@cortx/tui': overrides['@cortx/tui'], react: '19.2.6', ink: '^7.1.0' },
+        dependencies: kind === 'web' ? { '@cortx-ai/client': overrides['@cortx-ai/client'], '@cortx-ai/sdk': overrides['@cortx-ai/sdk'] } : { '@cortx-ai/tui': overrides['@cortx-ai/tui'], react: '19.2.6', ink: '^7.1.0' },
         devDependencies: { typescript: '5.9.3', '@types/node': '25.5.0' }, overrides }));
       for (const args of [['install', '--ignore-scripts'], ['install', '--frozen-lockfile', '--ignore-scripts']]) {
         const installed = Bun.spawnSync({ cmd: ['bun', '--no-env-file', ...args], cwd: path, stdout: 'pipe', stderr: 'pipe' });
@@ -315,7 +315,7 @@ console.log('isolated-core-package-ok: schema validation active');
         if (!built.success) throw new Error(`Published browser UI build failed: ${built.logs.join('\n')}`);
         const graph = JSON.stringify(built.metafile);
         if (/node_modules\/(?:react|ink)|packages\/(?:runtime|server|tui)/.test(graph)) throw new Error('Framework-free Web author leaf imported UI/runtime products');
-        const rootTypes = readFileSync(join(path, 'node_modules/@cortx/client/dist/index.d.ts'), 'utf8');
+        const rootTypes = readFileSync(join(path, 'node_modules/@cortx-ai/client/dist/index.d.ts'), 'utf8');
         if (rootTypes.includes('web-extension')) throw new Error('Client root leaked DOM author leaf');
       } else {
         const loaded = Bun.spawnSync({ cmd: ['bun', '--no-env-file', fixture], cwd: path, stdout: 'pipe', stderr: 'pipe' });
@@ -331,7 +331,7 @@ console.log('isolated-core-package-ok: schema validation active');
     mkdirSync(cliConsumer);
     const overrides = Object.fromEntries(Object.entries(packedPackages).map(([name, tarball]) => [name, `file:${tarball}`]));
     writeFileSync(join(cliConsumer, 'package.json'), JSON.stringify({ name: 'cli-package-consumer', private: true, type: 'module',
-      dependencies: Object.fromEntries(['@cortx/tui', '@cortx/server', '@cortx/runtime', '@cortx/client', '@nerax-ai/plugin'].map(name => [name, overrides[name]])),
+      dependencies: Object.fromEntries(['@cortx-ai/tui', '@cortx-ai/server', '@cortx-ai/runtime', '@cortx-ai/client', '@nerax-ai/plugin'].map(name => [name, overrides[name]])),
       devDependencies: { typescript: '5.9.3', 'bun-types': '1.3.14' }, overrides }));
     const cliEvidence = evidenceDirectory ? join(evidenceDirectory, 'cli-consumer') : join(temporaryRoot, 'cli-evidence');
     mkdirSync(cliEvidence, { recursive: true });

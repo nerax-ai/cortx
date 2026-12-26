@@ -1,6 +1,6 @@
 import { useTranslation } from '../../locales/locale';
-import type { OperationsController } from '@cortx/client';
-import type { PortableProcessOperation } from '@cortx/sdk/operations';
+import type { OperationsController } from '@cortx-ai/client';
+import type { PortableProcessOperation } from '@cortx-ai/sdk/operations';
 import { useState } from 'react';
 
 interface OperationCardProps {

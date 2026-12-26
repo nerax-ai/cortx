@@ -1,6 +1,6 @@
 import { formatNumber, translate, useLocale } from '../locales/locale';
 import { useEffect, useState } from 'react';
-import type { ActivityEntry } from '@cortx/client';
+import type { ActivityEntry } from '@cortx-ai/client';
 import { ActivityIcon } from './Icons';
 
 interface RunProgressProps {

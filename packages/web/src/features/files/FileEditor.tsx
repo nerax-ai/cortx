@@ -1,7 +1,7 @@
 import { useTranslation } from '../../locales/locale';
 import { useEffect, useRef, useState } from 'react';
 import { Dialog } from '@base-ui-components/react/dialog';
-import type { WorkbenchController } from '@cortx/client';
+import type { WorkbenchController } from '@cortx-ai/client';
 import { buttonClass } from './FilesPane';
 import { decodeEditableFile, EditableFileError, preserveLineEndings } from './text-edit';
 

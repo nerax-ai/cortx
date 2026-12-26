@@ -2,7 +2,7 @@ import { afterEach, describe, expect, test } from 'bun:test';
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
-import { AGENT_RUN_CHECKPOINT_SCHEMA_VERSION, type LanguageMessage } from '@cortx/sdk';
+import { AGENT_RUN_CHECKPOINT_SCHEMA_VERSION, type LanguageMessage } from '@cortx-ai/sdk';
 import {
   DurableMigrationError,
   FileDurableRunStore,

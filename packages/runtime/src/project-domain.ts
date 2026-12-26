@@ -31,7 +31,7 @@ import {
   WORKSPACE_PROVIDER_CONTRIBUTION,
   type WorkspaceCapabilityProvider,
   type WorkspaceProviderBoundary,
-} from '@cortx/sdk';
+} from '@cortx-ai/sdk';
 import { CortxHostScope } from './host-scope.js';
 
 export interface ProjectContributionDescriptorView extends ContributionDescriptor<ProjectContributionType> {
@@ -69,7 +69,7 @@ export function createFilesystemProjectDomain(options: FilesystemProjectDomainOp
 }
 
 export interface CreateAgentExtensionsContext {
-  interaction?: { create(owner: string, generation: number, signal: AbortSignal): import('@cortx/sdk').InteractionPort };
+  interaction?: { create(owner: string, generation: number, signal: AbortSignal): import('@cortx-ai/sdk').InteractionPort };
   instanceId: string;
   sessionId?: string;
   runId?: number;
@@ -249,12 +249,12 @@ export class ProjectDomain {
       const value = await lease.invoke(contribution.options ?? {}, hostContext as never);
       if (type === 'agent.tool') {
         // Attribution follows this original lease. It grants no new authority.
-        const tool = value as import('@cortx/sdk').Tool;
+        const tool = value as import('@cortx-ai/sdk').Tool;
         appendAgentRuntimeExtension(extensions, type, { name: tool.name, description: tool.description, inputSchema: tool.inputSchema, sideEffects: tool.sideEffects,
           execute: (input, ctx) => tool.execute(input, ctx),
           contribution: Object.freeze({ owner: lease.canonicalId, generation: lease.generation }) });
       } else if (type === 'agent.eventObserver') {
-        const observer = value as import('@cortx/sdk').AgentEventObserverContribution;
+        const observer = value as import('@cortx-ai/sdk').AgentEventObserverContribution;
         appendAgentRuntimeExtension(extensions, type, {
           signal: observer.signal ? AbortSignal.any([scope.signal, observer.signal]) : scope.signal,
           onAgentEvent: event => observer.onAgentEvent(event),

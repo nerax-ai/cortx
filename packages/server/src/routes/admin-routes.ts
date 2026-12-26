@@ -4,8 +4,8 @@ import {
   PORTABLE_ENVELOPE_PROTOCOL_VERSION,
   type PortableAdminCommand,
   type PortableAdminScope,
-} from '@cortx/sdk';
-import { AdminDomainError, isRuntimeError, type AdminDomainService } from '@cortx/runtime';
+} from '@cortx-ai/sdk';
+import { AdminDomainError, isRuntimeError, type AdminDomainService } from '@cortx-ai/runtime';
 import { readOptionalJson } from '../http.js';
 import { authenticatedActor, readCommandId } from '../middleware/protocol.js';
 

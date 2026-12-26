@@ -5,19 +5,19 @@ import { tmpdir } from 'node:os';
 import { stripVTControlCharacters } from 'node:util';
 import { fileURLToPath } from 'node:url';
 import { MemoryPluginSecretsBackend, createMemoryPluginRuntimeDomain } from '@nerax-ai/plugin';
-import { CortxRuntime, ProjectDomain } from '@cortx/runtime';
-import { createServerRuntime } from '@cortx/server';
+import { CortxRuntime, ProjectDomain } from '@cortx-ai/runtime';
+import { createServerRuntime } from '@cortx-ai/server';
 
 if (process.env.CORTX_CLI_PACKAGED !== undefined && process.env.CORTX_CLI_PACKAGED !== '1') throw new Error('CORTX_CLI_PACKAGED must be 1 or unset');
 const packed = process.env.CORTX_CLI_PACKAGED === '1';
-const packageRoot = packed ? join(import.meta.dir, 'node_modules/@cortx/tui') : resolve(import.meta.dir, '../..');
+const packageRoot = packed ? join(import.meta.dir, 'node_modules/@cortx-ai/tui') : resolve(import.meta.dir, '../..');
 let installedBin: string | undefined;
 if (packed) {
   const consumerRoot = await realpath(import.meta.dir);
   const modulesRoot = join(consumerRoot, 'node_modules');
   if (await realpath(modulesRoot) !== modulesRoot) throw new Error('Packed consumer node_modules must not link to a workspace');
   const modules: Record<string, string> = {};
-  for (const name of ['@cortx/tui', '@cortx/server', '@cortx/runtime', '@cortx/client', '@nerax-ai/plugin']) {
+  for (const name of ['@cortx-ai/tui', '@cortx-ai/server', '@cortx-ai/runtime', '@cortx-ai/client', '@nerax-ai/plugin']) {
     const entry = await realpath(fileURLToPath(import.meta.resolve(name)));
     if (!entry.startsWith(`${modulesRoot}${sep}`) || !/\/dist\/index\.(?:js|mjs)$/.test(entry)) throw new Error(`Packed consumer resolved outside installed dist: ${name}`);
     modules[name] = entry;
@@ -233,4 +233,39 @@ export default { setup(ctx) { ctx.bind({ type: 'provider', id: 'main', factory: 
     }
     await rm(root, { recursive: true, force: true });
   }
+}, 30000);
+
+test('local terminal can reopen the same workspace after exit and interruption', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'cortx-reopen-'));
+  const cli = packed ? [installedBin!] : [process.execPath, '--no-env-file', join(packageRoot, 'dist/cli.js')];
+  try {
+    for (const interrupt of [false, true, false]) {
+      let output = '';
+      const decoder = new TextDecoder();
+      const terminal = new Bun.Terminal({ cols: 110, rows: 36, data(_, bytes) { output += decoder.decode(bytes, { stream: true }); } });
+      const child = Bun.spawn(cli, { cwd: root, terminal, env: {
+        PATH: `${dirname(process.execPath)}:${process.env.PATH}`, HOME: root, TERM: 'xterm-256color', NO_COLOR: '1',
+      } });
+      try {
+        await until(() => stripVTControlCharacters(output).includes('cortx ›') && output.includes('\u001b[?2004h'), 'Expected interactive TUI', () => output);
+        expect(stripVTControlCharacters(output)).toContain('Not configured');
+        expect(stripVTControlCharacters(output)).toContain('cortx.json');
+        if (!interrupt) {
+          terminal.write('say hello');
+          await until(() => stripVTControlCharacters(output).includes('say hello_'), 'Expected input');
+          terminal.write('\r');
+          await until(() => stripVTControlCharacters(output).includes('Message not sent'), 'Expected setup guidance', () => output);
+          expect(output).not.toContain("Group 'default' not found");
+        }
+        if (interrupt) child.kill('SIGKILL');
+        else terminal.write('\u0003');
+        await until(() => child.exitCode !== null || child.signalCode !== null, 'Expected TUI exit', () => output);
+        if (!interrupt) expect(await child.exited).toBe(0);
+      } finally {
+        if (child.exitCode === null && !child.signalCode) child.kill();
+        await child.exited;
+        terminal.close();
+      }
+    }
+  } finally { await rm(root, { recursive: true, force: true }); }
 }, 30000);

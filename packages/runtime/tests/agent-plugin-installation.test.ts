@@ -9,7 +9,7 @@ import { runPluginGit, validateGitSource } from '../src/assets/plugin-snapshot.j
 import { inventoryTransaction } from '../src/assets/plugin-inventory-files.js';
 import { CortxRuntime, FileDurableRunStore } from '../src/index.js';
 import type { LanguageClient } from '@synax-ai/core';
-import type { ToolContext } from '@cortx/sdk';
+import type { ToolContext } from '@cortx-ai/sdk';
 import { pluginPromptResources, pluginPromptSkills } from '../src/assets/plugin-prompts.js';
 import { createSkillTool } from '../src/capabilities/skills/tool.js';
 

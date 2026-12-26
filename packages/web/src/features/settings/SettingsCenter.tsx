@@ -1,12 +1,12 @@
 import { useTranslation } from '../../locales/locale';
-import type { AdminController } from '@cortx/client';
+import type { AdminController } from '@cortx-ai/client';
 import {
   ADMIN_SETTINGS_SECTIONS,
   type PortableAdminInventory,
   type PortableAdminScope,
   type PortableAdminSettingsSection,
-} from '@cortx/sdk/admin';
-import type { PortableJsonValue } from '@cortx/sdk/envelopes';
+} from '@cortx-ai/sdk/admin';
+import type { PortableJsonValue } from '@cortx-ai/sdk/envelopes';
 import { useEffect, useRef, useState } from 'react';
 import { assertAdminActionSucceeded } from '../capabilities/admin-action-result';
 

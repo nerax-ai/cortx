@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
-import { AgentsController } from '@cortx/client';
-import { HttpProductTransport } from '@cortx/client';
+import { AgentsController } from '@cortx-ai/client';
+import { HttpProductTransport } from '@cortx-ai/client';
 
 describe('U11 Agents HTTP projection', () => {
   test('maps Child Session commands and queries to the Server-owned routes', async () => {

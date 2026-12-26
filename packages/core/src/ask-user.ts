@@ -1,5 +1,5 @@
 import type { AgentLoopController } from './types.js';
-import type { AgentEvent } from '@cortx/sdk';
+import type { AgentEvent } from '@cortx-ai/sdk';
 
 /**
  * Creates an askUser callback that uses the controller's Promise-based gate.

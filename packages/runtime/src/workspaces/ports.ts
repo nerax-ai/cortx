@@ -2,7 +2,7 @@ import type {
   WorkspaceCapabilityProvider,
   WorkspaceProviderBoundary,
   WorkspaceTerminalRequest,
-} from '@cortx/sdk';
+} from '@cortx-ai/sdk';
 import type { CortxHostScope } from '../host-scope.js';
 
 export interface RestrictedWorkspaceWorkerPort {

@@ -12,7 +12,7 @@ import {
   type Tool,
   type WorkspaceCapabilityProvider,
   type WorkspaceProviderAdvertisement,
-} from '@cortx/sdk';
+} from '@cortx-ai/sdk';
 import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, isAbsolute, join, relative, resolve } from 'node:path';

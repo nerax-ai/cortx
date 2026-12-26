@@ -7,7 +7,7 @@ import {
   type PortableProductState,
   type PortableProject,
   type PortableProjectSession,
-} from '@cortx/sdk';
+} from '@cortx-ai/sdk';
 import { resolveWorkspace } from '../workspace.js';
 import { SessionCommandQueue } from '../runs/session-command-queue.js';
 import { AggregateCommitLog, type AggregateCommitInput } from '../commit-log/index.js';

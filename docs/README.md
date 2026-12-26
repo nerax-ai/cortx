@@ -28,7 +28,7 @@ The current package boundaries are:
 - `packages/tui`
 - `packages/web`
 
-The target product architecture has seven packages: `core`, `client`, `runtime`, `sdk`, `server`, `tui` and `web`. `@cortx/client` is solely responsible for remote projection and shared frontend types; browser-side Runtime store authority is no longer retained.
+The target product architecture has seven packages: `core`, `client`, `runtime`, `sdk`, `server`, `tui` and `web`. `@cortx-ai/client` is solely responsible for remote projection and shared frontend types; browser-side Runtime store authority is no longer retained.
 
 `packages/code` has been deleted. The concrete workspace tools have moved to the sibling project `../cortx-plugins/workspace-tools`. Plugins provide tools and `runtime.toolProfile`; runtime only mounts them according to session configuration.
 

@@ -1,6 +1,6 @@
 import { describe, test, expect } from 'bun:test';
 import { createUserMessage, replaceMessageContent } from '../src/message-helpers';
-import type { LanguageMessage } from '@cortx/sdk';
+import type { LanguageMessage } from '@cortx-ai/sdk';
 
 describe('message-helpers', () => {
   test('createUserMessage creates a user message with text content', () => {

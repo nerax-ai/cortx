@@ -1,4 +1,4 @@
-import type { AgentDoneUsage, AgentEvent } from '@cortx/sdk';
+import type { AgentDoneUsage, AgentEvent } from '@cortx-ai/sdk';
 import type {
   ActivityEntry,
   AgentSessionSummary,
@@ -391,7 +391,7 @@ export function reduceAgentEvent(
       if (event.request.kind === 'interaction' && event.request.interaction) {
         nextState = { ...state, status: 'awaiting_user', pendingRequests: [
           ...(state.pendingRequests ?? []).filter(request => request.requestId !== event.request.requestId),
-          event.request as import('@cortx/sdk').InteractionRequest,
+          event.request as import('@cortx-ai/sdk').InteractionRequest,
         ] };
         break;
       }

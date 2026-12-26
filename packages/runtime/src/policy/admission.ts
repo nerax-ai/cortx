@@ -5,7 +5,7 @@ import type {
   PortableEffectFact,
   PortableEgressPolicy,
   PortableJsonValue,
-} from '@cortx/sdk';
+} from '@cortx-ai/sdk';
 import { actorHasCapabilities, isAuthenticatedHuman } from '../actors/index.js';
 import { egressPolicyIsSubset, normalizeEgressPolicy } from './egress.js';
 

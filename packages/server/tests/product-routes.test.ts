@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, test } from 'bun:test';
 import { MemoryPluginSecretsBackend, createMemoryPluginRuntimeDomain } from '@nerax-ai/plugin';
-import { MemoryProductDomainRepository, ProductDomainService, ProjectDomain } from '@cortx/runtime';
+import { MemoryProductDomainRepository, ProductDomainService, ProjectDomain } from '@cortx-ai/runtime';
 import { mkdir, mkdtemp, realpath, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';

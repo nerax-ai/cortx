@@ -7,7 +7,7 @@ import {
   type WorkspaceProviderAdvertisement,
   type WorkspaceProviderBoundary,
   type WorkspaceProviderHandshakeDiagnostic,
-} from '@cortx/sdk';
+} from '@cortx-ai/sdk';
 import type { CortxHostScope } from '../host-scope.js';
 import type { ProjectDomain } from '../project-domain.js';
 import { WORKSPACE_TOOLS_PLUGIN_ID } from '../tool-mount.js';

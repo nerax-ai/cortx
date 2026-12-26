@@ -1,4 +1,4 @@
-import type { RuntimeAgentEventEnvelope } from '@cortx/sdk';
+import type { RuntimeAgentEventEnvelope } from '@cortx-ai/sdk';
 import { isRuntimeEnvelope } from './api-client.js';
 
 // A retained page need not start at one, but it must describe one contiguous

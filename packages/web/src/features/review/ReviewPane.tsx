@@ -1,6 +1,6 @@
 import { useTranslation } from '../../locales/locale';
 import { useEffect } from 'react';
-import type { ChangesController, ChangesControllerSnapshot } from '@cortx/client';
+import type { ChangesController, ChangesControllerSnapshot } from '@cortx-ai/client';
 import { ProposalApproval } from './ProposalApproval';
 
 interface ReviewPaneProps {

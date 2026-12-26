@@ -1,6 +1,6 @@
 import { useTranslation } from '../../locales/locale';
 import { useMemo, useState } from 'react';
-import type { PortableChangedFile, PortableDiffLine } from '@cortx/sdk';
+import type { PortableChangedFile, PortableDiffLine } from '@cortx-ai/sdk';
 
 const INITIAL_DIFF_LINES = 160;
 

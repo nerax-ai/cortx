@@ -4,7 +4,7 @@ import type {
   CortxRuntime,
   SessionSummaryChange,
   SessionSummaryProjection,
-} from '@cortx/runtime';
+} from '@cortx-ai/runtime';
 import { mountEventRoutes } from '../src/routes/event-routes';
 
 describe('event routes', () => {

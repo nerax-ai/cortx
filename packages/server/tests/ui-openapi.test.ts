@@ -4,8 +4,8 @@ import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import Ajv2020 from 'ajv/dist/2020.js';
 import { MemoryPluginSecretsBackend, createMemoryPluginRuntimeDomain } from '@nerax-ai/plugin';
-import { ProjectDomain, ProductDomainService, MemoryProductDomainRepository } from '@cortx/runtime';
-import type { AgentLanguageClient, InteractionInput, InteractionResult, Tool } from '@cortx/sdk';
+import { ProjectDomain, ProductDomainService, MemoryProductDomainRepository } from '@cortx-ai/runtime';
+import type { AgentLanguageClient, InteractionInput, InteractionResult, Tool } from '@cortx-ai/sdk';
 import { createServerRuntime } from '../src/server.js';
 import { authorizeWebExtensionAssets } from '../src/web-extension-host.js';
 import { generateUiOpenApi } from '../../../scripts/generate-ui-openapi.js';
@@ -101,7 +101,7 @@ test('real socket directory, command, configure, SSE and immediate activate→se
   try {
     const created = await (await request('/projects', { commandId: 'create-contract', title: 'Contract', workspacePath: root })).json() as { project: { projectId: string } };
     const path = `/projects/${created.project.projectId}/ui`;
-    const directory = await (await request(path)).json() as import('@cortx/sdk').UiDirectory; conforms('Directory', directory);
+    const directory = await (await request(path)).json() as import('@cortx-ai/sdk').UiDirectory; conforms('Directory', directory);
     const binary = await request(directory.extensions[0].assets[0].path); expect(binary.status).toBe(200); expect(await binary.text()).toBe('export function activate() {}');
     const command = { reference: 'contract/command', generation: directory.commands[0].generation, args: '' }; conforms('CommandInput', command);
     conforms('CommandResult', await (await request(`${path}/commands`, command)).json()); expect(calls).toBe(1);

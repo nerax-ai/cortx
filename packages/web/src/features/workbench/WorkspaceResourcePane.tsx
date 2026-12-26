@@ -6,8 +6,8 @@ import type {
   WorkbenchControllerSnapshot,
   OperationsController,
   OperationsControllerSnapshot,
-} from '@cortx/client';
-import type { PortableSearchAnchor } from '@cortx/sdk';
+} from '@cortx-ai/client';
+import type { PortableSearchAnchor } from '@cortx-ai/sdk';
 import type { WorkbenchContribution } from '../../workbench/contribution-registry';
 import { ArtifactsPane } from '../artifacts/ArtifactsPane';
 import { FilesPane } from '../files/FilesPane';

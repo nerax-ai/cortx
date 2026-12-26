@@ -1,4 +1,4 @@
-import { CortxRuntime, type CortxRuntimeOptions } from '@cortx/runtime';
+import { CortxRuntime, type CortxRuntimeOptions } from '@cortx-ai/runtime';
 
 /** Host supplies a language client and an already reviewed, installed/trusted Plugin ID. */
 export async function runInstalledPlugin(input: {

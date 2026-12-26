@@ -1,4 +1,4 @@
-import { RuntimeError, type RuntimeSessionCopyRequest } from '@cortx/runtime';
+import { RuntimeError, type RuntimeSessionCopyRequest } from '@cortx-ai/runtime';
 
 export function readForkPoint(value: unknown): NonNullable<RuntimeSessionCopyRequest['point']> {
   const point = value as Partial<NonNullable<RuntimeSessionCopyRequest['point']>>;

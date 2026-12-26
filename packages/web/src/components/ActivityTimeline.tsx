@@ -1,5 +1,5 @@
 import { useTranslation } from '../locales/locale';
-import type { ActivityEntry } from '@cortx/client';
+import type { ActivityEntry } from '@cortx-ai/client';
 import { ToolCard } from './ToolCard';
 import { SubAgentCard } from './ToolRegion';
 

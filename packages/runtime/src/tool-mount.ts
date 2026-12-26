@@ -1,4 +1,4 @@
-import type { CortxContributionConfig } from '@cortx/sdk';
+import type { CortxContributionConfig } from '@cortx-ai/sdk';
 import { RuntimeError } from './errors.js';
 import type { ProjectDomain } from './project-domain.js';
 import type { WorkspaceToolMode } from './workspace-tool-mode.js';

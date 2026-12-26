@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import type { ChangesController, ChangesControllerSnapshot } from '@cortx/client';
+import type { ChangesController, ChangesControllerSnapshot } from '@cortx-ai/client';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { ChangesView } from '../src/features/changes/ChangesView';
 import { ReviewPane } from '../src/features/review/ReviewPane';

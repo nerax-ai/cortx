@@ -1,7 +1,7 @@
 import { useTranslation } from '../../locales/locale';
 import { useState } from 'react';
 import { usePanelAction } from '../orchestration/use-panel-action';
-import type { OrchestrationController, OrchestrationControllerSnapshot } from '@cortx/client';
+import type { OrchestrationController, OrchestrationControllerSnapshot } from '@cortx-ai/client';
 
 export function TemplateLibrary({ controller, snapshot, projectId, onSessionCreated }: { controller: OrchestrationController; snapshot: OrchestrationControllerSnapshot; projectId: string; onSessionCreated(sessionId: string): void | Promise<void> }) {
   const t = useTranslation();

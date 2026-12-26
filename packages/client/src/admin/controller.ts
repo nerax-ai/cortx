@@ -6,7 +6,7 @@ import {
   type PortableAdminInventory,
   type PortableAdminScope,
   type PortableAdminServerProfile,
-} from '@cortx/sdk/admin';
+} from '@cortx-ai/sdk/admin';
 import {
   PORTABLE_ENVELOPE_PROTOCOL_VERSION,
   type PortableActorReference,
@@ -15,7 +15,7 @@ import {
   type PortableJsonValue,
   type PortableQueryEnvelope,
   type PortableResourceReference,
-} from '@cortx/sdk/envelopes';
+} from '@cortx-ai/sdk/envelopes';
 import type { PortableTransport } from '../transport/index.js';
 import { immutable } from '../shared/immutable.js';
 import { stableJson } from '../shared/stable-json.js';

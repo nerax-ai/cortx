@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test';
 import { renderToStaticMarkup } from 'react-dom/server';
-import type { SessionController } from '@cortx/client';
+import type { SessionController } from '@cortx-ai/client';
 import { AgentPluginManager } from '../src/features/capabilities/AgentPluginManager';
 
 test('resource management exposes every installer operation separately from runtime extensions', () => {

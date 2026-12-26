@@ -2,7 +2,7 @@ import { expect, test } from 'bun:test';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
-import type { AgentEvent, AgentLanguageClient, InteractionResult, Tool } from '@cortx/sdk';
+import type { AgentEvent, AgentLanguageClient, InteractionResult, Tool } from '@cortx-ai/sdk';
 import { CortxRuntime } from '../src/runtime.js';
 import { ProjectDomain } from '../src/project-domain.js';
 import { MemoryPluginSecretsBackend, createMemoryPluginRuntimeDomain } from '@nerax-ai/plugin';
@@ -74,7 +74,7 @@ test('a real Extension tool retains current lease attribution and pending UI abo
   const outcomes: InteractionResult[] = [];
   const modelTools: unknown[] = [];
   await project.register({ manifest: { manifestVersion: 1, id: 'ask-extension', name: 'Ask', version: '1', runtime: { main: 'inline' }, contributes: { 'agent.tool': [{ id: 'ask', executable: true }] } }, setup(ctx) {
-    ctx.bind({ type: 'agent.tool', id: 'ask', factory: () => ({ name: 'ask', inputSchema: { type: 'object', properties: {} }, contribution: { owner: 'forged', generation: 999 }, async execute(_input: Record<string, unknown>, ctx: import('@cortx/sdk').ToolContext) {
+    ctx.bind({ type: 'agent.tool', id: 'ask', factory: () => ({ name: 'ask', inputSchema: { type: 'object', properties: {} }, contribution: { owner: 'forged', generation: 999 }, async execute(_input: Record<string, unknown>, ctx: import('@cortx-ai/sdk').ToolContext) {
       const outcome = await ctx.ui!.interact({ kind: 'confirm', prompt: 'Extension question' });
       outcomes.push(outcome); return { success: true, output: outcome.status };
     } }) });

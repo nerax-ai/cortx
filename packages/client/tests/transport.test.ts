@@ -1,10 +1,10 @@
 import { describe, expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import type { PortableCommandEnvelope, PortableQueryEnvelope } from '@cortx/sdk';
+import type { PortableCommandEnvelope, PortableQueryEnvelope } from '@cortx-ai/sdk';
 import { authenticatedFetch, createHttpConnection, CLIENT_TRANSPORT_PROTOCOL_VERSION, type PortableTransport, type PortableTransportResult } from '../src/index';
 
-describe('@cortx/client transport boundary', () => {
+describe('@cortx-ai/client transport boundary', () => {
   test('a React-free transport can carry portable commands and queries', async () => {
     const calls: string[] = [];
     const transport: PortableTransport = {

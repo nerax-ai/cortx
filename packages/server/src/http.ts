@@ -5,12 +5,12 @@ import {
   PORTABLE_ENVELOPE_PROTOCOL_VERSION,
   type PortableErrorEnvelope,
   type PortableJsonValue,
-} from '@cortx/sdk';
+} from '@cortx-ai/sdk';
 import {
   isRuntimeError,
   RuntimeError,
   type RuntimeCommandOptions,
-} from '@cortx/runtime';
+} from '@cortx-ai/runtime';
 
 export function parseOptionalSequence(value: string | undefined, name: string): number | undefined {
   if (value === undefined) return undefined;

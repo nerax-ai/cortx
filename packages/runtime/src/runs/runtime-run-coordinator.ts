@@ -1,4 +1,4 @@
-import type { AgentEvent } from '@cortx/sdk';
+import type { AgentEvent } from '@cortx-ai/sdk';
 import { RuntimeError, toRuntimeError } from '../errors.js';
 import type { RuntimeHostFactory } from '../host/runtime-host-factory.js';
 import type { CortxHostScope } from '../host-scope.js';

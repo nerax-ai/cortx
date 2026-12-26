@@ -1,4 +1,4 @@
-import type { PortableAdminInventoryItem } from '@cortx/sdk';
+import type { PortableAdminInventoryItem } from '@cortx-ai/sdk';
 import type {
   AnyContributionBinding,
   CandidateLoadContext,

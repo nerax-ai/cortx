@@ -7,7 +7,7 @@ import type {
   PortableChildSessionWork,
   PortableJsonValue,
   PortableSessionLineage,
-} from '@cortx/sdk';
+} from '@cortx-ai/sdk';
 
 export interface ProductCommandInput {
   actor: PortableActorEnvelope;

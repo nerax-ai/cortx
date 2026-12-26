@@ -1,6 +1,12 @@
 {
   "license": "MIT",
-  "name": "@cortx/runtime",
+  "name": "@cortx-ai/runtime",
+  "description": "Project, session and extension hosting for Cortx agents.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nerax-ai/cortx.git",
+    "directory": "packages/runtime"
+  },
   "version": "0.2.0",
   "type": "module",
   "main": "./dist/index.js",
@@ -23,8 +29,8 @@
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.29.0",
     "ajv": "8.20.0",
-    "@cortx/core": "workspace:*",
-    "@cortx/sdk": "workspace:*",
+    "@cortx-ai/core": "workspace:*",
+    "@cortx-ai/sdk": "workspace:*",
     "@nerax-ai/logger": "^0.2.0",
     "@nerax-ai/plugin": "^0.2.0",
     "@synax-ai/core": "^0.2.0",

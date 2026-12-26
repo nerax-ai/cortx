@@ -24,7 +24,7 @@ export type {
   Tool,
   ToolContext,
   ToolResult,
-} from '@cortx/sdk';
+} from '@cortx-ai/sdk';
 export {
   AGENT_EVENT_OBSERVER,
   AGENT_EXTENSION_TYPES,
@@ -36,6 +36,6 @@ export {
   createEmptyAgentRuntimeExtensions,
   defineCortxPlugin,
   mergeAgentRuntimeExtensions,
-} from '@cortx/sdk';
-export type { SkillInfo } from '@cortx/sdk';
+} from '@cortx-ai/sdk';
+export type { SkillInfo } from '@cortx-ai/sdk';
 export { createInteractionPort } from './interaction.js';

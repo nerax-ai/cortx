@@ -2,8 +2,8 @@ import { displayErrorMessage } from './display-error.js';
 import { DisplayLocaleContext, parseLocaleCommand, saveDisplayLocale, translate, type DisplayLocale } from './display-locale.js';
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { Box, Text, useApp } from 'ink';
-import { pendingQuestionRequest, pendingInteractionQuestion } from '@cortx/client';
-import type { PendingQuestion } from '@cortx/client';
+import { pendingQuestionRequest, pendingInteractionQuestion } from '@cortx-ai/client';
+import type { PendingQuestion } from '@cortx-ai/client';
 import type { Logger } from '@nerax-ai/logger';
 import { AppShell } from './components/app-shell.js';
 import { discoverSkillItems, type SkillItem } from './plugins/skill-plugin.js';
@@ -15,6 +15,7 @@ import type { TuiRegistry } from './tui-registry.js';
 
 export interface AppProps {
   host: TuiHost;
+  setupPath?: string;
   initialDisplayLocale?: DisplayLocale;
   logger?: Logger;
 }
@@ -57,7 +58,7 @@ export async function submitInput(value: string, deps: SubmitInputDeps): Promise
   });
 }
 
-export default function App({ host, initialDisplayLocale = 'en' }: AppProps) {
+export default function App({ host, setupPath, initialDisplayLocale = 'en' }: AppProps) {
   const [displayLocale, setDisplayLocale] = useState<DisplayLocale>(initialDisplayLocale);
   const { exit } = useApp();
   const registry = host.registry;
@@ -207,7 +208,13 @@ export default function App({ host, initialDisplayLocale = 'en' }: AppProps) {
       registryStatus: 'ready',
       registryError: null,
       registry,
-      session: { prompt: message => host.sessions.prompt(message, activeSession, running), abort: () => host.sessions.abort(activeSession) },
+      session: { prompt: async message => {
+        if (setupPath) {
+          store.showNotice(translate(displayLocale, 'setup.blocked', { path: setupPath }));
+          return;
+        }
+        await host.sessions.prompt(message, activeSession, running);
+      }, abort: () => host.sessions.abort(activeSession) },
       store: {
         // Only the committed user_message is history. A queued or rejected
         // instruction must never masquerade as an independent prompt.
@@ -215,7 +222,7 @@ export default function App({ host, initialDisplayLocale = 'en' }: AppProps) {
         dispatch: event => { if (host.sessions.current === activeSession) store.dispatch(event); },
       },
     });
-  }, [activeSession, answerFailure, displayLocale, host, registry, store]);
+  }, [activeSession, answerFailure, displayLocale, host, registry, setupPath, store]);
 
   const steer = useCallback((value: string) => {
     Promise.resolve(host.sessions.steer(value, activeSession)).catch((error) => {
@@ -251,6 +258,7 @@ export default function App({ host, initialDisplayLocale = 'en' }: AppProps) {
       store={store}
       registry={registry}
       registryReady
+      setupPath={setupPath}
       model={info.model}
       cwd={info.workingDirectory}
       runtimeMode={activeSession.mode}

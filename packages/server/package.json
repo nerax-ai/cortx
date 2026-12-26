@@ -1,6 +1,12 @@
 {
   "license": "MIT",
-  "name": "@cortx/server",
+  "name": "@cortx-ai/server",
+  "description": "HTTP transport and server runtime for Cortx agents.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nerax-ai/cortx.git",
+    "directory": "packages/server"
+  },
   "version": "0.2.0",
   "type": "module",
   "main": "./dist/index.js",
@@ -26,8 +32,8 @@
     "start": "bun src/bin.ts"
   },
   "dependencies": {
-    "@cortx/runtime": "workspace:*",
-    "@cortx/sdk": "workspace:*",
+    "@cortx-ai/runtime": "workspace:*",
+    "@cortx-ai/sdk": "workspace:*",
     "@nerax-ai/logger": "^0.2.0",
     "@nerax-ai/plugin": "^0.2.0",
     "@nerax-ai/storage": "^0.2.0",

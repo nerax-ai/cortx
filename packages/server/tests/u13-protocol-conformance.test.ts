@@ -7,8 +7,8 @@ import {
   ProductDomainService,
   ProjectDomain,
   createActor,
-} from '@cortx/runtime';
-import type { PortableGoal } from '@cortx/sdk';
+} from '@cortx-ai/runtime';
+import type { PortableGoal } from '@cortx-ai/sdk';
 import { access, mkdir, mkdtemp, readdir, readFile, realpath, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';

@@ -23,7 +23,7 @@ import {
   type PortableJsonValue,
   type PortableOperationEnvelope,
   type PortableOperationKindDescriptor,
-} from '@cortx/sdk';
+} from '@cortx-ai/sdk';
 import { isAuthenticatedHuman, actorHasCapabilities, ACTION_CAPABILITIES } from '../actors/index.js';
 import { ActionProposalService, MemoryActionProposalRepository } from '../proposals/index.js';
 import { AdminDomainError } from './errors.js';

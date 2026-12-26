@@ -22,7 +22,7 @@ import {
   type PortableWorkflowRun,
   type PortableWorkflowStageRun,
   type PortableWorkflowStopReason,
-} from '@cortx/sdk';
+} from '@cortx-ai/sdk';
 import { createActor, isAuthenticatedHuman } from '../actors/actor.js';
 import { AggregateCommitLog, type AggregateCommitInput } from '../commit-log/index.js';
 import { OPERATION_KIND_DESCRIPTORS, createOperation } from '../operations/index.js';

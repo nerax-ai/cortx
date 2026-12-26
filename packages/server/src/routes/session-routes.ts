@@ -7,7 +7,7 @@ import {
   type RuntimeSessionCreateRequest,
   type RuntimeSessionInfo,
   type RuntimeSessionUpdateRequest,
-} from '@cortx/runtime';
+} from '@cortx-ai/runtime';
 import {
   assertOptionalString,
   parseOptionalTimeout,
@@ -225,7 +225,7 @@ export function mountSessionRoutes(app: Hono, deps: SessionRouteDependencies): v
     if ('requestId' in body || 'answer' in body) {
       if ('toolCallId' in body || 'response' in body || 'expectedRequest' in body) throw new RuntimeError('invalid_request', 'Interaction and legacy answer fields cannot be mixed');
       const requestId = requireString(body.requestId, 'requestId');
-      const answer = body.answer as import('@cortx/sdk').InteractionAnswer;
+      const answer = body.answer as import('@cortx-ai/sdk').InteractionAnswer;
       if (!answer || typeof answer !== 'object' ||
           (answer.status !== 'cancelled' && (answer.status !== 'answered' || (typeof answer.value !== 'string' && typeof answer.value !== 'boolean' && answer.value !== null)))) throw new RuntimeError('invalid_request', 'Invalid interaction answer');
       const answered = await runtime.answerInteraction(id, requestId, answer, readRuntimeCommandOptions(c, body));
@@ -239,7 +239,7 @@ export function mountSessionRoutes(app: Hono, deps: SessionRouteDependencies): v
     }
     const answered = await runtime.answer(id, toolCallId, response, {
       ...readRuntimeCommandOptions(c, body),
-      expectedRequest: body.expectedRequest as import('@cortx/runtime').RuntimePendingInteraction,
+      expectedRequest: body.expectedRequest as import('@cortx-ai/runtime').RuntimePendingInteraction,
     });
     if (!answered) {
       throw new RuntimeError('conflict', 'No current pending interaction matches toolCallId', { toolCallId });

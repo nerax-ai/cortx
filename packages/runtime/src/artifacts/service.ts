@@ -4,7 +4,7 @@ import {
   type PortableArtifact,
   type PortableArtifactPreview,
   type PortableSourceReference,
-} from '@cortx/sdk';
+} from '@cortx-ai/sdk';
 import { SessionCommandQueue } from '../runs/session-command-queue.js';
 import { WorkbenchDomainError } from '../workbench/errors.js';
 import { ACTIVE_ARTIFACT_CSP, rendererForMediaType, sanitizeActiveArtifact } from '../workbench/renderers.js';

@@ -1,4 +1,4 @@
-import type { PortableEgressDestination, PortableEgressPolicy } from '@cortx/sdk';
+import type { PortableEgressDestination, PortableEgressPolicy } from '@cortx-ai/sdk';
 
 export function normalizeEgressPolicy(policy: PortableEgressPolicy): PortableEgressPolicy {
   return {

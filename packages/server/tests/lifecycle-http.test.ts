@@ -5,12 +5,12 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
 import { MemoryPluginSecretsBackend, createMemoryPluginRuntimeDomain, definePlugin } from '@nerax-ai/plugin';
-import { CortxRuntime, FileDurableRunStore, ProjectDomain } from '@cortx/runtime';
+import { CortxRuntime, FileDurableRunStore, ProjectDomain } from '@cortx-ai/runtime';
 import {
   AGENT_TOOL,
   AGENT_EVENT_OBSERVER,
   defineContributionBinding,
-} from '@cortx/sdk';
+} from '@cortx-ai/sdk';
 import { createServerRuntime } from '../src/server.js';
 import { generateLifecycleOpenApi, LIFECYCLE_HTTP_OPERATIONS } from '../../../scripts/generate-lifecycle-openapi.js';
 import { generateOpenApi } from '../../../scripts/openapi.js';
@@ -390,7 +390,9 @@ for (const outcome of ['success', 'error', 'abort'] as const) {
         const frame = observed[index];
         const state = controller.store.getState();
         replayFrame!(frame);
-        await Bun.sleep(20);
+        // A duplicate durable packet flushes queued deltas synchronously, before
+        // unrelated session projections can replace the store snapshot.
+        replayFrame!(observed[terminalIndex]);
         expect(controller.store.getState()).toBe(state);
       } else {
         expect(child?.status).toBe('error');

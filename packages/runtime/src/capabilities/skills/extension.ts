@@ -3,7 +3,7 @@ import {
   type AgentRuntimeExtensions,
   type LanguageMessage,
   type SkillInfo,
-} from '@cortx/sdk';
+} from '@cortx-ai/sdk';
 import { parseInvocation, substituteArgs } from './substitute.js';
 import { renderSkillSummary } from './render.js';
 import { createSkillTool } from './tool.js';

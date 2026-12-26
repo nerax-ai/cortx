@@ -17,7 +17,7 @@ import type {
   RuntimeAgentStreamFrameEnvelope,
   SkillInfo,
   Tool,
-} from '@cortx/sdk';
+} from '@cortx-ai/sdk';
 import {
   AGENT_RUN_CHECKPOINT_SCHEMA_VERSION,
   DEFAULT_MODEL_REQUEST_TIMEOUT_MS,
@@ -25,8 +25,8 @@ import {
   DEFAULT_TURN_TIMEOUT_MS,
   noopLogger,
   snapshotAgentData,
-} from '@cortx/sdk';
-import { recoveryCalls } from '@cortx/core';
+} from '@cortx-ai/sdk';
+import { recoveryCalls } from '@cortx-ai/core';
 import { completedBoundary, selectPrefix } from './sessions/fork.js';
 import { recoveredMessages, reviewCheckpoint } from './runs/recovery.js';
 import { RuntimeError } from './errors.js';
@@ -1357,7 +1357,7 @@ export class CortxRuntime {
     );
   }
 
-  answerInteraction(sessionId: string, requestId: string, answer: import('@cortx/sdk').InteractionAnswer, options: RuntimeCommandOptions = {}): Promise<boolean> {
+  answerInteraction(sessionId: string, requestId: string, answer: import('@cortx-ai/sdk').InteractionAnswer, options: RuntimeCommandOptions = {}): Promise<boolean> {
     return this.runSessionCommand(sessionId, 'answer', { requestId, answer }, options, () => {
       const session = this.requireSession(sessionId);
       this.assertSessionMutable(session);

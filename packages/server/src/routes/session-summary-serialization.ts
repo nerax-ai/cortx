@@ -1,4 +1,4 @@
-import type { SessionSummaryProjection } from '@cortx/runtime';
+import type { SessionSummaryProjection } from '@cortx-ai/runtime';
 
 export function publicSessionSummary(
   summary: SessionSummaryProjection,

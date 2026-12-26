@@ -1,4 +1,4 @@
-import type { AgentRunCheckpoint } from '@cortx/sdk';
+import type { AgentRunCheckpoint } from '@cortx-ai/sdk';
 import { isToolCallContent } from './message-helpers.js';
 
 export interface RecoveryCall {

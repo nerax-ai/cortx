@@ -1,7 +1,7 @@
 import type { LanguageClient } from '@synax-ai/core';
-import type { AgentEvent, AgentRuntimeExtensions, LanguageMessage, Logger, Tool, ToolResult } from '@cortx/sdk';
-import { formatToolSummary } from '@cortx/sdk';
-import { AgentLoopController, agentLoop, observeAgentEvent, withAbortSignal } from '@cortx/core';
+import type { AgentEvent, AgentRuntimeExtensions, LanguageMessage, Logger, Tool, ToolResult } from '@cortx-ai/sdk';
+import { formatToolSummary } from '@cortx-ai/sdk';
+import { AgentLoopController, agentLoop, observeAgentEvent, withAbortSignal } from '@cortx-ai/core';
 import type { SubAgentSession, SubAgentSessionStore } from './session-store.js';
 
 export interface SubAgentToolOptions {
@@ -13,7 +13,7 @@ export interface SubAgentToolOptions {
     maxTokens?: number;
   };
   maxOutputTokens?: number;
-  limits?: import('@cortx/sdk').AgentRunLimits;
+  limits?: import('@cortx-ai/sdk').AgentRunLimits;
   getTools(): Tool[];
   getExtensions(): AgentRuntimeExtensions;
   createChildHost?(input: {
@@ -169,7 +169,7 @@ export function createSubAgentTool(options: SubAgentToolOptions): Tool {
       const inheritedExtensions = childHost?.extensions ?? options.getExtensions();
       let childDeadline: number | undefined;
       const childExtensions = { ...inheritedExtensions, lifecycle: [...inheritedExtensions.lifecycle, {
-        beforeModelRequest(context: import('@cortx/sdk').AgentModelRequestInput) {
+        beforeModelRequest(context: import('@cortx-ai/sdk').AgentModelRequestInput) {
           childDeadline = context.deadline;
           return { action: 'allow' as const };
         },

@@ -1,5 +1,5 @@
-import type { ProductController, AdminController, AdminControllerSnapshot, WebRuntimeSessionInfo, WorkbenchController } from '@cortx/client';
-import type { PortableProject, PortableProjectSession, PortableSearchAnchor } from '@cortx/sdk';
+import type { ProductController, AdminController, AdminControllerSnapshot, WebRuntimeSessionInfo, WorkbenchController } from '@cortx-ai/client';
+import type { PortableProject, PortableProjectSession, PortableSearchAnchor } from '@cortx-ai/sdk';
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { ActivityIcon, CapabilitiesIcon, CortxMark, SearchIcon, SettingsIcon } from '../components/Icons';
 import { HomeScreen } from '../features/home/HomeScreen';
@@ -37,8 +37,8 @@ export interface ProductShellProps {
   onRenameSession(session: PortableProjectSession, title: string): PortableProjectSession | void | Promise<PortableProjectSession | void>;
   onSetSessionPinned(session: PortableProjectSession, pinned: boolean): PortableProjectSession | void | Promise<PortableProjectSession | void>;
   onDuplicateSession(session: PortableProjectSession, title: string): PortableProjectSession | void | Promise<PortableProjectSession | void>;
-  loadForks?(sessionId: string): Promise<import('@cortx/client').ForkPreview[]>;
-  onForkSession(session: PortableProjectSession, title: string, point?: import('@cortx/client').ForkPoint): PortableProjectSession | void | Promise<PortableProjectSession | void>;
+  loadForks?(sessionId: string): Promise<import('@cortx-ai/client').ForkPreview[]>;
+  onForkSession(session: PortableProjectSession, title: string, point?: import('@cortx-ai/client').ForkPoint): PortableProjectSession | void | Promise<PortableProjectSession | void>;
   onArchiveSession(session: PortableProjectSession): PortableProjectSession | void | Promise<PortableProjectSession | void>;
   onRestoreSession(session: PortableProjectSession): PortableProjectSession | void | Promise<PortableProjectSession | void>;
   onTrashSession(session: PortableProjectSession, processPolicy: 'cancel' | 'detach'): PortableProjectSession | void | Promise<PortableProjectSession | void>;

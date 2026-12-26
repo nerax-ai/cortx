@@ -5,7 +5,7 @@ import {
   type PortableCommandEnvelope,
   type PortableJsonValue,
   type PortableProjectSession,
-} from '@cortx/sdk';
+} from '@cortx-ai/sdk';
 import type { ChildAgentDomainService } from './service.js';
 
 export class ChildAgentActionAdapter {

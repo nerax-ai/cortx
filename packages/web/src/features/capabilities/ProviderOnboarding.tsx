@@ -1,6 +1,6 @@
 import { useTranslation } from '../../locales/locale';
-import type { AdminController } from '@cortx/client';
-import type { PortableJsonValue } from '@cortx/sdk/envelopes';
+import type { AdminController } from '@cortx-ai/client';
+import type { PortableJsonValue } from '@cortx-ai/sdk/envelopes';
 import { useEffect, useRef, useState } from 'react';
 import { assertAdminActionSucceeded } from './admin-action-result';
 

@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import type { AgentLanguageClient } from '@cortx/sdk';
+import type { AgentLanguageClient } from '@cortx-ai/sdk';
 import type { LanguageStreamPart } from '@synax-ai/sdk';
 import {
   Cortx,

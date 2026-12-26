@@ -8,7 +8,7 @@ import {
   MemoryPluginSecretsBackend,
   type ManagerMutationResult,
 } from '@nerax-ai/plugin';
-import * as sdk from '@cortx/sdk';
+import * as sdk from '@cortx-ai/sdk';
 import { CortxHostScope } from '../src/host-scope.js';
 import { ProjectDomain } from '../src/project-domain.js';
 

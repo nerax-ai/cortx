@@ -53,20 +53,20 @@
       },
     },
     "packages/client": {
-      "name": "@cortx/client",
+      "name": "@cortx-ai/client",
       "version": "0.2.0",
       "dependencies": {
-        "@cortx/sdk": "workspace:*",
+        "@cortx-ai/sdk": "workspace:*",
       },
       "devDependencies": {
         "bun-types": "^1.3.9",
       },
     },
     "packages/core": {
-      "name": "@cortx/core",
+      "name": "@cortx-ai/core",
       "version": "0.2.0",
       "dependencies": {
-        "@cortx/sdk": "workspace:*",
+        "@cortx-ai/sdk": "workspace:*",
         "@synax-ai/sdk": "^0.2.0",
         "ajv": "8.20.0",
       },
@@ -75,11 +75,11 @@
       },
     },
     "packages/runtime": {
-      "name": "@cortx/runtime",
+      "name": "@cortx-ai/runtime",
       "version": "0.2.0",
       "dependencies": {
-        "@cortx/core": "workspace:*",
-        "@cortx/sdk": "workspace:*",
+        "@cortx-ai/core": "workspace:*",
+        "@cortx-ai/sdk": "workspace:*",
         "@modelcontextprotocol/sdk": "1.29.0",
         "@nerax-ai/logger": "^0.2.0",
         "@nerax-ai/plugin": "^0.2.0",
@@ -94,7 +94,7 @@
       },
     },
     "packages/sdk": {
-      "name": "@cortx/sdk",
+      "name": "@cortx-ai/sdk",
       "version": "0.2.0",
       "dependencies": {
         "@nerax-ai/logger": "^0.2.0",
@@ -106,11 +106,11 @@
       },
     },
     "packages/server": {
-      "name": "@cortx/server",
+      "name": "@cortx-ai/server",
       "version": "0.2.0",
       "dependencies": {
-        "@cortx/runtime": "workspace:*",
-        "@cortx/sdk": "workspace:*",
+        "@cortx-ai/runtime": "workspace:*",
+        "@cortx-ai/sdk": "workspace:*",
         "@nerax-ai/logger": "^0.2.0",
         "@nerax-ai/plugin": "^0.2.0",
         "@nerax-ai/storage": "^0.2.0",
@@ -123,15 +123,15 @@
       },
     },
     "packages/tui": {
-      "name": "@cortx/tui",
+      "name": "@cortx-ai/tui",
       "version": "0.2.0",
       "bin": {
         "cortx": "./dist/cli.js",
       },
       "dependencies": {
-        "@cortx/client": "workspace:*",
-        "@cortx/runtime": "workspace:*",
-        "@cortx/sdk": "workspace:*",
+        "@cortx-ai/client": "workspace:*",
+        "@cortx-ai/runtime": "workspace:*",
+        "@cortx-ai/sdk": "workspace:*",
         "@nerax-ai/logger": "^0.2.0",
         "@nerax-ai/plugin": "^0.2.0",
         "@nerax-ai/storage": "^0.2.0",
@@ -143,17 +143,17 @@
         "react": "19.2.6",
       },
       "devDependencies": {
-        "@cortx/server": "workspace:*",
+        "@cortx-ai/server": "workspace:*",
         "@types/node": "^22.0.0",
       },
     },
     "packages/web": {
-      "name": "@cortx/web",
+      "name": "@cortx-ai/web",
       "version": "0.2.0",
       "dependencies": {
         "@base-ui-components/react": "^1.0.0-beta.1",
-        "@cortx/client": "workspace:*",
-        "@cortx/sdk": "workspace:*",
+        "@cortx-ai/client": "workspace:*",
+        "@cortx-ai/sdk": "workspace:*",
         "react": "19.2.6",
         "react-dom": "19.2.6",
       },
@@ -216,19 +216,19 @@
 
     "@base-ui-components/utils": ["@base-ui-components/utils@0.2.2", "", { "dependencies": { "@babel/runtime": "^7.28.4", "@floating-ui/utils": "^0.2.10", "reselect": "^5.1.1", "use-sync-external-store": "^1.6.0" }, "peerDependencies": { "@types/react": "^17 || ^18 || ^19", "react": "^17 || ^18 || ^19", "react-dom": "^17 || ^18 || ^19" }, "optionalPeers": ["@types/react"] }, "sha512-rNJCD6TFy3OSRDKVHJDzLpxO3esTV1/drRtWNUpe7rCpPN9HZVHUCuP+6rdDYDGWfXnQHbqi05xOyRP2iZAlkw=="],
 
-    "@cortx/client": ["@cortx/client@workspace:packages/client"],
+    "@cortx-ai/client": ["@cortx-ai/client@workspace:packages/client"],
 
-    "@cortx/core": ["@cortx/core@workspace:packages/core"],
+    "@cortx-ai/core": ["@cortx-ai/core@workspace:packages/core"],
 
-    "@cortx/runtime": ["@cortx/runtime@workspace:packages/runtime"],
+    "@cortx-ai/runtime": ["@cortx-ai/runtime@workspace:packages/runtime"],
 
-    "@cortx/sdk": ["@cortx/sdk@workspace:packages/sdk"],
+    "@cortx-ai/sdk": ["@cortx-ai/sdk@workspace:packages/sdk"],
 
-    "@cortx/server": ["@cortx/server@workspace:packages/server"],
+    "@cortx-ai/server": ["@cortx-ai/server@workspace:packages/server"],
 
-    "@cortx/tui": ["@cortx/tui@workspace:packages/tui"],
+    "@cortx-ai/tui": ["@cortx-ai/tui@workspace:packages/tui"],
 
-    "@cortx/web": ["@cortx/web@workspace:packages/web"],
+    "@cortx-ai/web": ["@cortx-ai/web@workspace:packages/web"],
 
     "@cspotcode/source-map-support": ["@cspotcode/source-map-support@0.8.1", "", { "dependencies": { "@jridgewell/trace-mapping": "0.3.9" } }, "sha512-IchNf6dN4tHoMFIn/7OE8LWZ19Y6q/67Bmf6vnGREv8RSbBVb9LPJxEcnwrcwX6ixSvaiGoomAUvu4YSxXrVgw=="],
 

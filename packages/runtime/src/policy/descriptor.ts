@@ -1,4 +1,4 @@
-import type { PortableActionDescriptor } from '@cortx/sdk';
+import type { PortableActionDescriptor } from '@cortx-ai/sdk';
 
 export function defineActionDescriptor<const TDescriptor extends PortableActionDescriptor>(
   descriptor: TDescriptor,

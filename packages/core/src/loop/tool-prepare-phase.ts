@@ -1,4 +1,4 @@
-import type { AgentEvent, LanguageToolCallContent, Tool, ToolContext } from '@cortx/sdk';
+import type { AgentEvent, LanguageToolCallContent, Tool, ToolContext } from '@cortx-ai/sdk';
 import { AgentEventQueue, drainQueuedEvents } from './events.js';
 import { checkControlInterruption, type ControlInterruption } from './control.js';
 import { applyToolDecisions, authorizeTool, boundaryContext, decide } from './decisions.js';

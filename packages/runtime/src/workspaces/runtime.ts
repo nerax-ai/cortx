@@ -28,7 +28,7 @@ import {
   type WorkspaceTrashRequest,
   type WorkspaceWriteArtifactRequest,
   type WorkspaceWriteRequest,
-} from '@cortx/sdk';
+} from '@cortx-ai/sdk';
 import type { CortxHostScope } from '../host-scope.js';
 import { RuntimeError } from '../errors.js';
 import { authorizeWorkspaceProviderPath } from './boundary.js';

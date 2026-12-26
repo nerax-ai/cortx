@@ -1,4 +1,4 @@
-import type { AgentRunCheckpoint } from '@cortx/sdk';
+import type { AgentRunCheckpoint } from '@cortx-ai/sdk';
 
 export const CHECKPOINT_FILE_FORMAT = 'cortx-file-checkpoint';
 export const CHECKPOINT_FILE_VERSION = 1;

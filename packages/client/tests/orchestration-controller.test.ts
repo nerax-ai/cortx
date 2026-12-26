@@ -1,8 +1,8 @@
 import { describe, expect, test } from 'bun:test';
-import type { PortableCommandEnvelope, PortableQueryEnvelope } from '@cortx/sdk';
+import type { PortableCommandEnvelope, PortableQueryEnvelope } from '@cortx-ai/sdk';
 import { OrchestrationController, type PortableTransport, type PortableTransportResult } from '../src';
 
-describe('@cortx/client OrchestrationController', () => {
+describe('@cortx-ai/client OrchestrationController', () => {
   test('projects Session context, inherited Templates, Workflow Runs and Automations through typed scoped envelopes', async () => {
     const transport = new MemoryTransport();
     const controller = new OrchestrationController({ transport, actor: { principalId: 'principal-a', delegationChain: [] }, runtimeIncarnation: 'runtime-u10', createCommandId: sequence('command'), createQueryId: sequence('query') });

@@ -38,6 +38,7 @@ export interface InputAreaProps {
   cwd: string;
   runtimeMode?: 'local' | 'remote';
   registryReady?: boolean;
+  setupPath?: string;
   /** When set, replaces the input field value (used after skill selection from palette). */
   injectedValue?: string;
 }
@@ -242,6 +243,7 @@ export function InputArea({
   cwd,
   runtimeMode = 'local',
   registryReady = true,
+  setupPath,
   injectedValue,
 }: InputAreaProps) {
   const locale = useDisplayLocale();
@@ -481,7 +483,9 @@ export function InputArea({
   const prompt =
     inputMode === 'steer' ? translate(locale, 'prompt.steer') : storeStatus === 'awaiting_user' ? translate(locale, 'prompt.answer') : isRunning ? translate(locale, 'prompt.followup') : 'cortx';
   const { lines, hiddenCount } = visibleInputLines(value, 4);
-  const statusSummary = statusBadge(effectiveStatus, registryReady, locale);
+  const statusSummary = setupPath && effectiveStatus === 'idle'
+    ? { label: translate(locale, 'setup.missing'), color: colors.toolPending }
+    : statusBadge(effectiveStatus, registryReady, locale);
   const activitySummary =
     effectiveStatus === 'running'
       ? {

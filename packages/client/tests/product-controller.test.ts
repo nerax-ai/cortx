@@ -4,7 +4,7 @@ import type {
   PortableProject,
   PortableProjectSession,
   PortableQueryEnvelope,
-} from '@cortx/sdk';
+} from '@cortx-ai/sdk';
 import {
   ProductController,
   ProductControllerError,
@@ -13,7 +13,7 @@ import {
   type PortableTransportResult,
 } from '../src/index';
 
-describe('@cortx/client ProductController', () => {
+describe('@cortx-ai/client ProductController', () => {
   test('background suspension retains the ready projection and refreshes without loading flicker', async () => {
     const project = fixtureProject();
     let opened = 0;

@@ -21,7 +21,7 @@ import {
   defineContributionBinding,
   type AgentRunCheckpoint,
   type LanguageMessage,
-} from '@cortx/sdk';
+} from '@cortx-ai/sdk';
 
 const cleanups: (() => Promise<unknown>)[] = [];
 afterEach(async () => {
@@ -438,7 +438,7 @@ test('normal Session user request sends one nonblocking Notification; abort kill
       },
     );
     const session = await f.runtime.createSession({ plugins: [f.installed.id] });
-    const events: import('@cortx/sdk').AgentEvent[] = [];
+    const events: import('@cortx-ai/sdk').AgentEvent[] = [];
     // This fixture answers requests; a log-only subscription is not a UI host.
     const detachInteractionHost = f.runtime.attachInteractionHost(session.id);
     cleanups.push(async () => { detachInteractionHost(); });

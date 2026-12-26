@@ -10,7 +10,7 @@ beforeAll(() => {
   api = generateResourceOpenApi();
   schemas = new Ajv2020({ strict: false, allErrors: true });
   schemas.addSchema({ $id: 'https://cortx.test/workspace', components: api.components });
-});
+}, 30_000);
 function validate(name: string, value: unknown) {
   const check = schemas.getSchema(`https://cortx.test/workspace#/components/schemas/${name}`)!;
   expect(check, name).toBeDefined();

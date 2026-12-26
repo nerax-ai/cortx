@@ -1,4 +1,4 @@
-import type { PortableProtocolHandshake } from '@cortx/sdk';
+import type { PortableProtocolHandshake } from '@cortx-ai/sdk';
 import type { PortableTransport } from '../transport/index.js';
 
 export type ClientProtocolHandshake = PortableProtocolHandshake;

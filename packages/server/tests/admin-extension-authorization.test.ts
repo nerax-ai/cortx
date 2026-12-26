@@ -5,9 +5,9 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { MemoryPluginSecretsBackend } from '@nerax-ai/plugin';
-import { createFilesystemProjectDomain } from '@cortx/runtime';
+import { createFilesystemProjectDomain } from '@cortx-ai/runtime';
 import type { LanguageClient } from '@synax-ai/core';
-import type { PortableAdminInventory, PortableAdminCommandResult } from '@cortx/sdk';
+import type { PortableAdminInventory, PortableAdminCommandResult } from '@cortx-ai/sdk';
 import { generateResourceOpenApi } from '../../../scripts/generate-resource-openapi';
 import { createServerRuntime } from '../src/server';
 import type { ServerAuthKey } from '../src/auth';
@@ -19,7 +19,7 @@ beforeAll(() => {
   api = generateResourceOpenApi();
   schemas = new Ajv2020({ strict: false, allErrors: true });
   schemas.addSchema({ $id: 'https://cortx.test/extension-authorization', components: api.components });
-});
+}, 30_000);
 function assertSchema(ref: string, value: unknown) {
   const validate = schemas.getSchema(ref.replace('#/', 'https://cortx.test/extension-authorization#/'))!;
   expect(validate, ref).toBeDefined();

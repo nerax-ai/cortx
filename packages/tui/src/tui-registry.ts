@@ -4,10 +4,11 @@ import { join } from 'node:path';
 import { noopLogger, type Logger } from '@nerax-ai/logger';
 import { MemoryPluginSecretsBackend, PluginRegistry, createMemoryPluginRuntimeDomain, normalizeContributionDescriptors,
   type ContributionLease, type DeclarativePlugin } from '@nerax-ai/plugin';
-import { CortxHostScope, awaitHostOperation, ProjectDomain } from '@cortx/runtime';
-import { RUNTIME_COMMAND, isProjectContributionType, type RuntimeCommand, type RuntimeCommandContext, type JsonObject } from '@cortx/sdk';
+import { CortxHostScope, awaitHostOperation, ProjectDomain } from '@cortx-ai/runtime';
+import { RUNTIME_COMMAND, isProjectContributionType, type RuntimeCommand, type RuntimeCommandContext, type JsonObject } from '@cortx-ai/sdk';
 import { TUI_RENDERER, TUI_VIEW, isTuiContributionType, type RendererDef, type TuiView,
   type TuiContributionHostContext, type TuiContributionMap, type TuiContributionType } from './types/tui-plugin.js';
+import { createBuiltinCommands, type CommandPluginDeps } from './plugins/command-plugin.js';
 
 export interface TuiRegistryOptions {
   logger?: Logger;
@@ -50,6 +51,7 @@ export class TuiRegistry {
   #snapshot: TuiSnapshot;
   #closed = false;
   #closeResult?: Promise<void>;
+  #builtins: RuntimeCommand[] = [];
   #conflicts: string[] = [];
 
   constructor(options: TuiRegistryOptions = {}) {
@@ -85,8 +87,19 @@ export class TuiRegistry {
   }
   getErrors() { return this.#errors as ReadonlyArray<{ source: string; error: Error; timestamp: number }>; }
 
+  // Built-ins capture this host's session and actions. They have no restorable artifact.
+  async registerBuiltinCommands(deps: Partial<CommandPluginDeps>): Promise<void> {
+    await this.start();
+    this.#assertOpen();
+    if (this.#builtins.length) throw new Error('Built-in commands already registered');
+    this.#builtins = createBuiltinCommands(deps, this.#logger).map(command => this.#guard(command, this.#hostScope));
+    this.#publish();
+    if (this.#conflicts.length) throw new Error(this.#conflicts.join('; '));
+  }
+
   async registerPlugin(plugin: DeclarativePlugin): Promise<void> {
     this.#assertOpen();
+    if (plugin.manifest.id === '@cortx/tui-commands') throw new Error('The built-in TUI command identity is reserved');
     const normalized = normalizeContributionDescriptors(plugin.manifest.contributes ?? {});
     if (!normalized.ok || !normalized.descriptors) throw new Error('Invalid TUI contribution descriptors');
     const unsupported = normalized.descriptors.find(item => !isProjectContributionType(item.type) && !isTuiContributionType(item.type));
@@ -138,7 +151,7 @@ export class TuiRegistry {
         () => this.#hostScope.close(),
         () => this.#ownsProject ? this.#project.close() : Promise.resolve(),
       ]) try { await operation(); } catch (error) { errors.push(error); }
-      this.#entries.clear(); this.#listeners.clear();
+      this.#builtins = []; this.#entries.clear(); this.#listeners.clear();
       if (this.#ownedRoot) rmSync(this.#ownedRoot, { recursive: true, force: true });
       if (errors.length) throw new AggregateError(errors, 'TUI host cleanup failed');
     })();
@@ -187,16 +200,7 @@ export class TuiRegistry {
                 defer: (dispose, label) => scope.defer(dispose, label), acquire: (acquire, dispose, label) => scope.acquire(acquire, dispose, label),
               }), scope.signal);
             validate(type, value);
-            if (descriptor.type === RUNTIME_COMMAND) {
-              const command = value as RuntimeCommand;
-              const guarded: RuntimeCommand = { name: command.name, description: command.description, handler: async (args, context) => {
-                scope.signal.throwIfAborted();
-                if (!this.#snapshot.commands.includes(guarded)) throw new Error('Command generation unavailable or conflicting');
-                const signal = context.signal ? AbortSignal.any([scope.signal, context.signal]) : scope.signal;
-                await awaitHostOperation(Promise.resolve(command.handler(args, { ...context, signal })), signal);
-              } };
-              value = guarded;
-            }
+            if (descriptor.type === RUNTIME_COMMAND) value = this.#guard(value as RuntimeCommand, scope);
             scope.signal.throwIfAborted(); lease.signal.throwIfAborted(); this.#assertOpen();
             const entry = { key, owner, generation: lease.generation, scope, type, value };
             additions.set(key, entry);
@@ -212,15 +216,31 @@ export class TuiRegistry {
     this.#publish();
   }
 
+  #guard(command: RuntimeCommand, scope: CortxHostScope): RuntimeCommand {
+    const guarded: RuntimeCommand = { name: command.name, description: command.description, handler: async (args, context) => {
+      scope.signal.throwIfAborted();
+      if (!this.#snapshot.commands.includes(guarded)) throw new Error('Command generation unavailable or conflicting');
+      const signal = context.signal ? AbortSignal.any([scope.signal, context.signal]) : scope.signal;
+      await awaitHostOperation(Promise.resolve(command.handler(args, { ...context, signal })), signal);
+    } };
+    return guarded;
+  }
+
   #publish() {
     const entries = this.#closed ? [] : [...this.#entries.values()].filter(entry => !entry.scope.signal.aborted);
     const commands = entries.filter(entry => entry.type === RUNTIME_COMMAND).map(entry => entry.value as RuntimeCommand);
+    if (!this.#closed) commands.push(...this.#builtins);
     const renderers = entries.filter(entry => entry.type === TUI_RENDERER).map(entry => entry.value as RendererDef);
     const unique = <T,>(items: T[], match: (value: T) => string) => items.filter(item => items.filter(other => match(other) === match(item)).length === 1);
     const commandValues = unique(commands, item => item.name).sort((a, b) => a.name.localeCompare(b.name));
     const rendererValues = unique(renderers, item => `${item.eventType}:${item.toolName ?? '*'}`);
-    this.#conflicts = [...new Set(commands.filter(command => !commandValues.includes(command)).map(command =>
-      `Duplicate command ${command.name}: ${entries.filter(entry => entry.type === RUNTIME_COMMAND && (entry.value as RuntimeCommand).name === command.name).map(entry => entry.key.slice(RUNTIME_COMMAND.length + 1)).sort().join(', ')}`))];
+    const duplicates = new Set(commands.filter(command => !commandValues.includes(command)).map(command => command.name));
+    this.#conflicts = [...duplicates].map(name => {
+      const owners = entries.filter(entry => entry.type === RUNTIME_COMMAND && (entry.value as RuntimeCommand).name === name)
+        .map(entry => entry.key.slice(RUNTIME_COMMAND.length + 1));
+      if (this.#builtins.some(command => command.name === name)) owners.push('TUI built-in');
+      return `Duplicate command ${name}: ${owners.sort().join(', ')}`;
+    });
     if (rendererValues.length !== renderers.length) this.#conflicts.push('Conflicting TUI renderer matches are unavailable');
     const views = entries.filter(entry => entry.type === TUI_VIEW).map(entry => this.#snapshot.views.find(existing => existing.key === entry.key && existing.generation === entry.generation && existing.view === entry.value)
       ?? { key: entry.key, owner: entry.owner, generation: entry.generation, signal: entry.scope.signal, view: entry.value as TuiView });

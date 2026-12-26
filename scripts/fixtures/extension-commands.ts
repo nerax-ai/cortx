@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { CortxHostScope, ProjectDomain } from '@cortx/runtime';
-import { RUNTIME_COMMAND, AGENT_TOOL, defineContributionBinding, defineCortxPlugin } from '@cortx/sdk';
+import { CortxHostScope, ProjectDomain } from '@cortx-ai/runtime';
+import { RUNTIME_COMMAND, AGENT_TOOL, defineContributionBinding, defineCortxPlugin } from '@cortx-ai/sdk';
 import { createMemoryPluginRuntimeDomain, MemoryPluginSecretsBackend } from '@nerax-ai/plugin';
 import { inspectCommand } from './extension-command.js';
 
@@ -30,7 +30,7 @@ const binding = defineContributionBinding(RUNTIME_COMMAND, 'inspect', (_options,
   },
 }));
 // @ts-expect-error command values cannot be registered as tools.
-const wrong: import('@cortx/sdk').CortxContributionBinding<typeof AGENT_TOOL> = binding;
+const wrong: import('@cortx-ai/sdk').CortxContributionBinding<typeof AGENT_TOOL> = binding;
 void wrong;
 
 try {

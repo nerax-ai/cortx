@@ -9,7 +9,7 @@ import {
   type ChangesDomainService,
   type ProcessDomainService,
   type WorkbenchDomainService,
-} from '@cortx/runtime';
+} from '@cortx-ai/runtime';
 import { mkdir, mkdtemp, realpath, rm } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { tmpdir } from 'node:os';
@@ -202,7 +202,7 @@ describe('U11 Child Agent Server routes', () => {
     expect(children.filter((session) => session.lineage.parentSessionId === 'session-1')).toEqual([]);
   });
 
-  test('runs the real Web and @cortx/client adapters through the same durable create use case', async () => {
+  test('runs the real Web and @cortx-ai/client adapters through the same durable create use case', async () => {
     const controller = new AgentsController({
       transport: new HttpProductTransport({
         apiKey: 'human-key', baseUrl: 'https://cortx.test',

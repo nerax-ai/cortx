@@ -1,5 +1,5 @@
 import { formatNumber, useLocale, useTranslation } from '../locales/locale';
-import type { ToolCallEntry, AgentSessionSummary } from '@cortx/client';
+import type { ToolCallEntry, AgentSessionSummary } from '@cortx-ai/client';
 import { surface } from '../design';
 import { ToolCard } from './ToolCard';
 

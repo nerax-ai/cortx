@@ -1,5 +1,5 @@
-import type { WebRuntimeSessionInfo } from '@cortx/client';
-import type { PortableProject, PortableProjectSession } from '@cortx/sdk';
+import type { WebRuntimeSessionInfo } from '@cortx-ai/client';
+import type { PortableProject, PortableProjectSession } from '@cortx-ai/sdk';
 
 export type SessionAttention = 'approval' | 'question' | 'durability' | null;
 

@@ -2,7 +2,7 @@ import { expect, test } from 'bun:test';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { Dialog } from '@base-ui-components/react/dialog';
 import { ApprovalDialogBody, AskUserDialogContent } from '../src/components/AskUserDialog';
-import type { PendingQuestion } from '@cortx/client';
+import type { PendingQuestion } from '@cortx-ai/client';
 
 const callbacks = { response: '', onResponseChange() {}, onClear() {}, async onSubmit() {} };
 test('ordinary yes/no choices are answers, not authorization labels', () => {

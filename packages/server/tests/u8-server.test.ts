@@ -4,7 +4,7 @@ import {
   createMemoryPluginRuntimeDomain,
   definePlugin,
 } from '@nerax-ai/plugin';
-import { OFFICIAL_TOOL_PROFILE_ALIASES, CortxRuntime, ProjectDomain } from '@cortx/runtime';
+import { OFFICIAL_TOOL_PROFILE_ALIASES, CortxRuntime, ProjectDomain } from '@cortx-ai/runtime';
 import type { PluginAdminContext, PluginAdminService, PluginAdminSubscription } from '@synax-ai/sdk';
 import { Hono } from 'hono';
 import { mkdtempSync, rmSync } from 'node:fs';

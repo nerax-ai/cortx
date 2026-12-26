@@ -1,6 +1,6 @@
 import { useTranslation } from '../../locales/locale';
-import type { WorkbenchController, WorkbenchControllerSnapshot } from '@cortx/client';
-import type { PortableSearchAnchor } from '@cortx/sdk';
+import type { WorkbenchController, WorkbenchControllerSnapshot } from '@cortx-ai/client';
+import type { PortableSearchAnchor } from '@cortx-ai/sdk';
 import { useState } from 'react';
 import { Empty, PaneHeader, RecoveryError, buttonClass, inputClass } from '../files/FilesPane';
 

@@ -4,8 +4,8 @@ import {
   type PortableErrorEnvelope,
   type PortableJsonValue,
   type PortableQueryEnvelope,
-} from '@cortx/sdk/envelopes';
-import type { PortableProtocolHandshake } from '@cortx/sdk';
+} from '@cortx-ai/sdk/envelopes';
+import type { PortableProtocolHandshake } from '@cortx-ai/sdk';
 import type {
   PortableStreamHandlers,
   PortableStreamSubscription,

@@ -1,5 +1,5 @@
 import type { AgentEvent, AgentController } from './types.js';
-import type { LanguageMessage } from '@cortx/sdk';
+import type { LanguageMessage } from '@cortx-ai/sdk';
 import type { Cortx } from './agent.js';
 
 export interface CortxState {

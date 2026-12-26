@@ -3,10 +3,10 @@ import { mkdtempSync, rmSync } from 'fs';
 import { tmpdir } from 'os';
 import { join } from 'path';
 import type { LanguageClient } from '@synax-ai/core';
-import type { AgentEvent, AgentRuntimeExtensions, Tool } from '@cortx/sdk';
+import type { AgentEvent, AgentRuntimeExtensions, Tool } from '@cortx-ai/sdk';
 import type { LanguageStreamPart } from '@synax-ai/sdk';
-import { createEmptyAgentRuntimeExtensions, noopLogger } from '@cortx/sdk';
-import { AgentLoopController, createInteractionPort } from '@cortx/core';
+import { createEmptyAgentRuntimeExtensions, noopLogger } from '@cortx-ai/sdk';
+import { AgentLoopController, createInteractionPort } from '@cortx-ai/core';
 import {
   CortxRuntime,
   FileDurableRunStore,
@@ -114,7 +114,7 @@ describe('runtime sub-agent capability', () => {
     test(`typed ${isBackground ? 'background' : 'foreground'} child borrows one parent interaction owner: ${mode}`, async () => {
       const parent = new AgentLoopController(), store = new SubAgentSessionStore();
       const parentEvents: AgentEvent[] = [], childEvents: AgentEvent[] = [];
-      const outcomes: import('@cortx/sdk').InteractionResult[] = [];
+      const outcomes: import('@cortx-ai/sdk').InteractionResult[] = [];
       let legacyCalls = 0;
       const ui = createInteractionPort({ controller: parent, sessionId: 'parent-session', runId: 7, toolCallId: 'agent-call', hasUI: mode !== 'unavailable',
         deadline: mode === 'deadline' ? Date.now() + 200 : undefined, publish: event => { parentEvents.push(event); } });

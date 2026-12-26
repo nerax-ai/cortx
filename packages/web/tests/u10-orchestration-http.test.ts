@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
-import { OrchestrationController } from '@cortx/client';
-import { HttpProductTransport } from '@cortx/client';
+import { OrchestrationController } from '@cortx-ai/client';
+import { HttpProductTransport } from '@cortx-ai/client';
 
 describe('U10 orchestration HTTP conformance', () => {
   test('maps the client controller to canonical Goal, Template, Workflow and Automation routes', async () => {

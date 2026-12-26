@@ -4,9 +4,9 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import Ajv2020 from 'ajv/dist/2020.js';
 import { MemoryPluginSecretsBackend, createMemoryPluginRuntimeDomain } from '@nerax-ai/plugin';
-import { CortxRuntime, FileDurableRunStore, ProjectDomain } from '@cortx/runtime';
+import { CortxRuntime, FileDurableRunStore, ProjectDomain } from '@cortx-ai/runtime';
 import type { LanguageClient } from '@synax-ai/core';
-import type { AgentPluginInstallRequest, AgentPluginUpdateRequest } from '@cortx/sdk';
+import type { AgentPluginInstallRequest, AgentPluginUpdateRequest } from '@cortx-ai/sdk';
 import { generateResourceOpenApi, RESOURCE_HTTP_OPERATIONS } from '../../../scripts/generate-resource-openapi.js';
 import { createServerRuntime, type ServerRuntimeHandle } from '../src/server.js';
 import { CortxApiClient } from '../../client/src/session/api-client.js';
@@ -34,7 +34,7 @@ beforeAll(() => {
   api = generateResourceOpenApi();
   validator = new Ajv2020({ strict: false, allErrors: true });
   validator.addSchema({ $id: schemaId, components: api.components });
-});
+}, 30_000);
 
 function assertSchema(name: string, value: unknown) {
   const validate = validator.getSchema(`${schemaId}#/components/schemas/${name}`)!;

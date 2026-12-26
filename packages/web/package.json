@@ -1,6 +1,6 @@
 {
   "license": "MIT",
-  "name": "@cortx/web",
+  "name": "@cortx-ai/web",
   "version": "0.2.0",
   "private": true,
   "type": "module",
@@ -13,8 +13,8 @@
   },
   "dependencies": {
     "@base-ui-components/react": "^1.0.0-beta.1",
-    "@cortx/client": "workspace:*",
-    "@cortx/sdk": "workspace:*",
+    "@cortx-ai/client": "workspace:*",
+    "@cortx-ai/sdk": "workspace:*",
     "react": "19.2.6",
     "react-dom": "19.2.6"
   },

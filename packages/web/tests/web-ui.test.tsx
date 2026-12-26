@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 import { renderToStaticMarkup } from 'react-dom/server';
-import type { AgentState } from '@cortx/client';
+import type { AgentState } from '@cortx-ai/client';
 import { activityToInspectorMaps, latestIterationActivity } from '../src/activity';
 import { contextRowPercent, formatContextPercent } from '../src/context-usage';
 import { DesktopWorkspace, contextUsageForSession } from '../src/components/DesktopWorkspace';

@@ -4,7 +4,7 @@ import { mkdtemp, writeFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { MemoryPluginSecretsBackend, createMemoryPluginRuntimeDomain, createDesiredPluginState, type DeclarativePlugin } from '@nerax-ai/plugin';
-import { ProjectDomain, ProductDomainService, MemoryProductDomainRepository } from '@cortx/runtime';
+import { ProjectDomain, ProductDomainService, MemoryProductDomainRepository } from '@cortx-ai/runtime';
 import * as assets from '../src/web-extension-host.js';
 import { createServerRuntime } from '../src/server.js';
 import { WebExtensionRuntime } from '../../client/src/web-extension.js';

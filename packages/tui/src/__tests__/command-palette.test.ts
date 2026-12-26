@@ -1,5 +1,5 @@
 import { describe, test, expect } from 'bun:test';
-import { RUNTIME_COMMAND, defineContributionBinding, type RuntimeCommand } from '@cortx/sdk';
+import { RUNTIME_COMMAND, defineContributionBinding, type RuntimeCommand } from '@cortx-ai/sdk';
 import {
   filterCommands,
   moveSelection,
@@ -10,7 +10,7 @@ import {
 } from '../types/tui-plugin.js';
 import { sessionInfo } from './helpers/session-info.js';
 import { TuiRegistry } from '../tui-registry.js';
-import { commandPlugin, formatAgentList, formatRuntimeSessionList, formatAgentPluginList, parseAgentPluginSessionIds } from '../plugins/command-plugin.js';
+import { formatAgentList, formatRuntimeSessionList, formatAgentPluginList, parseAgentPluginSessionIds } from '../plugins/command-plugin.js';
 
 // ---------------------------------------------------------------------------
 // Test fixtures
@@ -297,7 +297,7 @@ describe('Runtime session command helpers', () => {
     const switched: string[] = [];
     const registry = new TuiRegistry();
     try {
-      await registry.registerPlugin(commandPlugin({
+      await registry.registerBuiltinCommands({
         listSessions: async () => sessions,
         switchSession: async (id) => {
           expect(ids).toContain(id);
@@ -305,7 +305,7 @@ describe('Runtime session command helpers', () => {
         },
         showNotice: (message) => { notices.push(message); },
         showError: (message) => { throw new Error(message); },
-      }));
+      });
       await registry.executeCommand('/sessions', '', { abort: () => {} });
       const listed = [...notices[0]!.matchAll(/^\s+(sess_\S+)\s+-/gm)].map((match) => match[1]);
       expect(listed).toEqual(ids);
@@ -324,13 +324,12 @@ describe('Runtime session command helpers', () => {
 describe('Integration: plugin commands in palette', () => {
   test('dynamically registered command appears in filtered results', async () => {
     const registry = new TuiRegistry();
-    // Don't call init() — manually register command plugin
-    await registry.registerPlugin(commandPlugin({
+    await registry.registerBuiltinCommands({
       exit: () => {},
       clear: () => {},
       getConfig: () => ({}),
       getCommands: () => registry.getCommands(),
-    }));
+    });
 
     const builtInCount = registry.getCommands().length;
     // Register an additional plugin command
@@ -364,11 +363,11 @@ describe('Integration: plugin commands in palette', () => {
 
   test('built-in commands appear in palette filtering', async () => {
     const registry = new TuiRegistry();
-    await registry.registerPlugin(commandPlugin({
+    await registry.registerBuiltinCommands({
       exit: () => {},
       clear: () => {},
       getConfig: () => ({}),
-    }));
+    });
 
     const commands = registry.getCommands();
     const filtered = filterCommands(commands, 'clear');
@@ -378,12 +377,12 @@ describe('Integration: plugin commands in palette', () => {
 
   test('/help command with getCommands callback formats output', async () => {
     const registry = new TuiRegistry();
-    await registry.registerPlugin(commandPlugin({
+    await registry.registerBuiltinCommands({
       exit: () => {},
       clear: () => {},
       getConfig: () => ({}),
       getCommands: () => registry.getCommands(),
-    }));
+    });
 
     // The /help command should use getCommands when available
     const commands = registry.getCommands();
@@ -405,7 +404,7 @@ describe('Integration: plugin commands in palette', () => {
     const switches: string[] = [];
     const creates: string[] = [];
     const registry = new TuiRegistry();
-    await registry.registerPlugin(commandPlugin({
+    await registry.registerBuiltinCommands({
       exit: () => {},
       clear: () => {},
       getConfig: () => ({}),
@@ -432,7 +431,7 @@ describe('Integration: plugin commands in palette', () => {
       },
       showNotice: (message) => notices.push(message),
       showError: (message) => notices.push(`ERROR: ${message}`),
-    }));
+    });
 
     await registry.executeCommand('/sessions', '', { abort: () => {} });
     await registry.executeCommand('/session', 'sess_remote', { abort: () => {} });
@@ -448,13 +447,13 @@ describe('Integration: plugin commands in palette', () => {
   test('/session without dependencies reports a clear command error', async () => {
     const notices: string[] = [];
     const registry = new TuiRegistry();
-    await registry.registerPlugin(commandPlugin({
+    await registry.registerBuiltinCommands({
       exit: () => {},
       clear: () => {},
       getConfig: () => ({}),
       showNotice: (message) => notices.push(message),
       showError: (message) => notices.push(`ERROR: ${message}`),
-    }));
+    });
 
     await registry.executeCommand('/sessions', '', { abort: () => {} });
     await registry.executeCommand('/session', 'sess_remote', { abort: () => {} });
@@ -472,7 +471,7 @@ describe('Integration: plugin commands in palette', () => {
     const launches: Array<{ identifier: string; prompt: string }> = [];
     let pickerOpens = 0;
     const registry = new TuiRegistry();
-    await registry.registerPlugin(commandPlugin({
+    await registry.registerBuiltinCommands({
       exit: () => {},
       clear: () => {},
       getConfig: () => ({}),
@@ -490,7 +489,7 @@ describe('Integration: plugin commands in palette', () => {
       },
       showNotice: (message) => notices.push(message),
       showError: (message) => notices.push(`ERROR: ${message}`),
-    }));
+    });
 
     await registry.executeCommand('/agents', '', { abort: () => {} });
     await registry.executeCommand('/agent', '', { abort: () => {} });
@@ -511,7 +510,7 @@ describe('Integration: plugin commands in palette', () => {
     const installs: Array<{ path: string; id?: string }> = [];
     const sessions: string[][] = [];
     const registry = new TuiRegistry();
-    await registry.registerPlugin(commandPlugin({
+    await registry.registerBuiltinCommands({
       exit: () => {},
       clear: () => {},
       getConfig: () => ({}),
@@ -537,7 +536,7 @@ describe('Integration: plugin commands in palette', () => {
       },
       showNotice: (message) => notices.push(message),
       showError: (message) => notices.push(`ERROR: ${message}`),
-    }));
+    });
 
     await registry.executeCommand('/plugins', '', { abort: () => {} });
     await registry.executeCommand('/plugin', 'install review-pack review-pack', { abort: () => {} });
@@ -553,13 +552,13 @@ describe('Integration: plugin commands in palette', () => {
   test('/agent without picker support reports a clear command error', async () => {
     const notices: string[] = [];
     const registry = new TuiRegistry();
-    await registry.registerPlugin(commandPlugin({
+    await registry.registerBuiltinCommands({
       exit: () => {},
       clear: () => {},
       getConfig: () => ({}),
       showNotice: (message) => notices.push(message),
       showError: (message) => notices.push(`ERROR: ${message}`),
-    }));
+    });
 
     await registry.executeCommand('/agent', '', { abort: () => {} });
 

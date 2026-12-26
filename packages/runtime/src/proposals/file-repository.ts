@@ -1,6 +1,6 @@
 import { mkdir, open, readFile, readdir, rm } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
-import { ACTION_PROPOSAL_SCHEMA_VERSION, type PortableActionProposal } from '@cortx/sdk';
+import { ACTION_PROPOSAL_SCHEMA_VERSION, type PortableActionProposal } from '@cortx-ai/sdk';
 import { isNodeError, writeAtomicJson } from '../durable/files.js';
 import { ActionProposalError } from './errors.js';
 import { cloneProposal } from './memory-repository.js';

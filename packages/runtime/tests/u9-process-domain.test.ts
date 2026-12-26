@@ -9,7 +9,7 @@ import {
   type PortableQueryEnvelope,
   type WorkspaceCapabilityProvider,
   type WorkspaceProviderBoundary,
-} from '@cortx/sdk';
+} from '@cortx-ai/sdk';
 import {
   FileProcessOperationRepository,
   MemoryProcessOperationRepository,

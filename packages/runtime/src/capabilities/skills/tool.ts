@@ -1,5 +1,5 @@
-import type { Tool, ToolContext, ToolResult } from '@cortx/sdk';
-import type { SkillInfo } from '@cortx/sdk';
+import type { Tool, ToolContext, ToolResult } from '@cortx-ai/sdk';
+import type { SkillInfo } from '@cortx-ai/sdk';
 import { readdir } from 'node:fs/promises';
 import { join, relative } from 'node:path';
 

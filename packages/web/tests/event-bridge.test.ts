@@ -1,14 +1,14 @@
 import { afterEach, describe, expect, test } from 'bun:test';
-import type { RuntimeAgentEventEnvelope } from '@cortx/sdk';
-import { CortxApiClient, FetchSseTransport, SessionController, resolveComposerPrimaryAction } from '@cortx/client';
-import type { SseHandlers, SseSubscription } from '@cortx/client';
+import type { RuntimeAgentEventEnvelope } from '@cortx-ai/sdk';
+import { CortxApiClient, FetchSseTransport, SessionController, resolveComposerPrimaryAction } from '@cortx-ai/client';
+import type { SseHandlers, SseSubscription } from '@cortx-ai/client';
 import type {
   WebCommandMetadata,
   WebCreateSessionRequest,
   WebEventHistoryResponse,
   WebRuntimeSessionInfo,
   WebSessionBaseline,
-} from '@cortx/client';
+} from '@cortx-ai/client';
 
 const originalFetch = globalThis.fetch;
 

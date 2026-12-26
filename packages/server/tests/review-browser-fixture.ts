@@ -1,8 +1,8 @@
 import { writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { ACTION_CAPABILITIES, ActionProposalService, ChangesDomainService, MemoryActionProposalRepository, MemoryArtifactRepository, MemoryProductDomainRepository, ProductDomainService, createActor, createWorkspaceBoundary } from '@cortx/runtime';
-import type { PortableActionProposal, PortableCommandEnvelope } from '@cortx/sdk';
-import type { WorkspaceCapabilityRuntime } from '@cortx/runtime';
+import { ACTION_CAPABILITIES, ActionProposalService, ChangesDomainService, MemoryActionProposalRepository, MemoryArtifactRepository, MemoryProductDomainRepository, ProductDomainService, createActor, createWorkspaceBoundary } from '@cortx-ai/runtime';
+import type { PortableActionProposal, PortableCommandEnvelope } from '@cortx-ai/sdk';
+import type { WorkspaceCapabilityRuntime } from '@cortx-ai/runtime';
 
 /** Only the physical workspace effect and clock are controlled. All authorization,
  * hash/CAS, identity checks and receipts run through the real domain and HTTP route. */

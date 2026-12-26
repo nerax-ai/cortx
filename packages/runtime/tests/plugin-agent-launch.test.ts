@@ -3,8 +3,8 @@ import { mkdtemp, mkdir, readFile, realpath, rm, writeFile } from 'node:fs/promi
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import type { LanguageClient } from '@synax-ai/core';
-import type { LanguageMessage, Tool } from '@cortx/sdk';
-import { AGENT_TOOL, defineContributionBinding } from '@cortx/sdk';
+import type { LanguageMessage, Tool } from '@cortx-ai/sdk';
+import { AGENT_TOOL, defineContributionBinding } from '@cortx-ai/sdk';
 import { MemoryPluginSecretsBackend, createMemoryPluginRuntimeDomain, definePlugin } from '@nerax-ai/plugin';
 import type { LanguageStreamPart } from '@synax-ai/sdk';
 import { CortxRuntime, FileDurableRunStore, RuntimeChildSessionPort, installAgentPlugin, manageAgentPlugin } from '../src/index.js';

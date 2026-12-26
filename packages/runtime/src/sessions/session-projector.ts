@@ -3,7 +3,7 @@ import type {
   AgentEvent,
   ContextUsageBreakdownEntry,
   ContextUsageFacts,
-} from '@cortx/sdk';
+} from '@cortx-ai/sdk';
 import {
   RUNTIME_SESSION_SNAPSHOT_SCHEMA_VERSION,
   type RuntimeEventEnvelopeSnapshot,

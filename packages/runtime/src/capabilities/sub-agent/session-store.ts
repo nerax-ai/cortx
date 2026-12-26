@@ -1,4 +1,4 @@
-import type { AgentEvent } from '@cortx/sdk';
+import type { AgentEvent } from '@cortx-ai/sdk';
 import {
   RUNTIME_SUB_AGENT_SESSION_SNAPSHOT_SCHEMA_VERSION,
   type RuntimeSubAgentSessionSnapshot,

@@ -5,7 +5,7 @@ import {
   type ClientProtocolHandshake,
   type PortableTransport,
 } from '../src/index';
-import type { PortableCommandEnvelope } from '@cortx/sdk';
+import type { PortableCommandEnvelope } from '@cortx-ai/sdk';
 
 describe('U13 client profile runtime', () => {
   test('keeps transport, cache, receipt identity, and generation isolated per activation', async () => {

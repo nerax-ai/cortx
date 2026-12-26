@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { AGENT_RUN_CHECKPOINT_SCHEMA_VERSION, type AgentEvent, type AgentRunCheckpoint } from '@cortx/sdk';
+import { AGENT_RUN_CHECKPOINT_SCHEMA_VERSION, type AgentEvent, type AgentRunCheckpoint } from '@cortx-ai/sdk';
 import type { LanguageStreamPart } from '@synax-ai/sdk';
 import { CortxSession, recoveryCalls } from '../../src/index.js';
 import { AgentLoopController } from '../../src/types.js';

@@ -3,7 +3,7 @@ import type { AgentPluginResource, PluginHookResource } from './agent-plugin.js'
 import { randomUUID } from 'node:crypto';
 import { mkdir, readFile, readdir, realpath, rename, rm, rmdir, writeFile } from 'node:fs/promises';
 import { isAbsolute, join, resolve } from 'node:path';
-import type { AgentPluginChange } from '@cortx/sdk';
+import type { AgentPluginChange } from '@cortx-ai/sdk';
 import { RuntimeError } from '../errors.js';
 import { resolveAgentPlugin, type AgentPlugin } from './agent-plugin.js';
 import { legacyPluginInventoryPaths, readLegacyPluginRecords } from './legacy-plugin-data.js';

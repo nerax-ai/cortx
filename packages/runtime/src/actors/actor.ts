@@ -3,7 +3,7 @@ import {
   type PortableActorEnvelope,
   type PortableActorKind,
   type PortableExecutionProfile,
-} from '@cortx/sdk';
+} from '@cortx-ai/sdk';
 
 export const ACTION_CAPABILITIES = {
   workspaceRead: 'workspace.read',

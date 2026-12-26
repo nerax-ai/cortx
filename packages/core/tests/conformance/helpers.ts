@@ -1,7 +1,7 @@
-import type { AgentLanguageClient } from '@cortx/sdk';
+import type { AgentLanguageClient } from '@cortx-ai/sdk';
 import type { LanguageStreamPart, LanguageTokenUsage } from '@synax-ai/sdk';
-import type { AgentEvent, AgentRuntimeExtensions, LanguageMessage, Logger } from '@cortx/sdk';
-import { createEmptyAgentRuntimeExtensions } from '@cortx/sdk';
+import type { AgentEvent, AgentRuntimeExtensions, LanguageMessage, Logger } from '@cortx-ai/sdk';
+import { createEmptyAgentRuntimeExtensions } from '@cortx-ai/sdk';
 import { agentLoop } from '../../src/index.js';
 
 export type StreamParts = LanguageStreamPart[];

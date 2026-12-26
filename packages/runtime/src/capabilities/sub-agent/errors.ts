@@ -1,4 +1,4 @@
-import type { PortableChildSessionStopCode } from '@cortx/sdk';
+import type { PortableChildSessionStopCode } from '@cortx-ai/sdk';
 
 export type ChildAgentDomainErrorCode =
   | PortableChildSessionStopCode

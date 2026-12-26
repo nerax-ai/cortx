@@ -1,5 +1,5 @@
-import type { AdminControllerSnapshot } from '@cortx/client';
-import type { PortableAdminScope } from '@cortx/sdk/admin';
+import type { AdminControllerSnapshot } from '@cortx-ai/client';
+import type { PortableAdminScope } from '@cortx-ai/sdk/admin';
 
 export function adminFirstRun(snapshot: AdminControllerSnapshot): boolean {
   return Boolean(snapshot.inventory) && !snapshot.inventory!.items.some((item) => item.kind === 'provider');

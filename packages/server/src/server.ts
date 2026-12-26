@@ -16,7 +16,7 @@ import {
   type PortableActorEnvelope,
   type PortableAdminScope,
   type PortableTemplateList,
-} from '@cortx/sdk';
+} from '@cortx-ai/sdk';
 import {
   AggregateCommitLog,
   AdminDomainError,
@@ -63,7 +63,7 @@ import {
   type RuntimeSessionUpdateRequest,
   type SessionSummaryProjection,
   type WorkspaceToolMode,
-} from '@cortx/runtime';
+} from '@cortx-ai/runtime';
 import type { PluginAdminAction, PluginAdminService } from '@synax-ai/sdk';
 import type { ServerConfig } from './types.js';
 import {

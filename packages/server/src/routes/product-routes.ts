@@ -10,7 +10,7 @@ import {
   type PortableProject,
   type PortableProjectSession,
   type PortableSessionProcessPolicy,
-} from '@cortx/sdk';
+} from '@cortx-ai/sdk';
 import {
   ProductDomainError,
   parseAgentPresetSelection,
@@ -26,7 +26,7 @@ import {
   type ProcessDomainService,
   type RuntimeSessionInfo,
   type PendingSessionSummaryChange,
-} from '@cortx/runtime';
+} from '@cortx-ai/runtime';
 import { errorResponse, readOptionalJson, requireString } from '../http.js';
 import {
   authenticatedActor,

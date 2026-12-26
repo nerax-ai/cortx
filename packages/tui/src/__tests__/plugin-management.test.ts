@@ -1,19 +1,18 @@
 import { expect, test } from 'bun:test';
 import { TuiRegistry } from '../tui-registry.js';
-import { commandPlugin } from '../plugins/command-plugin.js';
-import type { AgentPluginCatalogEntry } from '@cortx/sdk';
+import type { AgentPluginCatalogEntry } from '@cortx-ai/sdk';
 
 test('CLI/TUI commands invoke shared management APIs with explicit fingerprint confirmation', async () => {
   const calls: unknown[] = [];
   const notices: string[] = [];
   const entry: AgentPluginCatalogEntry = { id: 'ops', name: 'ops', status: 'available', resources: [], diagnostics: [], installedAt: 1 };
   const registry = new TuiRegistry();
-  await registry.registerPlugin(commandPlugin({
+  await registry.registerBuiltinCommands({
     exit() {}, clear() {}, getConfig: () => ({}), showNotice: (message) => notices.push(message), showError: (message) => notices.push(`error:${message}`),
     manageAgentPlugin: async (id, change) => { calls.push({ id, change }); return entry; },
     updateAgentPlugin: async (id) => { calls.push({ update: id }); return entry; },
     uninstallAgentPlugin: async (id) => { calls.push({ uninstall: id }); return { id, cleanupPending: true }; },
-  }));
+  });
   for (const args of ['disable ops', 'enable ops', 'select ops none', 'select ops all', 'select ops ops:agent:inspect', 'trust ops sha256:confirmed', 'revoke ops sha256:confirmed', 'update ops', 'uninstall ops', 'trust ops'])
     await registry.executeCommand('/plugin', args, { abort() {} });
   expect(calls).toEqual([
@@ -33,11 +32,11 @@ test('localized command errors retain the original cause and plugin arguments', 
   const errors: string[] = [];
   const calls: string[] = [];
   const registry = new TuiRegistry();
-  await registry.registerPlugin(commandPlugin({
+  await registry.registerBuiltinCommands({
     getLocale: () => 'zh-CN',
     installAgentPlugin: async path => { calls.push(path); throw new Error('E123 original'); },
     showError: message => errors.push(message),
-  }));
+  });
   await registry.executeCommand('/plugin', 'install original-path', { abort() {} });
   expect(calls).toEqual(['original-path']);
   expect(errors).toEqual([zhCN['error.pluginInstallFailed'].replace('{reason}', 'E123 original')]);

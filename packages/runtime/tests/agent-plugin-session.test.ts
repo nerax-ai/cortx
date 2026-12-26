@@ -4,7 +4,7 @@ import { mkdtemp, mkdir, realpath, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { LanguageClient } from '@synax-ai/core';
-import type { LanguageMessage, SkillInfo } from '@cortx/sdk';
+import type { LanguageMessage, SkillInfo } from '@cortx-ai/sdk';
 import { CortxRuntime, FileDurableRunStore, RuntimeChildSessionPort } from '../src/index.js';
 import * as runtimeApi from '../src/index.js';
 import { installAgentPlugin } from '../src/assets/agent-plugin-registry.js';

@@ -17,9 +17,9 @@ related_progress: docs/progress/2026-07-04-runtime-host-progress.md
 
 This document records the stable design following the discussion on 2026-07-04.
 
-Cortx should not put every capability into `@cortx/core` or have TUI, Web, Server, and future Desktop each implement their own agent host. The direction is:
+Cortx should not put every capability into `@cortx-ai/core` or have TUI, Web, Server, and future Desktop each implement their own agent host. The direction is:
 
-> `@cortx/core` is the single-agent execution kernel; `@cortx/runtime` hosts multiple sessions, directories, and agents; `@cortx/server` is the runtime HTTP/SSE adapter; TUI/Web/Desktop are thin frontends.
+> `@cortx-ai/core` is the single-agent execution kernel; `@cortx-ai/runtime` hosts multiple sessions, directories, and agents; `@cortx-ai/server` is the runtime HTTP/SSE adapter; TUI/Web/Desktop are thin frontends.
 
 This layering aims to support both very small agents and complex products such as Codex and Claude Code, while minimizing repeated changes to core foundations.
 
@@ -35,11 +35,11 @@ Cortx should be a reusable foundation for arbitrary agent scenarios:
 
 ```mermaid
 flowchart TB
-  Core["@cortx/core\nsingle-agent kernel"]
-  Runtime["@cortx/runtime\nmulti-session host"]
-  Server["@cortx/server\nHTTP/SSE adapter"]
-  Tui["@cortx/tui\nlocal runtime / remote server"]
-  Web["@cortx/web\nremote-only frontend"]
+  Core["@cortx-ai/core\nsingle-agent kernel"]
+  Runtime["@cortx-ai/runtime\nmulti-session host"]
+  Server["@cortx-ai/server\nHTTP/SSE adapter"]
+  Tui["@cortx-ai/tui\nlocal runtime / remote server"]
+  Web["@cortx-ai/web\nremote-only frontend"]
   Desktop["future desktop\nruntime embed / server client"]
   Official["official capabilities\nskills / sub-agent / approval"]
   WorkspaceTools["cortx-plugins/workspace-tools\nofficial tool plugin"]
@@ -61,7 +61,7 @@ flowchart TB
 
 This architecture change cannot deliver only one part. All three must hold for the whole to be coherent.
 
-### 1. `@cortx/runtime` Becomes the Sole Agent Host
+### 1. `@cortx-ai/runtime` Becomes the Sole Agent Host
 
 Runtime is the host layer that actually uses agent capabilities.
 
@@ -84,7 +84,7 @@ It does not own:
 - Browser state.
 - Terminal shortcuts.
 
-### 2. `@cortx/server` Only Supports Runtime
+### 2. `@cortx-ai/server` Only Supports Runtime
 
 Server is the runtime network adapter and no longer implements its own session manager.
 
@@ -135,16 +135,16 @@ Future Desktop:
 
 | Package | Should own | Should not own |
 | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| `@cortx/core` | Single-agent loop, model streaming, tool pipeline, policy/transform/observer/error recovery, AbortSignal, timeout, checkpoint primitives, `AgentEvent` | Multiple sessions, workspace roots, HTTP/SSE, UI state, default coding tool pack, product approval UX |
-| `@cortx/runtime` | Session lifecycle, multiple directories and agents, workspace validation, tool mounting, default capabilities, event history, host actions, run error normalization | UI rendering, HTTP authentication details, terminal shortcuts, browser state |
-| `@cortx/server` | REST/SSE, authentication, CORS, short tokens, HTTP error formatting, log redaction | Independent session manager, workspace policy, or agent loop semantics |
-| `@cortx/tui` | Ink UI, local/remote adapters, input history, shortcuts, approval display, terminal rendering | Assemble tools bypassing runtime or copy the server session manager |
-| `@cortx/web` | React UI, server client, SSE consumption, session state display | Run local agents or filesystem tools in the browser, or import core/runtime/workspace-tools to execute local capabilities |
-| `@cortx/sdk` | Stable types, helpers, and extension point constants for plugin and tool authors | Product defaults and runtime host policy |
+| `@cortx-ai/core` | Single-agent loop, model streaming, tool pipeline, policy/transform/observer/error recovery, AbortSignal, timeout, checkpoint primitives, `AgentEvent` | Multiple sessions, workspace roots, HTTP/SSE, UI state, default coding tool pack, product approval UX |
+| `@cortx-ai/runtime` | Session lifecycle, multiple directories and agents, workspace validation, tool mounting, default capabilities, event history, host actions, run error normalization | UI rendering, HTTP authentication details, terminal shortcuts, browser state |
+| `@cortx-ai/server` | REST/SSE, authentication, CORS, short tokens, HTTP error formatting, log redaction | Independent session manager, workspace policy, or agent loop semantics |
+| `@cortx-ai/tui` | Ink UI, local/remote adapters, input history, shortcuts, approval display, terminal rendering | Assemble tools bypassing runtime or copy the server session manager |
+| `@cortx-ai/web` | React UI, server client, SSE consumption, session state display | Run local agents or filesystem tools in the browser, or import core/runtime/workspace-tools to execute local capabilities |
+| `@cortx-ai/sdk` | Stable types, helpers, and extension point constants for plugin and tool authors | Product defaults and runtime host policy |
 
 ## Stable Core Boundary
 
-`@cortx/core` aims to support arbitrary agents with little future change to its foundations.
+`@cortx-ai/core` aims to support arbitrary agents with little future change to its foundations.
 
 Core should stably provide:
 
@@ -436,7 +436,7 @@ Required coverage:
 
 At over 95% completion, this design should satisfy:
 
-- `@cortx/runtime` operates as a multi-session host.
+- `@cortx-ai/runtime` operates as a multi-session host.
 - Server delegates all session actions to runtime.
 - TUI local/remote control sessions through one abstraction.
 - Web is remote-only and imports no local agent execution packages.

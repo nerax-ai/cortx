@@ -1,8 +1,8 @@
 import { describe, expect, test } from 'bun:test';
-import type { PortableCommandEnvelope, PortableQueryEnvelope, PortableProcessOperation } from '@cortx/sdk';
+import type { PortableCommandEnvelope, PortableQueryEnvelope, PortableProcessOperation } from '@cortx-ai/sdk';
 import { OperationsController, type PortableTransport, type PortableTransportResult } from '../src/index';
 
-describe('@cortx/client OperationsController', () => {
+describe('@cortx-ai/client OperationsController', () => {
   test('a late cursor page adds output without undoing a newer lifecycle snapshot', async () => {
     const gate = Promise.withResolvers<PortableProcessOperation>();
     const initial = operation() as PortableProcessOperation;

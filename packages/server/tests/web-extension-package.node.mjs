@@ -1,11 +1,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import * as server from '@cortx/server/web-extension-host';
+import * as server from '@cortx-ai/server/web-extension-host';
 import { mkdtemp, writeFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
-import { ProjectDomain } from '@cortx/runtime';
+import { ProjectDomain } from '@cortx-ai/runtime';
 import { createMemoryPluginRuntimeDomain, MemoryPluginSecretsBackend } from '@nerax-ai/plugin';
 
 test('built public host entry points load on Node without Bun or a TypeScript loader', () => {

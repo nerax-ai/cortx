@@ -1,6 +1,6 @@
 import type { LanguageClient } from '@synax-ai/core';
 import { createHash } from 'node:crypto';
-import { Cortx } from '@cortx/core';
+import { Cortx } from '@cortx-ai/core';
 import type {
   AgentDurableRunStore,
   AgentBoundaryContext,
@@ -11,14 +11,14 @@ import type {
   Logger,
   SkillInfo,
   Tool,
-} from '@cortx/sdk';
+} from '@cortx-ai/sdk';
 import {
   DEFAULT_MODEL_REQUEST_TIMEOUT_MS,
   DEFAULT_TURN_TIMEOUT_MS,
   createEmptyAgentRuntimeExtensions,
   mergeAgentRuntimeExtensions,
   parseCortxContributionReference,
-} from '@cortx/sdk';
+} from '@cortx-ai/sdk';
 import {
   SubAgentSessionStore,
   createDefaultSafetyExtensions,
@@ -534,4 +534,4 @@ function estimateToolDefinitionTokens(tools: Tool[]): number {
 export function estimateMessageTokens(messages: LanguageMessage[]): number {
   return estimateJsonTokens(messages);
 }
-import { createInteractionPort } from '@cortx/core';
+import { createInteractionPort } from '@cortx-ai/core';

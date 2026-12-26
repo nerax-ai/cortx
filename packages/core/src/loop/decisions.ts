@@ -1,4 +1,4 @@
-import { snapshotAgentData } from '@cortx/sdk';
+import { snapshotAgentData } from '@cortx-ai/sdk';
 import type {
   AgentBoundaryContext,
   AgentInput,
@@ -6,7 +6,7 @@ import type {
   AgentRuntimeExtensions,
   AgentModelRequestInput,
   AgentToolInput,
-} from '@cortx/sdk';
+} from '@cortx-ai/sdk';
 import { assertTurnDeadline, withAbortSignal, withTurnDeadline, type AgentLoopRuntime } from './pipeline.js';
 import { parseToolInput, parseToolInputError, toolDecisionOutput } from './tool-phase.js';
 

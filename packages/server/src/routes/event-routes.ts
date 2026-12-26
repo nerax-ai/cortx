@@ -4,14 +4,14 @@ import type {
   AgentEvent,
   RuntimeAgentEventEnvelope,
   RuntimeAgentStreamEnvelope,
-} from '@cortx/sdk';
+} from '@cortx-ai/sdk';
 import {
   RuntimeError,
   type CortxRuntime,
   type RuntimeSessionInfo,
   type SessionSummaryChange,
   type SessionSummaryProjection,
-} from '@cortx/runtime';
+} from '@cortx-ai/runtime';
 import { getAuthPrincipal } from '../auth.js';
 import {
   errorResponse,

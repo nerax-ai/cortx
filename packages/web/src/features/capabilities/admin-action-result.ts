@@ -1,4 +1,4 @@
-import type { PortableAdminCommandResult } from '@cortx/sdk/admin';
+import type { PortableAdminCommandResult } from '@cortx-ai/sdk/admin';
 
 /** An accepted HTTP request is not necessarily a successful administration action. */
 export function assertAdminActionSucceeded(result: PortableAdminCommandResult): void {

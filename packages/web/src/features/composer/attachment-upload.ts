@@ -1,4 +1,4 @@
-import type { WorkbenchController } from '@cortx/client';
+import type { WorkbenchController } from '@cortx-ai/client';
 import { safeAttachmentName, type ComposerAttachment } from './attachments';
 
 export interface BrowserAttachmentFile {

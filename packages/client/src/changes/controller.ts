@@ -7,7 +7,7 @@ import {
   type PortableJsonValue,
   type PortableQueryEnvelope,
   type PortableResourceReference,
-} from '@cortx/sdk/envelopes';
+} from '@cortx-ai/sdk/envelopes';
 import type {
   PortableChangesSnapshot,
   PortableGitBranch,
@@ -15,7 +15,7 @@ import type {
   PortableGitMutationResult,
   PortableGitStatusSummary,
   PortableReviewSummary,
-} from '@cortx/sdk/changes';
+} from '@cortx-ai/sdk/changes';
 import type { PortableTransport } from '../transport/index.js';
 import { immutable } from '../shared/immutable.js';
 

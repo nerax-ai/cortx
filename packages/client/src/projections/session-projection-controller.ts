@@ -5,7 +5,7 @@ import {
   type PortableJsonValue,
   type PortableProjectSession,
   type PortableQueryEnvelope,
-} from '@cortx/sdk/envelopes';
+} from '@cortx-ai/sdk/envelopes';
 import type { PortableStreamSubscription, PortableTransport, PortableTransportResult } from '../transport/index.js';
 import { immutable } from '../shared/immutable.js';
 import { parseProjectionCommit, portableProjectSession } from './projection-values.js';

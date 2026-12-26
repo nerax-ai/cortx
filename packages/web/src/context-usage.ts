@@ -1,6 +1,6 @@
 import { formatNumber } from './locales/locale';
-import type { ContextUsageBreakdownEntry, ContextUsageFacts, ContextUsageSource } from '@cortx/sdk';
-import type { TokenUsage } from '@cortx/client';
+import type { ContextUsageBreakdownEntry, ContextUsageFacts, ContextUsageSource } from '@cortx-ai/sdk';
+import type { TokenUsage } from '@cortx-ai/client';
 
 export type ContextUsageSummary = ContextUsageFacts & { usedSource?: ContextUsageSource };
 export type ContextUsageRow = ContextUsageBreakdownEntry;

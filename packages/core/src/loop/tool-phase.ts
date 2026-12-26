@@ -7,7 +7,7 @@ import type {
   Tool,
   ToolContext,
   ToolResult,
-} from '@cortx/sdk';
+} from '@cortx-ai/sdk';
 import { AgentEventQueue, drainQueuedEvents } from './events.js';
 import { assertTurnDeadline, emitPhaseEvent, recordEventCheckpoint, withAbortSignal, withTurnDeadline, type AgentLoopRuntime } from './pipeline.js';
 import { userAbortError } from './errors.js';
@@ -21,7 +21,7 @@ export interface ToolExecOutput {
   details?: unknown;
   disposition?: 'executed' | 'denied' | 'short_circuit' | 'invalid_input';
   uncertain?: boolean;
-  outcome?: import('@cortx/sdk').AgentToolOutcome;
+  outcome?: import('@cortx-ai/sdk').AgentToolOutcome;
 }
 
 export interface PendingToolExecution {
@@ -40,7 +40,7 @@ export interface ToolPhaseBaseContext {
   toolTimeoutMs?: number;
   askUser?: (question: string, toolCallId: string) => Promise<string>;
   hasUI?: boolean | (() => boolean);
-  ui?: import('@cortx/sdk').InteractionPort;
+  ui?: import('@cortx-ai/sdk').InteractionPort;
   controller?: AgentController;
 }
 
@@ -163,7 +163,7 @@ export async function runToolCall(
 
   let uncertain = false;
   let result: ToolResult;
-  let outcome: import('@cortx/sdk').AgentToolOutcome;
+  let outcome: import('@cortx-ai/sdk').AgentToolOutcome;
   try {
     throwIfAborted(toolAbort.signal);
     assertTurnDeadline((baseCtx as { turnDeadline?: AgentLoopRuntime['turnDeadline'] }).turnDeadline);

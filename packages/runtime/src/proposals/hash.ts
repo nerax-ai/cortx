@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import type { PortableJsonValue } from '@cortx/sdk';
+import type { PortableJsonValue } from '@cortx-ai/sdk';
 import type { ActionProposalBinding } from './types.js';
 import { normalizeEgressPolicy, normalizeDestination } from '../policy/egress.js';
 

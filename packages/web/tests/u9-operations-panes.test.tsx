@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import type { OperationsController, OperationsControllerSnapshot } from '@cortx/client';
+import type { OperationsController, OperationsControllerSnapshot } from '@cortx-ai/client';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { BrowserPane } from '../src/features/browser/BrowserPane';
 import { JobsPane } from '../src/features/jobs/JobsPane';

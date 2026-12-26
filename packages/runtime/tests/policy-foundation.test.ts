@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import type { PortableCommandEnvelope } from '@cortx/sdk';
+import type { PortableCommandEnvelope } from '@cortx-ai/sdk';
 import {
   ActionAdmissionBoundary,
   ACTION_CAPABILITIES,

@@ -1,4 +1,4 @@
-import type { WebRunPhase, WebSessionHealth } from '@cortx/client';
+import type { WebRunPhase, WebSessionHealth } from '@cortx-ai/client';
 
 export type ComposerAction = 'send' | 'queue' | 'abort' | 'resume' | 'recover' | 'answer' | 'approve' | 'repair' | 'none';
 

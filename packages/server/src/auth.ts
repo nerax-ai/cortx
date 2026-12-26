@@ -7,12 +7,12 @@ import {
   type PortableActorKind,
   type PortableDelegationHop,
   type PortableExecutionProfile,
-} from '@cortx/sdk';
+} from '@cortx-ai/sdk';
 import type { PluginAdminGrant } from '@synax-ai/sdk';
 import type {
   RuntimeApprovalMode,
   RuntimeDefaultCapabilities,
-} from '@cortx/runtime';
+} from '@cortx-ai/runtime';
 
 export interface ServerAuthKey {
   id?: string;

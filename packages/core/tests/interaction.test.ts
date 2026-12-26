@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test';
 import { AgentLoopController } from '../src/types.js';
 import { createInteractionPort } from '../src/interaction.js';
-import type { AgentEvent } from '@cortx/sdk';
+import type { AgentEvent } from '@cortx-ai/sdk';
 
 test('typed request is registered before synchronous host reply and cannot approve a legacy question', async () => {
   const controller = new AgentLoopController();
@@ -45,13 +45,13 @@ test('finite responses distinguish cancel, timeout, abort, unavailable and failu
 
 test('pending select and settled answer are snapshots, not caller-owned mutable objects', async () => {
   const controller = new AgentLoopController();
-  const request: import('@cortx/sdk').InteractionRequest = { requestId: 'snapshot', kind: 'interaction', prompt: 'Pick', interaction: { kind: 'select', prompt: 'Pick', options: [{ id: 'original', label: 'Original' }] }, context: { sessionId: 'one' } };
+  const request: import('@cortx-ai/sdk').InteractionRequest = { requestId: 'snapshot', kind: 'interaction', prompt: 'Pick', interaction: { kind: 'select', prompt: 'Pick', options: [{ id: 'original', label: 'Original' }] }, context: { sessionId: 'one' } };
   const result = controller.requestInteraction(request, event => {
     if (event.type === 'user_request' && event.request.interaction?.kind === 'select') event.request.interaction.options[0].id = 'published-mutation';
   });
   if (request.interaction.kind === 'select') request.interaction.options[0].id = 'caller-mutation';
   expect(controller.answerInteraction('snapshot', { status: 'answered', value: 'caller-mutation' })).toBe(false);
-  const answer: import('@cortx/sdk').InteractionAnswer = { status: 'answered', value: 'original' };
+  const answer: import('@cortx-ai/sdk').InteractionAnswer = { status: 'answered', value: 'original' };
   expect(controller.answerInteraction('snapshot', answer)).toBe(true);
   answer.value = 'late-mutation';
   expect(await result).toEqual({ status: 'answered', value: 'original' });

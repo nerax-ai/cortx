@@ -1,4 +1,4 @@
-import type { PortableActionDescriptor } from '@cortx/sdk';
+import type { PortableActionDescriptor } from '@cortx-ai/sdk';
 import { defineActionDescriptor } from '../../policy/descriptor.js';
 
 function childDescriptor(

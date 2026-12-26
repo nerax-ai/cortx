@@ -5,14 +5,14 @@ import {
   PORTABLE_ENVELOPE_PROTOCOL_VERSION,
   type PortableJsonValue,
   type PortableResourceReference,
-} from '@cortx/sdk';
+} from '@cortx-ai/sdk';
 import {
   BrowserPreviewDomainError,
   RuntimeError,
   type BrowserPreviewDomainService,
   type ProcessDomainService,
   type ProductDomainService,
-} from '@cortx/runtime';
+} from '@cortx-ai/runtime';
 import { readOptionalJson, requireString } from '../http.js';
 import {
   authenticatedActor,

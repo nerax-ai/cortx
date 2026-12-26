@@ -1,6 +1,6 @@
 import { useTranslation } from '../locales/locale';
 import { useRef, useState } from 'react';
-import { contextLog, type ContextLog, type ChangeReader, type WebRuntimeSessionInfo } from '@cortx/client';
+import { contextLog, type ContextLog, type ChangeReader, type WebRuntimeSessionInfo } from '@cortx-ai/client';
 
 export function ContextLogPanel({ session, read }: { session: WebRuntimeSessionInfo; read: ChangeReader }) {
   const t = useTranslation();

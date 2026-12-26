@@ -9,8 +9,8 @@ import {
   multiToolResponse,
   createTestLogger,
 } from './helpers.js';
-import type { AgentLanguageClient } from '@cortx/sdk';
-import type { AgentEvent, AgentLifecycleContribution, Tool } from '@cortx/sdk';
+import type { AgentLanguageClient } from '@cortx-ai/sdk';
+import type { AgentEvent, AgentLifecycleContribution, Tool } from '@cortx-ai/sdk';
 import { runToolCall } from '../../src/loop/tool-phase.js';
 import { validateToolInput } from '../../src/loop/tool-schema.js';
 

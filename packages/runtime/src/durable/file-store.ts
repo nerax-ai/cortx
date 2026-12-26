@@ -10,7 +10,7 @@ import {
   parseRuntimeSubAgentSessionSnapshot,
   serializeRuntimeEventEnvelopeSnapshot,
 } from './migrations.js';
-import type { AgentRunCheckpoint } from '@cortx/sdk';
+import type { AgentRunCheckpoint } from '@cortx-ai/sdk';
 import { serializeCheckpointFile } from './checkpoint-file.js';
 import type {
   RuntimeDurableRunStore,

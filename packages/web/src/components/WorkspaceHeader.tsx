@@ -1,7 +1,7 @@
 import { formatNumber, useLocale, useTranslation } from '../locales/locale';
 import { Popover } from '@base-ui-components/react/popover';
 import { useState } from 'react';
-import type { AgentStatus, WebEventConnectionState, WebRuntimeSessionInfo } from '@cortx/client';
+import type { AgentStatus, WebEventConnectionState, WebRuntimeSessionInfo } from '@cortx-ai/client';
 import { compactPath, statusTone, surface } from '../design';
 import type { WorkspacePanelTab } from './InspectorPanel';
 import { ChangesIcon, FolderIcon, MoreIcon, RefreshIcon, TerminalIcon } from './Icons';

@@ -1,6 +1,6 @@
 import { createRoot } from 'react-dom/client';
 import { StrictMode, useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import { CortxApiClient, SessionController, interactionRequestKey } from '@cortx/client';
+import { CortxApiClient, SessionController, interactionRequestKey } from '@cortx-ai/client';
 import { ExtensionHostProvider, ExtensionContent, ExtensionCommands, ExtensionSettings, useWebExtensions } from '../../src/workbench/extension-host.js';
 import { MessageBubble } from '../../src/components/MessageBubble.js';
 import { ToolCard } from '../../src/components/ToolCard.js';

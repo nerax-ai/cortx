@@ -1,7 +1,7 @@
 import { formatDate, useLocale, useTranslation } from '../../locales/locale';
 import { useState } from 'react';
 import { usePanelAction } from '../orchestration/use-panel-action';
-import type { OrchestrationController, OrchestrationControllerSnapshot } from '@cortx/client';
+import type { OrchestrationController, OrchestrationControllerSnapshot } from '@cortx-ai/client';
 
 export function AutomationCenter({ controller, snapshot, projectId }: { controller: OrchestrationController; snapshot: OrchestrationControllerSnapshot; projectId: string }) {
   const t = useTranslation();

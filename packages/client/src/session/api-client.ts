@@ -1,4 +1,4 @@
-import type { RuntimeAgentEventEnvelope } from '@cortx/sdk';
+import type { RuntimeAgentEventEnvelope } from '@cortx-ai/sdk';
 import { authenticatedFetch, createHttpConnection, type HttpConnection } from '../http/http-client.js';
 import type {
   WebAgentInfo,
@@ -143,7 +143,7 @@ export class CortxApiClient {
     return (await this.#mutation(sessionId, 'answer', { toolCallId, response, ...command, expectedRequest })).session;
   }
 
-  async answerInteraction(sessionId: string, requestId: string, answer: import('@cortx/sdk').InteractionAnswer, command: WebCommandMetadata): Promise<WebRuntimeSessionInfo> {
+  async answerInteraction(sessionId: string, requestId: string, answer: import('@cortx-ai/sdk').InteractionAnswer, command: WebCommandMetadata): Promise<WebRuntimeSessionInfo> {
     return (await this.#mutation(sessionId, 'answer', { requestId, answer, ...command })).session;
   }
 
@@ -188,7 +188,7 @@ export class CortxApiClient {
     return this.#json(`/workspaces/directories${query}`, {}, 'Browse workspaces failed');
   }
 
-  async manageAgentPlugin(id: string, change: import('@cortx/sdk').AgentPluginChange): Promise<WebAgentPluginInfo> {
+  async manageAgentPlugin(id: string, change: import('@cortx-ai/sdk').AgentPluginChange): Promise<WebAgentPluginInfo> {
     return (await this.#json<{ plugin: WebAgentPluginInfo }>(`/agent-plugins/${encodeURIComponent(id)}`, { method: 'PATCH', body: JSON.stringify(change) }, 'Manage AgentPlugin failed')).plugin;
   }
   async updateAgentPlugin(id: string, source: WebAgentPluginUpdateRequest = {}): Promise<WebAgentPluginInfo> {

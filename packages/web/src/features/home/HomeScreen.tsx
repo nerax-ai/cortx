@@ -1,5 +1,5 @@
-import type { WebRuntimeSessionInfo } from '@cortx/client';
-import type { PortableProject, PortableProjectSession } from '@cortx/sdk';
+import type { WebRuntimeSessionInfo } from '@cortx-ai/client';
+import type { PortableProject, PortableProjectSession } from '@cortx-ai/sdk';
 import { MessageIcon, FolderIcon } from '../../components/Icons';
 import { useState } from 'react';
 import { usePanelAction } from '../orchestration/use-panel-action';

@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
-import { type PortableCommandEnvelope } from '@cortx/sdk';
-import { ACTION_CAPABILITIES, defineActionDescriptor } from '@cortx/runtime';
+import { type PortableCommandEnvelope } from '@cortx-ai/sdk';
+import { ACTION_CAPABILITIES, defineActionDescriptor } from '@cortx-ai/runtime';
 import { SharedServerAuthorizationMiddleware, actorFromAuthPrincipal } from '../src/authorization';
 import type { AuthPrincipal } from '../src/auth';
 

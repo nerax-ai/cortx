@@ -32,7 +32,7 @@ describe('architecture boundaries', () => {
 
   test('core source does not import host/runtime/frontend packages', async () => {
     const coreSrc = join(import.meta.dir, '..', '..', 'core', 'src');
-    const forbidden = ['@cortx/runtime', '@cortx/server', '@cortx/tui', '@cortx/web'];
+    const forbidden = ['@cortx-ai/runtime', '@cortx-ai/server', '@cortx-ai/tui', '@cortx-ai/web'];
     const forbiddenProductPaths = ['./skill/', './skill', 'sub-agent-session', 'safety-policy'];
 
     for (const file of await walk(coreSrc)) {
@@ -55,7 +55,7 @@ describe('architecture boundaries', () => {
       const deps = { ...pkg.dependencies, ...pkg.devDependencies };
       expect(
         deps['@cortx/code'],
-        `@cortx/${packageDir} should receive workspace tools through runtime/plugin mounting`,
+        `@cortx-ai/${packageDir} should receive workspace tools through runtime/plugin mounting`,
       ).toBeUndefined();
 
       const srcDir = join(import.meta.dir, '..', '..', packageDir, 'src');
@@ -76,12 +76,12 @@ describe('architecture boundaries', () => {
     const files = await walk(serverSrc);
 
     expect(await pathExists(join(serverSrc, 'session-manager.ts'))).toBe(false);
-    expect(serverPkg.dependencies?.['@cortx/core']).toBeUndefined();
+    expect(serverPkg.dependencies?.['@cortx-ai/core']).toBeUndefined();
 
     let importsRuntime = false;
     for (const file of files) {
       const source = await readFile(file, 'utf8');
-      if (source.includes('@cortx/runtime')) importsRuntime = true;
+      if (source.includes('@cortx-ai/runtime')) importsRuntime = true;
 
       expect(source, `${file} must not construct Cortx directly`).not.toMatch(/\bnew\s+Cortx\b/);
       expect(source, `${file} must not import workspace tool packs directly`).not.toContain('@cortx/code');
@@ -97,17 +97,17 @@ describe('architecture boundaries', () => {
     const tuiPkg = JSON.parse(await readFile(join(import.meta.dir, '..', '..', 'tui', 'package.json'), 'utf8')) as {
       dependencies?: Record<string, string>;
     };
-    expect(tuiPkg.dependencies?.['@cortx/core']).toBeUndefined();
+    expect(tuiPkg.dependencies?.['@cortx-ai/core']).toBeUndefined();
     const tuiSrc = join(import.meta.dir, '..', '..', 'tui', 'src');
     for (const file of await walk(tuiSrc)) {
       const source = await readFile(file, 'utf8');
-      expect(source, `${file} must not import @cortx/core directly`).not.toContain('@cortx/core');
+      expect(source, `${file} must not import @cortx-ai/core directly`).not.toContain('@cortx-ai/core');
     }
   });
 
   test('web source remains a remote-only client', async () => {
     const webSrc = join(import.meta.dir, '..', '..', 'web', 'src');
-    const forbidden = ['@cortx/core', '@cortx/runtime', '@cortx/code'];
+    const forbidden = ['@cortx-ai/core', '@cortx-ai/runtime', '@cortx/code'];
 
     for (const file of await walk(webSrc)) {
       const source = await readFile(file, 'utf8');

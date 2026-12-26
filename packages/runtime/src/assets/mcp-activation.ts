@@ -8,7 +8,7 @@ import { ToolListChangedNotificationSchema } from '@modelcontextprotocol/sdk/typ
 import { AjvJsonSchemaValidator } from '@modelcontextprotocol/sdk/validation/ajv';
 import type { JsonSchemaType } from '@modelcontextprotocol/sdk/validation';
 import type { Transport } from '@modelcontextprotocol/sdk/shared/transport.js';
-import type { Tool } from '@cortx/sdk';
+import type { Tool } from '@cortx-ai/sdk';
 import type { CortxHostScope } from '../host-scope.js';
 import type { PluginMcpResource } from './agent-plugin.js';
 import { withInstalledResource, type InstalledHookReference } from './agent-plugin-registry.js';

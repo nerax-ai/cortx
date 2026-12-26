@@ -1,4 +1,4 @@
-import type { PortableActionProposal } from '@cortx/sdk';
+import type { PortableActionProposal } from '@cortx-ai/sdk';
 import { ActionProposalError } from './errors.js';
 import type { ActionProposalCasExpectation, ActionProposalRepository } from './types.js';
 

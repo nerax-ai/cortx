@@ -1,8 +1,8 @@
 import { mkdir, copyFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import type { ProjectDomain } from '@cortx/runtime';
-import type { RuntimeCommand } from '@cortx/sdk';
+import type { ProjectDomain } from '@cortx-ai/runtime';
+import type { RuntimeCommand } from '@cortx-ai/sdk';
 import { authorizeWebExtensionAssets } from '../src/web-extension-host';
 
 /** Test-owned author using the original trusted asset and Registry admission. */

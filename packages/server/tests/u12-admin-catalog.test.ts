@@ -9,7 +9,7 @@ import {
   EphemeralKeyCustodian,
   MemoryAdminRepository,
   createActor,
-} from '@cortx/runtime';
+} from '@cortx-ai/runtime';
 import type { PluginAdminService, ProviderConfig } from '@synax-ai/sdk';
 import { CanonicalPluginAdminAdapter } from '../src/admin-composition';
 import { createServerAdminCatalogProjection } from '../src/admin-catalog-projection';

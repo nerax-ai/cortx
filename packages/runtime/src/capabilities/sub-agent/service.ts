@@ -15,7 +15,7 @@ import {
   type PortableProjectSession,
   type PortableSessionContextInventoryItem,
   type PortableSessionContextSnapshot,
-} from '@cortx/sdk';
+} from '@cortx-ai/sdk';
 import { ACTION_CAPABILITIES, delegateActor } from '../../actors/index.js';
 import { ActionAdmissionBoundary } from '../../policy/admission.js';
 import { ProductDomainError } from '../../product-sessions/errors.js';

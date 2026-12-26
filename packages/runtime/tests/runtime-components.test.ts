@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 import type { LanguageClient } from '@synax-ai/core';
-import { noopLogger, type AgentEvent } from '@cortx/sdk';
+import { noopLogger, type AgentEvent } from '@cortx-ai/sdk';
 import { SubAgentSessionStore } from '../src/capabilities/sub-agent/session-store.js';
 import { RuntimeHostFactory } from '../src/host/runtime-host-factory.js';
 import { CortxHostScope } from '../src/host-scope.js';

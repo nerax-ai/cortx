@@ -1,6 +1,6 @@
 import { createStorage } from '@nerax-ai/storage';
 import type { ProviderConfig, GroupConfig } from '@synax-ai/sdk';
-import type { CortxContributionConfig } from '@cortx/sdk';
+import type { CortxContributionConfig } from '@cortx-ai/sdk';
 
 export interface CortxConfig {
   model: string;
@@ -28,7 +28,7 @@ export interface CortxConfig {
 
 const DEFAULT_CONFIG: CortxConfig = {
   model: 'default',
-  system: 'You are a helpful coding assistant. You have access to tools to read, write, and execute code.',
+  system: 'You are a helpful coding assistant.',
   maxIterations: 200,
 };
 

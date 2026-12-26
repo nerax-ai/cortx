@@ -7,7 +7,7 @@ import {
   type PortableProjectSession,
   type PortableQueryEnvelope,
   type PortableResourceReference,
-} from '@cortx/sdk/envelopes';
+} from '@cortx-ai/sdk/envelopes';
 import type {
   PortableAutomation,
   PortableGoal,
@@ -23,7 +23,7 @@ import type {
   PortableWorkflowDefinition,
   PortableWorkflowRun,
   PortableWorkflowStageDefinition,
-} from '@cortx/sdk/orchestration';
+} from '@cortx-ai/sdk/orchestration';
 import type { PortableTransport } from '../transport/index.js';
 import { immutable } from '../shared/immutable.js';
 import { stableJson } from '../shared/stable-json.js';

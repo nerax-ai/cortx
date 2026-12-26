@@ -1,4 +1,4 @@
-import type { PortableActorKind, PortableDelegationHop } from '@cortx/sdk';
+import type { PortableActorKind, PortableDelegationHop } from '@cortx-ai/sdk';
 
 export const U13_REQUIRED_ACTOR_CLASSES = [
   'human-creator',

@@ -3,7 +3,7 @@
 > Reading note (2026-07-26): The current top-level architecture entry point is `docs/architecture/cortx-core-runtime-blueprint.md`. This document remains a focused runtime host contract, supplementing session/action/event/workspace boundaries.
 
 This document defines Cortx’s subsequent core layering: `core + runtime + thin frontends`.
-The goal is a stable, concise, reusable single-agent execution kernel in `@cortx/core`; a multi-session, multi-directory, multi-agent host in `@cortx/runtime`; and TUI, Web, and future Desktop frontends controlling the same runtime contract.
+The goal is a stable, concise, reusable single-agent execution kernel in `@cortx-ai/core`; a multi-session, multi-directory, multi-agent host in `@cortx-ai/runtime`; and TUI, Web, and future Desktop frontends controlling the same runtime contract.
 
 ## Goals
 
@@ -18,11 +18,11 @@ The architectural goal is for core to support only fundamental semantics every a
 
 ```mermaid
 flowchart TB
-  Core["@cortx/core\nsingle-agent execution kernel"]
-  Runtime["@cortx/runtime\nmulti-session execution host"]
-  Server["@cortx/server\nHTTP/SSE adapter"]
-  Tui["@cortx/tui\nlocal runtime or remote server"]
-  Web["@cortx/web\nremote frontend"]
+  Core["@cortx-ai/core\nsingle-agent execution kernel"]
+  Runtime["@cortx-ai/runtime\nmulti-session execution host"]
+  Server["@cortx-ai/server\nHTTP/SSE adapter"]
+  Tui["@cortx-ai/tui\nlocal runtime or remote server"]
+  Web["@cortx-ai/web\nremote frontend"]
   Desktop["future desktop\nembedded runtime or server client"]
   WorkspaceTools["cortx-plugins/workspace-tools\nofficial tool plugin"]
   Plugins["official/user plugins\nskills/tools/policies/sub-agents"]
@@ -50,16 +50,16 @@ Core principles:
 
 | Package | Should own | Should not own |
 | ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| `@cortx/core` | Single-agent loop, model stream, tool execution pipeline, extension hooks, event emission, checkpoint/resume primitives, control signals | Multiple-session map, HTTP/SSE, TUI/Web state, multi-workspace selection, workspace root policy, product default tools |
-| `@cortx/runtime` | Session lifecycle, multi-directory workspace validation, plugin mounting policy, default capabilities, event history, prompt/steer/follow-up/answer/abort/resume, run error normalization | Specific workspace tool implementations, UI rendering, HTTP authentication details, browser state, terminal keybindings |
-| `@cortx/server` | Expose runtime REST/SSE API, authentication, CORS, short-lived SSE tokens, HTTP error formatting | Create and manage `Cortx` sessions itself, bypass runtime workspace validation, maintain separate agent semantics |
-| `@cortx/tui` | Ink UI, terminal input, message history, shortcuts, local/remote runtime adapter, approval interaction | Copy server session manager directly or run workspace tools bypassing runtime |
-| `@cortx/web` | React UI, server client, SSE event consumption, session state display | Run local agents or access local filesystems in the browser, import core/runtime/workspace-tools to execute local capabilities |
-| `@cortx/sdk` | Stable types, helpers, and extension point constants for plugin and tool authors | Specific product defaults or runtime host policy |
+| `@cortx-ai/core` | Single-agent loop, model stream, tool execution pipeline, extension hooks, event emission, checkpoint/resume primitives, control signals | Multiple-session map, HTTP/SSE, TUI/Web state, multi-workspace selection, workspace root policy, product default tools |
+| `@cortx-ai/runtime` | Session lifecycle, multi-directory workspace validation, plugin mounting policy, default capabilities, event history, prompt/steer/follow-up/answer/abort/resume, run error normalization | Specific workspace tool implementations, UI rendering, HTTP authentication details, browser state, terminal keybindings |
+| `@cortx-ai/server` | Expose runtime REST/SSE API, authentication, CORS, short-lived SSE tokens, HTTP error formatting | Create and manage `Cortx` sessions itself, bypass runtime workspace validation, maintain separate agent semantics |
+| `@cortx-ai/tui` | Ink UI, terminal input, message history, shortcuts, local/remote runtime adapter, approval interaction | Copy server session manager directly or run workspace tools bypassing runtime |
+| `@cortx-ai/web` | React UI, server client, SSE event consumption, session state display | Run local agents or access local filesystems in the browser, import core/runtime/workspace-tools to execute local capabilities |
+| `@cortx-ai/sdk` | Stable types, helpers, and extension point constants for plugin and tool authors | Specific product defaults or runtime host policy |
 
 ## Core Stability Goal
 
-`@cortx/core` should approach a state where it supports arbitrary agents with little future change.
+`@cortx-ai/core` should approach a state where it supports arbitrary agents with little future change.
 
 Core should stably provide:
 
@@ -87,7 +87,7 @@ Use this rule to decide whether a new requirement belongs in core:
 
 ## Runtime Host Contract
 
-`@cortx/runtime` is the long-term agent host layer. Server can use it, and TUI local mode or future desktop can embed it directly.
+`@cortx-ai/runtime` is the long-term agent host layer. Server can use it, and TUI local mode or future desktop can embed it directly.
 
 Core actions exposed by runtime:
 
@@ -182,7 +182,7 @@ TUI/Web confirmation dialogs or rows are presentation only; the runtime/core pol
 
 ## Server as Adapter
 
-`@cortx/server` only exposes runtime as a network protocol.
+`@cortx-ai/server` only exposes runtime as a network protocol.
 
 The server API should cover:
 
@@ -231,8 +231,8 @@ Suggested error format:
 
 TUI should support both:
 
-- Local mode: embed `@cortx/runtime` for local terminals, local repositories, and low latency.
-- Remote mode: connect to `@cortx/server` for remote sessions, background sessions, and multi-machine scenarios.
+- Local mode: embed `@cortx-ai/runtime` for local terminals, local repositories, and low latency.
+- Remote mode: connect to `@cortx-ai/server` for remote sessions, background sessions, and multi-machine scenarios.
 
 TUI UI/store should not care whether events come from local runtime or remote SSE.
 Encapsulate differences in an adapter:
@@ -290,13 +290,13 @@ This keeps core from becoming a collection of every product default.
 
 | Requirement type | Preferred location |
 | ----------------------------------------------- | ------------------------------ |
-| Required single-agent loop semantics | `@cortx/core` |
-| New agent extension point type | `@cortx/sdk` + `@cortx/core` |
-| Multiple sessions, directories, default capability composition | `@cortx/runtime` |
+| Required single-agent loop semantics | `@cortx-ai/core` |
+| New agent extension point type | `@cortx-ai/sdk` + `@cortx-ai/core` |
+| Multiple sessions, directories, default capability composition | `@cortx-ai/runtime` |
 | Workspace file/command tools | Official `cortx-plugins/workspace-tools` plugin, mounted per session by runtime |
-| HTTP/SSE/auth/CORS/remote API                   | `@cortx/server`                |
-| Terminal layout, shortcuts, input experience | `@cortx/tui` |
-| Browser UI, dashboard, connection state | `@cortx/web` |
+| HTTP/SSE/auth/CORS/remote API                   | `@cortx-ai/server`                |
+| Terminal layout, shortcuts, input experience | `@cortx-ai/tui` |
+| Browser UI, dashboard, connection state | `@cortx-ai/web` |
 | Optional capabilities such as repo policy and review prompts | Runtime Extension or Agent Plugin |
 
 ## Three Parts Required Together in the First Version
@@ -304,7 +304,7 @@ This keeps core from becoming a collection of every product default.
 This architecture round delivers all three parts together:
 
 1. **Runtime host becomes the sole session host.**
-   - Add `@cortx/runtime`.
+   - Add `@cortx-ai/runtime`.
    - Runtime owns session lifecycle, workspace validation, event history, and prompt/steer/follow-up/answer/abort/resume.
    - Server and TUI local run agents through runtime.
 

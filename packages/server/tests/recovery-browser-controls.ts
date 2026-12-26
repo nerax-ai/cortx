@@ -1,5 +1,5 @@
-import type { AgentLanguageClient, LanguageMessage } from '@cortx/sdk';
-import type { CortxRuntime } from '@cortx/runtime';
+import type { AgentLanguageClient, LanguageMessage } from '@cortx-ai/sdk';
+import type { CortxRuntime } from '@cortx-ai/runtime';
 
 type FaultMode = 'response-loss' | 'request-loss' | 'delayed-failure';
 interface ArmedFault { mode: FaultMode; sessionId: string }

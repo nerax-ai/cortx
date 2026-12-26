@@ -9,7 +9,7 @@ import {
   DEFAULT_MODEL_REQUEST_TIMEOUT_MS,
   DEFAULT_TURN_TIMEOUT_MS,
   type CortxContributionConfig,
-} from '@cortx/sdk';
+} from '@cortx-ai/sdk';
 import type { GroupConfig, ProviderConfig } from '@synax-ai/sdk';
 import { existsSync } from 'node:fs';
 import { delimiter, dirname, parse, resolve } from 'node:path';
@@ -24,7 +24,7 @@ import {
   type RestrictedPluginGrantReview,
   type RuntimeApprovalMode,
   type WorkspaceToolMode,
-} from '@cortx/runtime';
+} from '@cortx-ai/runtime';
 import { createServerRuntime } from './server.js';
 import { configuredAuthPrincipals, resolveStartupApiKey, type ServerAuthKey } from './auth.js';
 import { actorFromAuthPrincipal } from './authorization.js';

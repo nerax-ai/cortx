@@ -1,10 +1,10 @@
-import type { PortableProject, PortableProjectSession } from '@cortx/sdk';
-import { ProductController, type ProductControllerSnapshot } from '@cortx/client';
+import type { PortableProject, PortableProjectSession } from '@cortx-ai/sdk';
+import { ProductController, type ProductControllerSnapshot } from '@cortx-ai/client';
 import type {
   SessionControllerSnapshot,
   WebCreateSessionRequest,
   WebRuntimeSessionInfo,
-} from '@cortx/client';
+} from '@cortx-ai/client';
 
 export type ProductWorkspacePhase = 'idle' | 'loading' | 'ready' | 'failed' | 'closed';
 
@@ -246,7 +246,7 @@ export class ProductWorkspaceController {
     return this.#copySession('duplicate', input);
   }
 
-  forkSession(input: import('@cortx/client').SessionCopyCommand): Promise<PortableProjectSession> {
+  forkSession(input: import('@cortx-ai/client').SessionCopyCommand): Promise<PortableProjectSession> {
     return this.#copySession('fork', input);
   }
 
@@ -314,7 +314,7 @@ export class ProductWorkspaceController {
 
   #copySession(
     mode: 'duplicate' | 'fork',
-    input: import('@cortx/client').SessionCopyCommand,
+    input: import('@cortx-ai/client').SessionCopyCommand,
   ): Promise<PortableProjectSession> {
     return this.#run(async () => {
       const session = await this.productController[mode === 'fork' ? 'forkSession' : 'duplicateSession'](input);

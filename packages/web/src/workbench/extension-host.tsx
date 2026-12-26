@@ -1,8 +1,8 @@
 import { useTranslation } from '../locales/locale';
 import { createContext, useContext, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
-import { WebExtensionRuntime, type WebMount, type WebUiContribution, type WebUiSnapshot } from '@cortx/client/web-extension';
-import type { UiProjection } from '@cortx/sdk';
-import type { CortxApiClient } from '@cortx/client';
+import { WebExtensionRuntime, type WebMount, type WebUiContribution, type WebUiSnapshot } from '@cortx-ai/client/web-extension';
+import type { UiProjection } from '@cortx-ai/sdk';
+import type { CortxApiClient } from '@cortx-ai/client';
 
 const empty: WebUiSnapshot = { connected: false, items: [], commands: [], diagnostics: [] };
 const noopSubscribe = () => () => {};

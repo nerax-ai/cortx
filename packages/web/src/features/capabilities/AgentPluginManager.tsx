@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import type { SessionController } from '@cortx/client';
-import type { AgentPluginCatalogEntry, AgentPluginChange } from '@cortx/sdk';
+import type { SessionController } from '@cortx-ai/client';
+import type { AgentPluginCatalogEntry, AgentPluginChange } from '@cortx-ai/sdk';
 import { formatNumber, useLocale, useTranslation } from '../../locales/locale';
 
 /** Resource inventory, deliberately separate from executable runtime Extensions. */

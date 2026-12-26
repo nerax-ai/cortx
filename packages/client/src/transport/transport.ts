@@ -4,7 +4,7 @@ import type {
   PortableJsonValue,
   PortableQueryEnvelope,
   PortableResourceReference,
-} from '@cortx/sdk/envelopes';
+} from '@cortx-ai/sdk/envelopes';
 
 export const CLIENT_TRANSPORT_PROTOCOL_VERSION = 1 as const;
 

@@ -1,8 +1,8 @@
 # Cortx Server API reference
 
-Last checked: 2026-09-04 against the current implementation of `packages/server/src/middleware/protocol.ts`, `packages/server/src/routes/*`, `server.ts`, `auth.ts`, `security.ts`, `plugin-admin-http.ts`, the Runtime aggregate commit log and `@cortx/client` profile/transport/projection controllers.
+Last checked: 2026-09-04 against the current implementation of `packages/server/src/middleware/protocol.ts`, `packages/server/src/routes/*`, `server.ts`, `auth.ts`, `security.ts`, `plugin-admin-http.ts`, the Runtime aggregate commit log and `@cortx-ai/client` profile/transport/projection controllers.
 
-This document describes the HTTP/SSE interfaces exposed by `@cortx/server` to Web, remote TUI, desktop and third-party clients. Server borrows the Host-injected `ProjectDomain` and exposes the sole online plugin control plane through the Host-owned `PluginAdminService`. Remote clients hold only an HTTP/SSE client and must never create a local Registry, Manager, writer lease or automatic local fallback. Actual agent execution belongs to `@cortx/runtime`; `@cortx/core` remains an agent foundation without host state.
+This document describes the HTTP/SSE interfaces exposed by `@cortx-ai/server` to Web, remote TUI, desktop and third-party clients. Server borrows the Host-injected `ProjectDomain` and exposes the sole online plugin control plane through the Host-owned `PluginAdminService`. Remote clients hold only an HTTP/SSE client and must never create a local Registry, Manager, writer lease or automatic local fallback. Actual agent execution belongs to `@cortx-ai/runtime`; `@cortx-ai/core` remains an agent foundation without host state.
 
 ## 1. Conventions
 
@@ -118,7 +118,7 @@ The shared protocol, Product, Workbench, Changes, Operations, Orchestration, Chi
 }
 ```
 
-All Session, product, asset and administration routes return the same portable typed `error` envelope. The top-level `kind` / `details` migration mirrors have been removed. React, TUI and other clients must consume `error.code`, `error.message`, `error.retryable` and `error.details` through `@cortx/client`, without duplicating the error state machine.
+All Session, product, asset and administration routes return the same portable typed `error` envelope. The top-level `kind` / `details` migration mirrors have been removed. React, TUI and other clients must consume `error.code`, `error.message`, `error.retryable` and `error.details` through `@cortx-ai/client`, without duplicating the error state machine.
 
 Common `code` / legacy `kind` and HTTP status values:
 
@@ -161,7 +161,7 @@ Authentication failures return HTTP 401; authentication and transport checks use
 
 ### 1.8 Client profile generation contract
 
-`@cortx/client` activates remote runtimes by Server profile:
+`@cortx-ai/client` activates remote runtimes by Server profile:
 
 - Each profile activation creates a new transport and first performs a compatibility handshake.
 - The handshake's `profileId` and `canonicalOrigin` must exactly match the user's selection. On mismatch, close the new transport and do not activate the cache.
@@ -169,7 +169,7 @@ Authentication failures return HTTP 401; authentication and transport checks use
 - Generation is checked before and after asynchronous operations. Late results from an old profile fail with `stale_generation` and cannot overwrite the new profile projection.
 - The same user action and revision/incarnation fence reuse a stable `commandId`; a changed fence generates a new identity and successful settlement clears the receipt.
 
-Web, remote TUI, desktop and automation adapters should therefore reuse `@cortx/client`, not independently maintain profile caches, retry command IDs or remote reducers.
+Web, remote TUI, desktop and automation adapters should therefore reuse `@cortx-ai/client`, not independently maintain profile caches, retry command IDs or remote reducers.
 
 ### 1.9 Aggregate commit, revision and cursor
 
@@ -624,7 +624,7 @@ Control frames:
 - `heartbeat`: connection remains alive; does not trigger a summary HTTP refetch.
 - `reset-required`: cursor expired, generation changed or client buffer overflowed; reread the corresponding baseline.
 
-`@cortx/client` `ProductController` and `SessionProjectionController` are the sole remote projection state layer. The former merges Project/Session with higher-revision-wins; on a Session sequence gap the latter preserves current content, uses a bounded buffer, fetches the authoritative Session baseline and applies the live tail behind a generation fence. React stores only UI preferences such as route, draft and panel.
+`@cortx-ai/client` `ProductController` and `SessionProjectionController` are the sole remote projection state layer. The former merges Project/Session with higher-revision-wins; on a Session sequence gap the latter preserves current content, uses a bounded buffer, fetches the authoritative Session baseline and applies the live tail behind a generation fence. React stores only UI preferences such as route, draft and panel.
 
 ## 6. Session lifecycle
 

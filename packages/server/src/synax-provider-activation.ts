@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import type { SecretRef } from '@nerax-ai/plugin';
 import type { Synax, SynaxSecretResolutionRequest } from '@synax-ai/core';
 import type { GroupConfig, Provider, ProviderConfig } from '@synax-ai/sdk';
-import { AdminDomainError, type PreparedAdminProvider, type ProviderValidationResult, type SynaxProviderConfiguration } from '@cortx/runtime';
+import { AdminDomainError, type PreparedAdminProvider, type ProviderValidationResult, type SynaxProviderConfiguration } from '@cortx-ai/runtime';
 
 const TRANSIENT_SECRET_BACKEND = 'cortx-admin-transient';
 

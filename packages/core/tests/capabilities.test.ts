@@ -3,8 +3,8 @@ import { mkdir, writeFile, rm } from 'node:fs/promises';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { Cortx, createEmptyAgentRuntimeExtensions } from '../src/index.js';
-import type { AgentLanguageClient } from '@cortx/sdk';
-import type { LanguageMessage } from '@cortx/sdk';
+import type { AgentLanguageClient } from '@cortx-ai/sdk';
+import type { LanguageMessage } from '@cortx-ai/sdk';
 
 let testDir: string;
 

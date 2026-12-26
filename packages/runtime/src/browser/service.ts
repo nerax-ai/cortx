@@ -7,7 +7,7 @@ import {
   type PortableBrowserPreviewBinding,
   type PortableProcessOperation,
   type WorkspacePreviewDescription,
-} from '@cortx/sdk';
+} from '@cortx-ai/sdk';
 
 const DEFAULT_TTL_MS = 30 * 60_000;
 const DEFAULT_MAX_RESPONSE_BYTES = 4 * 1024 * 1024;

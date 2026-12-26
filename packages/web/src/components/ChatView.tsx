@@ -1,8 +1,8 @@
 import { formatNumber, useLocale, useTranslation } from '../locales/locale';
 import { useRef, useEffect, useMemo, useState, useLayoutEffect, useCallback } from 'react';
 import { translate } from '../locales/locale';
-import type { AgentState } from '@cortx/client';
-import type { ActivityEntry, TurnEntry, TokenUsage, ToolCallEntry, AgentSessionSummary } from '@cortx/client';
+import type { AgentState } from '@cortx-ai/client';
+import type { ActivityEntry, TurnEntry, TokenUsage, ToolCallEntry, AgentSessionSummary } from '@cortx-ai/client';
 import type {
   WebAgentInfo,
   WebApprovalMode,
@@ -12,13 +12,13 @@ import type {
   WebToolProfileInfo,
   WebRuntimeSessionInfo,
   WebWorkspaceToolMode,
-} from '@cortx/client';
+} from '@cortx-ai/client';
 import { visibleActivityEntries } from '../activity';
 import type { ContextUsageSummary } from '../context-usage';
 import { PromptInput, buildPromptHistory, type QueuedPrompt } from './PromptInput';
 import { StreamingText } from './StreamingText';
 import { ThinkingPanel } from './ThinkingPanel';
-import type { AgentStatus } from '@cortx/client';
+import type { AgentStatus } from '@cortx-ai/client';
 import { surface } from '../design';
 import { CortxMark, RefreshIcon } from './Icons';
 import type { ComposerAttachment } from '../features/composer/attachments';

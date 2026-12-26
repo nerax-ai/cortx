@@ -4,7 +4,7 @@ import type {
   AgentEvent,
   RuntimeAgentEventEnvelope,
   RuntimeAgentStreamFrameEnvelope,
-} from '@cortx/sdk';
+} from '@cortx-ai/sdk';
 import { AgentStore, type AgentStoreEventInput } from './store.js';
 import type { PendingQuestion } from './types.js';
 import { interactionRequestKey } from './interaction-request.js';
@@ -457,7 +457,7 @@ export class SessionController {
     ), generation);
   }
 
-  async answerInteraction(requestId: string, answer: import('@cortx/sdk').InteractionAnswer, intent: ClientCommandIntent = {}): Promise<void> {
+  async answerInteraction(requestId: string, answer: import('@cortx-ai/sdk').InteractionAnswer, intent: ClientCommandIntent = {}): Promise<void> {
     const session = this.#requireActiveSession();
     const key = mutationKey(session.id, 'interaction-answer', requestId, JSON.stringify(answer));
     const visible = this.store.getState().pendingRequests?.find(request => request.requestId === requestId);

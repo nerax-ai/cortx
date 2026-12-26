@@ -6,7 +6,7 @@ import type {
   PortableEgressPolicy,
   PortableJsonValue,
   PortableResourceReference,
-} from '@cortx/sdk';
+} from '@cortx-ai/sdk';
 
 export interface ActionProposalBinding {
   parameters: PortableJsonValue;

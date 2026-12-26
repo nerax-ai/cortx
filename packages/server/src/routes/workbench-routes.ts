@@ -6,12 +6,12 @@ import {
   type PortableErrorEnvelope,
   type PortableJsonValue,
   type PortableResourceReference,
-} from '@cortx/sdk';
+} from '@cortx-ai/sdk';
 import {
   WorkbenchDomainError,
   type ProductDomainService,
   type WorkbenchDomainService,
-} from '@cortx/runtime';
+} from '@cortx-ai/runtime';
 import { readOptionalJson, requireString } from '../http.js';
 import {
   authenticatedActor,

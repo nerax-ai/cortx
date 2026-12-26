@@ -1,6 +1,6 @@
 import { describe, test, expect } from 'bun:test';
 import { createSkillExtensions } from '../../src/capabilities/skills/extension.js';
-import type { AgentRuntimeExtensions, SkillInfo } from '@cortx/sdk';
+import type { AgentRuntimeExtensions, SkillInfo } from '@cortx-ai/sdk';
 import type { LanguageMessage } from '@synax-ai/sdk';
 
 function skill(name: string, description: string, content = 'Do something'): SkillInfo {

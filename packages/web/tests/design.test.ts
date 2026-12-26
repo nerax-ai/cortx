@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import type { AgentSessionSummary, ToolCallEntry } from '@cortx/client';
+import type { AgentSessionSummary, ToolCallEntry } from '@cortx-ai/client';
 import {
   compactPath,
   compactSessionId,

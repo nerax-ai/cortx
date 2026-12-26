@@ -10,7 +10,7 @@ import {
   type ProjectDomain,
 } from '../src/index';
 import { createWorkspaceToolProjectDomain } from './helpers/project-domain.js';
-import type { AgentEvent } from '@cortx/sdk';
+import type { AgentEvent } from '@cortx-ai/sdk';
 import type { LanguageClient } from '@synax-ai/core';
 import type { LanguageStreamPart } from '@synax-ai/sdk';
 

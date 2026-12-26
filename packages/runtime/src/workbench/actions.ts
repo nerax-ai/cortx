@@ -1,4 +1,4 @@
-import type { PortableActionCommandClass, PortableActionDescriptor, PortableEgressPolicy } from '@cortx/sdk';
+import type { PortableActionCommandClass, PortableActionDescriptor, PortableEgressPolicy } from '@cortx-ai/sdk';
 import { ACTION_CAPABILITIES } from '../actors/index.js';
 import { defineActionDescriptor } from '../policy/index.js';
 

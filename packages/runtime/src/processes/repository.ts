@@ -1,4 +1,4 @@
-import type { PortableProcessOperation } from '@cortx/sdk';
+import type { PortableProcessOperation } from '@cortx-ai/sdk';
 import { mkdir, open, readFile, rm } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { isNodeError, writeAtomicJson } from '../durable/files.js';

@@ -25,7 +25,7 @@ Historical Session `skillPacks` are converted only to internal `legacySkillPackR
 Minimal invocation:
 
 ```ts
-import { runStagedDurableMigration } from '@cortx/runtime';
+import { runStagedDurableMigration } from '@cortx-ai/runtime';
 
 const report = await runStagedDurableMigration({
   sourceRoot: '/tmp/my-project.cortx-source',
@@ -45,7 +45,7 @@ The default marker is `.cortx.active-schema.json`, a sibling of the product root
 Rollback only moves the activation pointer; it neither deletes the target nor rewrites the source:
 
 ```ts
-import { rollbackStagedDurableMigration } from '@cortx/runtime';
+import { rollbackStagedDurableMigration } from '@cortx-ai/runtime';
 
 await rollbackStagedDurableMigration({
   markerPath: '/tmp/.cortx.active-schema.json',

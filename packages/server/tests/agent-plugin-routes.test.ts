@@ -4,7 +4,7 @@ import { mkdtemp, mkdir, readFile, realpath, rename, rm, symlink, writeFile } fr
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { MemoryPluginSecretsBackend, createMemoryPluginRuntimeDomain } from '@nerax-ai/plugin';
-import { FileDurableRunStore, ProjectDomain } from '@cortx/runtime';
+import { FileDurableRunStore, ProjectDomain } from '@cortx-ai/runtime';
 import { createServerRuntime, type ServerRuntimeHandle } from '../src/server.js';
 import type { ServerConfig } from '../src/types.js';
 import { CortxApiClient } from '../../client/src/session/api-client.js';

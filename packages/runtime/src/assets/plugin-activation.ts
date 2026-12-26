@@ -1,8 +1,8 @@
 import { watch } from 'node:fs';
 import { dirname, basename } from 'node:path';
-import type { AgentRuntimeExtensions } from '@cortx/sdk';
+import type { AgentRuntimeExtensions } from '@cortx-ai/sdk';
 import type { PluginHookResource } from './agent-plugin.js';
-import { createEmptyAgentRuntimeExtensions, snapshotAgentData } from '@cortx/sdk';
+import { createEmptyAgentRuntimeExtensions, snapshotAgentData } from '@cortx-ai/sdk';
 import type { CortxHostScope } from '../host-scope.js';
 import { createCommandHookRunner, commandHookLifecycles } from './hook-runner.js';
 import { compileCommandHook, type HookInput } from './hook-protocol.js';

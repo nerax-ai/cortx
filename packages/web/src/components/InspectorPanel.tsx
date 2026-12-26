@@ -1,7 +1,7 @@
 import { formatNumber, useLocale, useTranslation } from '../locales/locale';
 import { Component, useState, type ReactNode } from 'react';
 import { Tabs } from '@base-ui-components/react/tabs';
-import type { ActivityEntry, TokenUsage } from '@cortx/client';
+import type { ActivityEntry, TokenUsage } from '@cortx-ai/client';
 import { activityToInspectorMaps, latestIterationActivity } from '../activity';
 import type { ContextUsageSummary } from '../context-usage';
 import { summarizeInspector, surface } from '../design';

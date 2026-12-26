@@ -1,5 +1,5 @@
-import { snapshotAgentData } from '@cortx/sdk';
-import type { AgentEvent, AgentInput, LanguageMessage } from '@cortx/sdk';
+import { snapshotAgentData } from '@cortx-ai/sdk';
+import type { AgentEvent, AgentInput, LanguageMessage } from '@cortx-ai/sdk';
 import { applyInputDecisions, boundaryContext, decide } from './decisions.js';
 import { emitPhaseEvent, type AgentLoopRuntime } from './pipeline.js';
 

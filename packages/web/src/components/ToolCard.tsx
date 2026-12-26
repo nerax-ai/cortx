@@ -1,7 +1,7 @@
 import { formatNumber, translate, useLocale, useTranslation } from '../locales/locale';
 import { useEffect, useState, type ReactNode } from 'react';
 import { Collapsible } from '@base-ui-components/react/collapsible';
-import type { ToolCallEntry } from '@cortx/client';
+import type { ToolCallEntry } from '@cortx-ai/client';
 import { surface, truncateMiddle } from '../design';
 import { ChevronIcon } from './Icons';
 import { ExtensionRenderer } from '../workbench/extension-host';

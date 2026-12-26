@@ -8,7 +8,7 @@ import type {
   PortableTodo,
   PortableWorkflowDefinition,
   PortableWorkflowRun,
-} from '@cortx/sdk';
+} from '@cortx-ai/sdk';
 import type { AggregateCommitInput } from '../commit-log/index.js';
 import { isNodeError, writeAtomicJson } from '../durable/files.js';
 import { recoverAgentPresetContainer } from '../product-sessions/preset.js';

@@ -5,7 +5,7 @@ import {
 import type {
   RestrictedPluginGrantReview,
   RestrictedPluginWorkerPort,
-} from '@cortx/runtime';
+} from '@cortx-ai/runtime';
 import { realpath } from 'node:fs/promises';
 import { isAbsolute, relative, resolve, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';

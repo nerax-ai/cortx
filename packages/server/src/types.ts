@@ -4,7 +4,7 @@ import type {
   ContextUsageSource,
   CortxContributionConfig,
   Logger,
-} from '@cortx/sdk';
+} from '@cortx-ai/sdk';
 import type {
   CortxRuntime,
   ChildAgentDomainService,
@@ -25,7 +25,7 @@ import type {
   RuntimeDefaultCapabilities,
   AdminProviderAdapter,
   WorkspaceToolMode,
-} from '@cortx/runtime';
+} from '@cortx-ai/runtime';
 import type { ServerAuthKey } from './auth.js';
 
 export interface ServerConfig {

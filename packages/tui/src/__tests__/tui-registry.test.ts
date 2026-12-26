@@ -1,6 +1,6 @@
 import { describe, expect, mock, test } from 'bun:test';
 import { TuiRegistry } from '../tui-registry.js';
-import { RUNTIME_COMMAND, defineContributionBinding, type RuntimeCommand } from '@cortx/sdk';
+import { RUNTIME_COMMAND, defineContributionBinding, type RuntimeCommand } from '@cortx-ai/sdk';
 import {
   TUI_RENDERER,
   defineTuiContributionBinding,
@@ -156,4 +156,17 @@ describe('TuiRegistry declarative runtime', () => {
     expect(registry.getErrors().at(-1)?.error.message).toBe('kaboom');
     await registry.close();
   });
+});
+
+test('extensions cannot shadow host commands or reuse the legacy built-in identity', async () => {
+  const registry = new TuiRegistry();
+  try {
+    await registry.registerBuiltinCommands({});
+    const cmd = { name: '/exit', description: '', handler() {} };
+    await expect(registry.registerPlugin(commandPlugin('@cortx/tui-commands', cmd))).rejects.toThrow('reserved');
+    await expect(registry.registerPlugin(commandPlugin('other', cmd))).rejects.toThrow('Duplicate command /exit: TUI built-in, other/command');
+    expect(registry.getCommands().some(item => item.name === '/exit')).toBe(false);
+    await registry.unregisterPlugin('other');
+    expect(registry.getCommands().some(item => item.name === '/exit')).toBe(true);
+  } finally { await registry.close(); }
 });

@@ -2,7 +2,7 @@ import { limitInput, removeLastCharacter } from '../text-input.js';
 import { translate, useDisplayLocale } from '../display-locale.js';
 import { useState } from 'react';
 import { Box, Text, useInput } from 'ink';
-import type { InteractionAnswer, InteractionRequest } from '@cortx/sdk';
+import type { InteractionAnswer, InteractionRequest } from '@cortx-ai/sdk';
 
 export function InteractionInput({ request, onAnswer }: {
   request: InteractionRequest;

@@ -10,7 +10,7 @@ import {
   SessionController,
   WorkbenchController,
   interactionRequestKey, forkPreviews,
-} from '@cortx/client';
+} from '@cortx-ai/client';
 import type {
   CommandRecoveryChoice,
   SessionCommandRecovery,
@@ -20,7 +20,7 @@ import type {
   WebSkillInfo,
   WebWorkspaceDirectoryListing,
   WebWorkspaceToolMode,
-} from '@cortx/client';
+} from '@cortx-ai/client';
 import { ConnectionStatus } from './components/ConnectionStatus';
 import { DesktopWorkspace } from './components/DesktopWorkspace';
 import { AskUserDialog } from './components/AskUserDialog';
@@ -31,7 +31,7 @@ import { ProductWorkspaceController } from './features/sessions/product-workspac
 import { ProductShell, type ProductNavigation } from './app/ProductShell';
 import { downloadSessionManifest } from './features/sessions/SessionLifecycleActions';
 import { AgentPluginManager } from './features/capabilities/AgentPluginManager';
-import { readAgentChanges } from '@cortx/client';
+import { readAgentChanges } from '@cortx-ai/client';
 import { ExtensionHostProvider } from './workbench/extension-host';
 import { CommandRecoveryNotice } from './components/CommandRecoveryNotice';
 import { FileEditor, type FileEditTarget } from './features/files/FileEditor';

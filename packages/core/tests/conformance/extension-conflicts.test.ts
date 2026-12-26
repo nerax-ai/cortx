@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test';
 import { agentLoop } from '../../src/loop.js';
-import { createEmptyAgentRuntimeExtensions, type Tool } from '@cortx/sdk';
+import { createEmptyAgentRuntimeExtensions, type Tool } from '@cortx-ai/sdk';
 
 test('duplicate tool names across host and extensions fail before any provider request or execution', async () => {
   let requested = 0,

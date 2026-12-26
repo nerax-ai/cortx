@@ -7,9 +7,9 @@ import {
   AGENT_EVENT_OBSERVER,
   defineContributionBinding,
   type AgentEvent,
-} from '@cortx/sdk';
+} from '@cortx-ai/sdk';
 import type { LanguageClient } from '@synax-ai/core';
-import { Cortx } from '@cortx/core';
+import { Cortx } from '@cortx-ai/core';
 import { CortxHostScope, CortxRuntime, FileDurableRunStore, ProjectDomain } from '../src/index.js';
 
 test('mounted observer stops on either factory cancellation or host scope close', async () => {

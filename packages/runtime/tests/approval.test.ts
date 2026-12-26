@@ -2,10 +2,10 @@ import { afterEach, beforeEach, describe, expect, test } from 'bun:test';
 import { mkdtempSync, rmSync } from 'fs';
 import { tmpdir } from 'os';
 import { join } from 'path';
-import { noopLogger, type AgentEvent, type Tool } from '@cortx/sdk';
+import { noopLogger, type AgentEvent, type Tool } from '@cortx-ai/sdk';
 import type { LanguageClient } from '@synax-ai/core';
 import { CortxRuntime, createDefaultSafetyExtensions } from '../src/index';
-import { Cortx } from '@cortx/core';
+import { Cortx } from '@cortx-ai/core';
 
 let tmpDir: string;
 

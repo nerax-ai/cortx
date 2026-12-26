@@ -1,7 +1,7 @@
 import { formatNumber as formatLocaleNumber, useLocale, useTranslation } from '../../locales/locale';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import type { PortableProjectSession } from '@cortx/sdk/envelopes';
-import type { AgentsController, AgentsControllerSnapshot } from '@cortx/client';
+import type { PortableProjectSession } from '@cortx-ai/sdk/envelopes';
+import type { AgentsController, AgentsControllerSnapshot } from '@cortx-ai/client';
 import { usePanelAction } from '../orchestration/use-panel-action';
 
 interface ChildAgentsHubProps {

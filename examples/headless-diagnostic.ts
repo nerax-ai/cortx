@@ -1,5 +1,5 @@
-import { Cortx } from '@cortx/core';
-import type { AgentLanguageClient } from '@cortx/sdk';
+import { Cortx } from '@cortx-ai/core';
+import type { AgentLanguageClient } from '@cortx-ai/sdk';
 
 /** Inject a real Synax language client or a local fixture. No product host is started. */
 export function createDiagnosticAgent(language: AgentLanguageClient): Cortx {

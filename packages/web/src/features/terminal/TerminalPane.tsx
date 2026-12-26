@@ -1,5 +1,5 @@
 import { useTranslation } from '../../locales/locale';
-import type { OperationsController, OperationsControllerSnapshot } from '@cortx/client';
+import type { OperationsController, OperationsControllerSnapshot } from '@cortx-ai/client';
 import { useEffect, useRef, useState } from 'react';
 import { OperationCard } from '../jobs/OperationCard';
 import { useProcessPolling } from '../jobs/JobsPane';

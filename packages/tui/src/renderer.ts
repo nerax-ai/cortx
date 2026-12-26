@@ -12,8 +12,8 @@
  *   steered / follow_up / context_overflow         → status bar (notifications)
  */
 
-import type { AgentEvent } from '@cortx/sdk';
-import type { PendingQuestion } from '@cortx/client';
+import type { AgentEvent } from '@cortx-ai/sdk';
+import type { PendingQuestion } from '@cortx-ai/client';
 import type { TuiStore } from './store.js';
 import type { TuiRegistry } from './tui-registry.js';
 

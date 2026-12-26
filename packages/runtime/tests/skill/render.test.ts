@@ -1,6 +1,6 @@
 import { describe, test, expect } from 'bun:test';
 import { renderSkillSummary } from '../../src/capabilities/skills/render.js';
-import type { SkillInfo } from '@cortx/sdk';
+import type { SkillInfo } from '@cortx-ai/sdk';
 
 function skill(name: string, description: string): SkillInfo {
   return { name, description, content: '', dirPath: '' };

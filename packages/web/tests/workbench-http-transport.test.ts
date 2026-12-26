@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
-import { ChangesController, OperationsController, WorkbenchController } from '@cortx/client';
-import { HttpProductTransport } from '@cortx/client';
+import { ChangesController, OperationsController, WorkbenchController } from '@cortx-ai/client';
+import { HttpProductTransport } from '@cortx-ai/client';
 
 describe('Workbench HTTP conformance', () => {
   test('forwards an explicit revision and exact text bytes for editor saves', async () => {

@@ -7,7 +7,7 @@ import type {
   PortableCommandEnvelope,
   PortableQueryEnvelope,
   PortableAdminScope,
-} from '@cortx/sdk';
+} from '@cortx-ai/sdk';
 import { AdminController } from '../src';
 import type { PortableTransport } from '../src/transport';
 

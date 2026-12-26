@@ -1,4 +1,4 @@
-import type { AgentState, AgentStatus, AgentSelector, SelectorSubscription } from '@cortx/client';
+import type { AgentState, AgentStatus, AgentSelector, SelectorSubscription } from '@cortx-ai/client';
 
 export type { AgentStatus, AgentSelector, SelectorSubscription };
 export type {
@@ -6,7 +6,7 @@ export type {
   TurnEntry,
   TokenUsage,
   AgentSessionSummary,
-} from '@cortx/client';
+} from '@cortx-ai/client';
 
 /** TUI-specific status adds 'interrupting'. */
 export type TuiStatus = AgentStatus | 'interrupting';

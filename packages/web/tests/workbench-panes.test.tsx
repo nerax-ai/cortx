@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import type { WorkbenchController, WorkbenchControllerSnapshot } from '@cortx/client';
+import type { WorkbenchController, WorkbenchControllerSnapshot } from '@cortx-ai/client';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { ArtifactsPane } from '../src/features/artifacts/ArtifactsPane';
 import { FilePreview, FilesPane } from '../src/features/files/FilesPane';

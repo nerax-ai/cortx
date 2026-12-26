@@ -2,7 +2,7 @@ import { describe, test, expect, mock } from 'bun:test';
 import { TuiStore } from '../store.js';
 import { TuiRegistry } from '../tui-registry.js';
 import { eventToRegion, processEvent, processEvents } from '../renderer.js';
-import type { AgentEvent } from '@cortx/sdk';
+import type { AgentEvent } from '@cortx-ai/sdk';
 import {
   TUI_RENDERER,
   defineTuiContributionBinding,

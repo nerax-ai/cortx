@@ -8,7 +8,7 @@ import {
   type OrchestrationRepository,
   type OrchestrationStoreSnapshot,
 } from '../src';
-import type { PortableActorEnvelope, PortableCommandEnvelope, PortableQueryEnvelope } from '@cortx/sdk';
+import type { PortableActorEnvelope, PortableCommandEnvelope, PortableQueryEnvelope } from '@cortx-ai/sdk';
 import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';

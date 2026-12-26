@@ -5,7 +5,7 @@ import type {
   PortableAdminSettingsSection,
   PortableJsonValue,
   PortableOperationEnvelope,
-} from '@cortx/sdk';
+} from '@cortx-ai/sdk';
 import { readFile, rm } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { isNodeError, writeAtomicJson } from '../durable/files.js';

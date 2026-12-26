@@ -21,7 +21,7 @@ export interface DurableMigrationManifestEntry {
   currentVersion: number;
   supportedVersions: readonly number[];
   versionWhenMarkerAbsent?: number;
-  sourceOwner: '@cortx/runtime' | '@cortx/sdk' | '@nerax-ai/plugin';
+  sourceOwner: '@cortx-ai/runtime' | '@cortx-ai/sdk' | '@nerax-ai/plugin';
   sourcePattern: string;
   fileFormat?: { format: string; version: number };
   evidence: readonly DurableSchemaEvidence[];
@@ -32,7 +32,7 @@ export const DURABLE_MIGRATION_MANIFEST = [
     id: 'agent-run-checkpoint',
     currentVersion: 1,
     supportedVersions: [1],
-    sourceOwner: '@cortx/sdk',
+    sourceOwner: '@cortx-ai/sdk',
     sourcePattern: '{runtime/,}checkpoints/*.json',
     fileFormat: { format: CHECKPOINT_FILE_FORMAT, version: CHECKPOINT_FILE_VERSION },
     evidence: [
@@ -45,7 +45,7 @@ export const DURABLE_MIGRATION_MANIFEST = [
     id: 'artifact-store',
     currentVersion: 1,
     supportedVersions: [1],
-    sourceOwner: '@cortx/runtime',
+    sourceOwner: '@cortx-ai/runtime',
     sourcePattern: 'artifacts/state.json',
     evidence: [
       { path: 'packages/runtime/src/artifacts/repository.ts', symbol: 'ARTIFACT_STORE_SCHEMA_VERSION' },
@@ -76,7 +76,7 @@ export const DURABLE_MIGRATION_MANIFEST = [
     id: 'product-domain-state',
     currentVersion: 4,
     supportedVersions: [1, 2, 3, 4],
-    sourceOwner: '@cortx/runtime',
+    sourceOwner: '@cortx-ai/runtime',
     sourcePattern: 'product-domain/state.json',
     evidence: [
       { path: 'packages/runtime/src/projects/types.ts', symbol: 'PRODUCT_DOMAIN_STORE_SCHEMA_VERSION' },
@@ -87,7 +87,7 @@ export const DURABLE_MIGRATION_MANIFEST = [
     id: 'runtime-event-envelope',
     currentVersion: 1,
     supportedVersions: [0, 1],
-    sourceOwner: '@cortx/runtime',
+    sourceOwner: '@cortx-ai/runtime',
     sourcePattern: '{runtime/,}events/*/*.json',
     evidence: [
       { path: 'packages/runtime/src/durable/types.ts', symbol: 'RUNTIME_EVENT_ENVELOPE_SNAPSHOT_SCHEMA_VERSION' },
@@ -98,7 +98,7 @@ export const DURABLE_MIGRATION_MANIFEST = [
     id: 'runtime-session-snapshot',
     currentVersion: 3,
     supportedVersions: [0, 1, 2, 3],
-    sourceOwner: '@cortx/runtime',
+    sourceOwner: '@cortx-ai/runtime',
     sourcePattern: '{runtime/,}sessions/*.json',
     evidence: [
       { path: 'packages/runtime/src/durable/types.ts', symbol: 'RUNTIME_SESSION_SNAPSHOT_SCHEMA_VERSION' },
@@ -109,7 +109,7 @@ export const DURABLE_MIGRATION_MANIFEST = [
     id: 'runtime-sub-agent-session-snapshot',
     currentVersion: 1,
     supportedVersions: [0, 1],
-    sourceOwner: '@cortx/runtime',
+    sourceOwner: '@cortx-ai/runtime',
     sourcePattern: '{runtime/,}sub-agents/*/*.json',
     evidence: [
       { path: 'packages/runtime/src/durable/types.ts', symbol: 'RUNTIME_SUB_AGENT_SESSION_SNAPSHOT_SCHEMA_VERSION' },
@@ -121,7 +121,7 @@ export const DURABLE_MIGRATION_MANIFEST = [
     currentVersion: 3,
     supportedVersions: [0, 1, 2, 3],
     versionWhenMarkerAbsent: 0,
-    sourceOwner: '@cortx/runtime',
+    sourceOwner: '@cortx-ai/runtime',
     sourcePattern: '{agent-plugins/registry.json,skill-packs.json,skill-packs/registry.json}',
     evidence: [
       {

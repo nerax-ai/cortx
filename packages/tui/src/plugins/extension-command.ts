@@ -1,6 +1,6 @@
 import { translate, type DisplayLocale } from '../display-locale.js';
 import type { PluginAdminAction, PluginAdminResult } from '@synax-ai/sdk';
-import type { JsonObject } from '@cortx/sdk';
+import type { JsonObject } from '@cortx-ai/sdk';
 
 export type ExtensionExecutor = (action: PluginAdminAction) => Promise<PluginAdminResult>;
 

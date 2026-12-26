@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react';
-import type { AgentState, AgentStore } from '@cortx/client';
+import type { AgentState, AgentStore } from '@cortx-ai/client';
 
 export function useStore(store: AgentStore): AgentState {
   return useSyncExternalStore(

@@ -24,7 +24,7 @@ await commands[0].handler('status', { signal, abort: abortSession });
 
 See `examples/extension-command.ts` for a complete author example. Commands depend only on SDK/Runtime, with no React, TUI, or Server requirement. Command names identify host display/selection; TUI uses `/name`, while headless does not parse slash syntax and calls the selected handler directly. The current return value is `void`; display, logging, and other host effects are explicitly supplied through the factory closure, without a general command protocol or dispatch platform.
 
-TUI built-in commands use the same `runtime.command` and SDK binding; the old `tui.command` is removed. TUI retains renderer adaptation and UI snapshots only, reuses `ProjectDomain` for command assembly, and shares the same Nerax Registry with it. `unregisterPlugin` uninstalls and refreshes the snapshot; old handlers cannot be used after removal. TUI and headless remain separate host domains and do not implicitly share a cross-process Registry.
+Built-in slash commands capture the current TUI session. They live only in the host and are never installed in the project's persistent registry. Extension commands still use `runtime.command` and `ProjectDomain` (not the removed `tui.command`). Both appear in the same snapshot and follow the same conflict and lifetime checks. `unregisterPlugin` uninstalls and refreshes the snapshot; old handlers cannot be used after removal. TUI and headless remain separate host domains and do not implicitly share a cross-process Registry.
 
 ## Determinism, invalidation, and cleanup
 

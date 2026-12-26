@@ -1,4 +1,4 @@
-import type { PortableAgentPresetSelection, PortableJsonValue, PortableProjectSession } from '@cortx/sdk';
+import type { PortableAgentPresetSelection, PortableJsonValue, PortableProjectSession } from '@cortx-ai/sdk';
 import { ProductDomainError } from './errors.js';
 
 /** One current write shape, shared by Product, Template and HTTP inputs. No resource resolution or trust inference. */

@@ -4,8 +4,8 @@ import { createRequire } from 'node:module';
 import { pathToFileURL } from 'node:url';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { agentLoop } from '@cortx/core';
-import { createEmptyAgentRuntimeExtensions, type AgentLifecycleContribution } from '@cortx/sdk';
+import { agentLoop } from '@cortx-ai/core';
+import { createEmptyAgentRuntimeExtensions, type AgentLifecycleContribution } from '@cortx-ai/sdk';
 import {
   CortxHostScope,
   CortxRuntime,
@@ -16,7 +16,7 @@ import {
   type CommandHookRunnerOptions,
   type HookInput,
   type McpHostPolicy,
-} from '@cortx/runtime';
+} from '@cortx-ai/runtime';
 
 function typeContracts(options: CommandHookRunnerOptions) {
   const { authorize: _authorize, ...withoutAuthorization } = options;
@@ -180,7 +180,7 @@ try {
   console.log('isolated-runtime-activation-ok: installed Plugin -> real Session -> rewritten tool effect');
 
   // Resolve the official SDK from Runtime's own published dependency closure.
-  const runtimeRequire = createRequire(import.meta.resolve('@cortx/runtime'));
+  const runtimeRequire = createRequire(import.meta.resolve('@cortx-ai/runtime'));
   const sdkModule = (path: string) => pathToFileURL(runtimeRequire.resolve(`@modelcontextprotocol/sdk/${path}`)).href;
   const mcpSource = join(root, 'mcp');
   await mkdir(mcpSource);

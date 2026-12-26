@@ -1,6 +1,12 @@
 {
   "license": "MIT",
-  "name": "@cortx/sdk",
+  "name": "@cortx-ai/sdk",
+  "description": "Tool, extension and event contracts for Cortx agent integrations.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nerax-ai/cortx.git",
+    "directory": "packages/sdk"
+  },
   "version": "0.2.0",
   "type": "module",
   "main": "./dist/index.js",

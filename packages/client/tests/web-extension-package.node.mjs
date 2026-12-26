@@ -1,8 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { WebExtensionRuntime } from '@cortx/client/web-extension';
+import { WebExtensionRuntime } from '@cortx-ai/client/web-extension';
 import { createHttpConnection } from '../dist/http/http-client.js';
-import { validateUiHostPath } from '@cortx/sdk/ui';
+import { validateUiHostPath } from '@cortx-ai/sdk/ui';
 
 test('built browser host uses its public entry and embedding route on Node without Bun or a TypeScript loader', async () => {
   assert.equal(typeof globalThis.Bun, 'undefined');

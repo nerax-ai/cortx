@@ -4,9 +4,9 @@ This document describes the current plugin extension contract. SDK defines types
 
 ## 1. Responsibility Boundaries
 
-- `@cortx/sdk`: extension point constants, contribution value types, Manifest descriptors, typed bindings, Host context, and runtime event contracts.
-- `@cortx/core`: model loop, controller, tool execution, typed lifecycle decisions, and checkpoint; it does not discover plugins, create a Registry, or accept plugin configuration.
-- `@cortx/runtime`: owns session/run/child lifecycles, borrows the Host-injected `ProjectDomain`, and creates extension values by canonical contribution reference.
+- `@cortx-ai/sdk`: extension point constants, contribution value types, Manifest descriptors, typed bindings, Host context, and runtime event contracts.
+- `@cortx-ai/core`: model loop, controller, tool execution, typed lifecycle decisions, and checkpoint; it does not discover plugins, create a Registry, or accept plugin configuration.
+- `@cortx-ai/runtime`: owns session/run/child lifecycles, borrows the Host-injected `ProjectDomain`, and creates extension values by canonical contribution reference.
 - Product Host: creates the sole persistent `ProjectDomain` and decides plugin management permissions, workspace ceiling, tool profile, session ACL, and shutdown order.
 
 Core provides no implicit Registry fallback. Online Server, embedded applications, and local compositions must explicitly share one `ProjectDomain`; remote clients call only the Host-exposed `PluginAdminService` and Runtime transport and never create a local Manager.
@@ -22,7 +22,7 @@ import {
   defineCortxPlugin,
   defineTool,
   defineToolFactory,
-} from '@cortx/sdk';
+} from '@cortx-ai/sdk';
 
 export default defineCortxPlugin({
   manifest: {
@@ -127,7 +127,7 @@ After run cancellation, surviving observers receive terminal facts; observers wh
 A persistent local Host uses `createFilesystemProjectDomain()` to create the sole writer:
 
 ```ts
-import { createFilesystemProjectDomain } from '@cortx/runtime';
+import { createFilesystemProjectDomain } from '@cortx-ai/runtime';
 
 const projectDomain = createFilesystemProjectDomain({
   appName: 'cortx',
@@ -145,7 +145,7 @@ A Host may instead pass an explicitly created `PluginRegistry` to `ProjectDomain
 Online plugin management is exposed through a shared serializable contract:
 
 ```ts
-import { CortxPluginAdminService } from '@cortx/runtime';
+import { CortxPluginAdminService } from '@cortx-ai/runtime';
 
 const pluginAdminService = new CortxPluginAdminService({
   projectDomain,
@@ -158,7 +158,7 @@ Server mounts the service at `/api/plugins/*`. CLI, Web, remote TUI, and agent a
 Standalone, embedded, and remote topologies all close asynchronously:
 
 ```ts
-import { createStandaloneCortxTopology } from '@cortx/runtime';
+import { createStandaloneCortxTopology } from '@cortx-ai/runtime';
 
 const topology = createStandaloneCortxTopology({ projectDomain, synax, runtime, logger, storage });
 

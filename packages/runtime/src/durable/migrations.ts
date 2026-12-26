@@ -1,5 +1,5 @@
-import type { AgentRunCheckpoint, CortxContributionConfig, Tool } from '@cortx/sdk';
-import { AGENT_RUN_CHECKPOINT_SCHEMA_VERSION } from '@cortx/sdk';
+import type { AgentRunCheckpoint, CortxContributionConfig, Tool } from '@cortx-ai/sdk';
+import { AGENT_RUN_CHECKPOINT_SCHEMA_VERSION } from '@cortx-ai/sdk';
 import { decodeCheckpointFile } from './checkpoint-file.js';
 import { DEFAULT_RUNTIME_CAPABILITIES } from '../default-capabilities.js';
 import { parseRuntimeAgentBinding } from '../assets/agent-role.js';

@@ -1,4 +1,4 @@
-export { RemoteRuntimeClient, RemoteRuntimeError } from '@cortx/client';
+export { RemoteRuntimeClient, RemoteRuntimeError } from '@cortx-ai/client';
 export type {
   RemoteAgentInfo,
   RemoteAgentLaunchRequest,
@@ -6,4 +6,4 @@ export type {
   RemoteRuntimeClientOptions,
   RemoteAgentPluginInfo,
   RemoteAgentPluginInstallRequest,
-} from '@cortx/client';
+} from '@cortx-ai/client';

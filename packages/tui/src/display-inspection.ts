@@ -1,4 +1,4 @@
-import { inputReceiptLabel, type WebFollowUpAdmission } from '@cortx/client';
+import { inputReceiptLabel, type WebFollowUpAdmission } from '@cortx-ai/client';
 import { formatNumber, translate, type DisplayLocale } from './display-locale.js';
 
 export function localizeReceipt(item: WebFollowUpAdmission, locale: DisplayLocale): string {

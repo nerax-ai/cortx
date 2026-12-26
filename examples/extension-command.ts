@@ -1,4 +1,4 @@
-import { RUNTIME_COMMAND, defineContributionBinding, defineCortxPlugin } from '@cortx/sdk';
+import { RUNTIME_COMMAND, defineContributionBinding, defineCortxPlugin } from '@cortx-ai/sdk';
 
 /** The same Extension can be selected by a headless ProjectDomain or a TUI host. */
 export const inspectCommand = defineCortxPlugin({

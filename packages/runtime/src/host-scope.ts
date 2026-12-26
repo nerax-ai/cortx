@@ -1,5 +1,5 @@
 import { EffectScope } from '@nerax-ai/plugin';
-import type { CortxHostScopeKind } from '@cortx/sdk';
+import type { CortxHostScopeKind } from '@cortx-ai/sdk';
 
 /** Cortx adds business scope identity; resource ownership stays in EffectScope. */
 export class CortxHostScope extends EffectScope {

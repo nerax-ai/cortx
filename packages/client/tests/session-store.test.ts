@@ -1,7 +1,7 @@
 import { describe, test, expect } from 'bun:test';
 import { AgentStore } from '../src/index';
 import type { AgentState } from '../src/index';
-import type { AgentEvent } from '@cortx/sdk';
+import type { AgentEvent } from '@cortx-ai/sdk';
 
 describe('AgentStore', () => {
   test('pending request reconciliation cannot write through a synchronous session switch', () => {

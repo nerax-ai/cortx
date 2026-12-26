@@ -1,6 +1,12 @@
 {
   "license": "MIT",
-  "name": "@cortx/tui",
+  "name": "@cortx-ai/tui",
+  "description": "Interactive terminal for local and remote Cortx agents.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nerax-ai/cortx.git",
+    "directory": "packages/tui"
+  },
   "version": "0.2.0",
   "type": "module",
   "main": "./dist/index.js",
@@ -8,8 +14,9 @@
   "files": [
     "dist"
   ],
+  "engines": { "bun": ">=1.3.14" },
   "bin": {
-    "cortx": "./dist/cli.js"
+    "cortx": "./dist/bin.mjs"
   },
   "exports": {
     ".": {
@@ -18,16 +25,16 @@
     }
   },
   "scripts": {
-    "build": "rm -rf dist tsconfig.tsbuildinfo && tsc",
+    "build": "rm -rf dist tsconfig.tsbuildinfo && tsc && cp bin.mjs dist/bin.mjs",
     "dev": "tsc --watch",
     "lint": "tsc --noEmit",
     "clean": "rm -rf dist",
     "start": "bun src/cli.tsx"
   },
   "dependencies": {
-    "@cortx/client": "workspace:*",
-    "@cortx/runtime": "workspace:*",
-    "@cortx/sdk": "workspace:*",
+    "@cortx-ai/client": "workspace:*",
+    "@cortx-ai/runtime": "workspace:*",
+    "@cortx-ai/sdk": "workspace:*",
     "@nerax-ai/logger": "^0.2.0",
     "@nerax-ai/plugin": "^0.2.0",
     "@nerax-ai/storage": "^0.2.0",
@@ -39,7 +46,7 @@
     "react": "19.2.6"
   },
   "devDependencies": {
-    "@cortx/server": "workspace:*",
+    "@cortx-ai/server": "workspace:*",
     "@types/node": "^22.0.0"
   }
 }

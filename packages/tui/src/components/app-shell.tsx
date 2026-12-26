@@ -15,13 +15,14 @@ import type { TuiState } from '../types/tui-state.js';
 import type { TuiRegistry } from '../tui-registry.js';
 import type { SkillItem } from '../plugins/skill-plugin.js';
 import type { TuiAgentInfo } from '../runtime-session.js';
-import type { SubAgentSessionStore } from '@cortx/runtime';
+import type { SubAgentSessionStore } from '@cortx-ai/runtime';
 
 const selectStatus = (s: TuiState) => s.status;
 const selectActiveAgentView = (s: TuiState) => s.activeAgentView;
 
 export interface AppShellProps {
   store: TuiStore;
+  setupPath?: string;
   registry: TuiRegistry;
   registryReady?: boolean;
   model: string;
@@ -30,7 +31,7 @@ export interface AppShellProps {
   skills: SkillItem[];
   agentSessionsStore: SubAgentSessionStore;
   onSubmit: (value: string) => void;
-  onAnswerInteraction?: (requestId: string, answer: import('@cortx/sdk').InteractionAnswer) => Promise<void>;
+  onAnswerInteraction?: (requestId: string, answer: import('@cortx-ai/sdk').InteractionAnswer) => Promise<void>;
   onSteer?: (value: string) => void;
   onAbort?: () => void;
   onForceExit?: () => void;
@@ -45,6 +46,7 @@ export function AppShell({
   store,
   registry,
   registryReady = true,
+  setupPath,
   model,
   cwd,
   runtimeMode = 'local',
@@ -153,7 +155,7 @@ export function AppShell({
   }
 
   if (pending && onAnswerInteraction) return <Box flexDirection="column">
-    <OutputRegion store={store} registry={registry} />
+    <OutputRegion setupPath={setupPath} store={store} registry={registry} />
     <ContributionViews registry={registry} store={store} />
     <InteractionInput key={pending.requestId} request={pending} onAnswer={onAnswerInteraction} />
   </Box>;
@@ -188,7 +190,7 @@ export function AppShell({
           model={model}
           cwd={cwd}
           runtimeMode={runtimeMode}
-          registryReady={registryReady}
+          registryReady={registryReady} setupPath={setupPath}
           injectedValue={injectedValue}
         />
       </Box>
@@ -198,7 +200,7 @@ export function AppShell({
   // Normal mode: streaming content + input area
   return (
     <Box flexDirection="column">
-      <OutputRegion store={store} registry={registry} />
+      <OutputRegion setupPath={setupPath} store={store} registry={registry} />
       <ContributionViews registry={registry} store={store} />
       <ToolRegion store={store} registry={registry} collapsed={!toolExpanded} onViewAgent={(id) => store.setActiveAgentView(id)} />
       <InputArea
@@ -222,7 +224,7 @@ export function AppShell({
         model={model}
         cwd={cwd}
         runtimeMode={runtimeMode}
-        registryReady={registryReady}
+        registryReady={registryReady} setupPath={setupPath}
         injectedValue={injectedValue}
       />
 

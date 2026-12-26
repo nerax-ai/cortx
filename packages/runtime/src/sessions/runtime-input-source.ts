@@ -1,4 +1,4 @@
-import type { AgentInputDelivery, AgentFollowUpSource, DeliveryMode } from '@cortx/core';
+import type { AgentInputDelivery, AgentFollowUpSource, DeliveryMode } from '@cortx-ai/core';
 import { RuntimeError } from '../errors.js';
 import type { RuntimeFollowUpAdmission } from '../session.js';
 

@@ -3,12 +3,12 @@ import { mkdtemp, mkdir, writeFile, rm, symlink } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { MemoryPluginSecretsBackend, createMemoryPluginRuntimeDomain } from '@nerax-ai/plugin';
-import { ProjectDomain, ProductDomainService, MemoryProductDomainRepository } from '@cortx/runtime';
+import { ProjectDomain, ProductDomainService, MemoryProductDomainRepository } from '@cortx-ai/runtime';
 import { createServerRuntime } from '../src/server.js';
 import { authorizeWebExtensionAssets, WebExtensionHost } from '../src/web-extension-host.js';
 import { WebExtensionRuntime } from '../../client/src/web-extension.js';
 import { createHttpConnection } from '../../client/src/http/http-client.js';
-import type { UiItem } from '@cortx/sdk/ui';
+import type { UiItem } from '@cortx-ai/sdk/ui';
 import Ajv2020 from 'ajv/dist/2020.js';
 import { generateUiOpenApi } from '../../../scripts/generate-ui-openapi.js';
 
@@ -223,7 +223,7 @@ test('restricted principals cannot resurrect globally conflicting commands or se
     const path = `/projects/${owned.projectId}/ui`;
     const response = await request(path);
     expect(response.status).toBe(200);
-    const directory = await response.json() as import('@cortx/sdk').UiDirectory;
+    const directory = await response.json() as import('@cortx-ai/sdk').UiDirectory;
     expect(directory.commands.map(command => command.name)).toEqual(['/unique']);
     expect(directory.diagnostics.map(item => item.owner)).toEqual(['one']);
     expect((await request(`${path}/commands`, { reference: 'one/command', generation, args: '' })).status).toBe(400);

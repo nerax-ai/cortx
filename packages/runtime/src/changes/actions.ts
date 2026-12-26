@@ -1,4 +1,4 @@
-import type { PortableActionDescriptor, PortableAgentActionClass, PortableEffectFact } from '@cortx/sdk';
+import type { PortableActionDescriptor, PortableAgentActionClass, PortableEffectFact } from '@cortx-ai/sdk';
 import { ACTION_CAPABILITIES } from '../actors/index.js';
 import { defineActionDescriptor } from '../policy/index.js';
 

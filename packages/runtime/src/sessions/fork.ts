@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import type { LanguageMessage, RuntimeAgentEventEnvelope } from '@cortx/sdk';
+import type { LanguageMessage, RuntimeAgentEventEnvelope } from '@cortx-ai/sdk';
 import { RuntimeError } from '../errors.js';
 import type { RuntimeSessionCopyRequest } from '../session.js';
 

@@ -1,6 +1,6 @@
-import type { AgentLanguageClient as LanguageClient } from '@cortx/sdk';
+import type { AgentLanguageClient as LanguageClient } from '@cortx-ai/sdk';
 import type { LanguageTokenUsage } from '@synax-ai/sdk';
-import type { AgentEvent, LanguageMessage, LanguageToolCallContent, Tool } from '@cortx/sdk';
+import type { AgentEvent, LanguageMessage, LanguageToolCallContent, Tool } from '@cortx-ai/sdk';
 import { emitPhaseEvent, withAbortSignal, withTurnDeadline, type AgentLoopRuntime } from './pipeline.js';
 import {
   budgetExceededError,

@@ -1,5 +1,5 @@
 import { formatNumber, translate, type DisplayLocale } from './display-locale.js';
-import type { AgentChanges } from '@cortx/client';
+import type { AgentChanges } from '@cortx-ai/client';
 
 // No terminal escape sequences from filenames, call IDs or untrusted tools.
 const clean = (text: string) => text.replace(/[\x00-\x1f\x7f-\x9f]/g, '�');

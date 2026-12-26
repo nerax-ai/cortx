@@ -1,8 +1,8 @@
 import { describe, expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { HttpProductTransport, WorkbenchController, type WebRuntimeSessionInfo } from '@cortx/client';
-import type { PortableProject, PortableProjectSession } from '@cortx/sdk';
+import { HttpProductTransport, WorkbenchController, type WebRuntimeSessionInfo } from '@cortx-ai/client';
+import type { PortableProject, PortableProjectSession } from '@cortx-ai/sdk';
 import { appRouteHash, parseAppRoute } from '../src/app/routes';
 import { selectionForRoute } from '../src/app/ProductShell';
 import { buildDiscoveryItems, searchAnchorDestination } from '../src/app/GlobalDiscovery';
@@ -228,7 +228,7 @@ describe('U14 product shell and daily workbench', () => {
     expect(resolveWebApiConnection({ VITE_CORTX_API_KEY: 'secret', VITE_CORTX_API_BASE_URL: 'https://old.test' }, 'https://new.test')).toEqual({ apiKey: '', baseUrl: 'https://new.test' });
   });
 
-  test('uploads composer files through the real @cortx/client controller before submission', async () => {
+  test('uploads composer files through the real @cortx-ai/client controller before submission', async () => {
     const calls: Array<{ path: string; body: Record<string, unknown> }> = [];
     const transport = new HttpProductTransport({ apiKey: 'key', baseUrl: 'https://cortx.test', request: async (path, init = {}) => {
       const body = JSON.parse(String(init.body)) as Record<string, unknown>;

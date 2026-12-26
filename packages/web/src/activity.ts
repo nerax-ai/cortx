@@ -1,4 +1,4 @@
-import type { ActivityEntry, AgentSessionSummary, ToolCallEntry } from '@cortx/client';
+import type { ActivityEntry, AgentSessionSummary, ToolCallEntry } from '@cortx-ai/client';
 
 export function visibleActivityEntries(activity: ActivityEntry[]): ActivityEntry[] {
   const agentActivityIds = new Set(activity.filter((entry) => entry.kind === 'agent').map((entry) => entry.id));

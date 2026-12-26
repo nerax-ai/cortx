@@ -6,7 +6,7 @@ import {
   type PortableOperationEnvelope,
   type PortableOperationState,
   type PortableActorEnvelope,
-} from '@cortx/sdk';
+} from '@cortx-ai/sdk';
 import {
   ActionProposalService,
   AdminDomainError,
@@ -19,7 +19,7 @@ import {
   type AdminCatalogProjection,
   type AdminPluginAdapter,
   type AdminSecretStore,
-} from '@cortx/runtime';
+} from '@cortx-ai/runtime';
 import {
   decodePluginAdminAction,
   normalizePluginAdminError,

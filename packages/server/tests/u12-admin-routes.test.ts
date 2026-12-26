@@ -8,7 +8,7 @@ import {
   EncryptedSecretStore,
   EphemeralKeyCustodian,
   MemoryAdminRepository,
-} from '@cortx/runtime';
+} from '@cortx-ai/runtime';
 import { createAuthMiddleware } from '../src/auth';
 import { mountAdminRoutes } from '../src/routes/admin-routes';
 

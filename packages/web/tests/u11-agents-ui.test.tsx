@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 import { renderToStaticMarkup } from 'react-dom/server';
-import type { AgentsController, AgentsControllerSnapshot } from '@cortx/client';
+import type { AgentsController, AgentsControllerSnapshot } from '@cortx-ai/client';
 import { ChildAgentsHub, SessionChildActivitySummary } from '../src/features/agents/ChildAgentsHub.js';
 
 describe('U11 Child Agent Web surfaces', () => {

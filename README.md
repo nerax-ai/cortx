@@ -4,15 +4,15 @@ Cortx is a TypeScript agent foundation for building small prompt-driven agents a
 
 The current architecture is intentionally split:
 
-- `@cortx/core` is the single-agent execution kernel.
-- `@cortx/runtime` is the multi-session host for workspaces, capabilities, approvals, durable state, and event history.
-- `@cortx/server` exposes runtime sessions through HTTP and SSE.
-- `@cortx/client` is the React-free owner of remote transports, projections, session event state, profile caches, generation fences, and command receipt identity.
-- `@cortx/tui` is an Ink frontend that can run local runtime sessions or connect to a remote server.
-- `@cortx/web` is a React remote frontend backed by the server API.
-- `@cortx/sdk` defines stable tool, event, policy, and extension contracts.
+- `@cortx-ai/core` is the single-agent execution kernel.
+- `@cortx-ai/runtime` is the multi-session host for workspaces, capabilities, approvals, durable state, and event history.
+- `@cortx-ai/server` exposes runtime sessions through HTTP and SSE.
+- `@cortx-ai/client` is the React-free owner of remote transports, projections, session event state, profile caches, generation fences, and command receipt identity.
+- `@cortx-ai/tui` is an Ink frontend that can run local runtime sessions or connect to a remote server.
+- `@cortx-ai/web` is a React remote frontend backed by the server API.
+- `@cortx-ai/sdk` defines stable tool, event, policy, and extension contracts.
 
-The product architecture has seven packages: `core`, `client`, `runtime`, `sdk`, `server`, `tui`, and `web`. `@cortx/client` is the only remote projection and shared frontend-state type boundary; the former `@cortx/store` compatibility package has been removed.
+The product architecture has seven packages: `core`, `client`, `runtime`, `sdk`, `server`, `tui`, and `web`. `@cortx-ai/client` is the only remote projection and shared frontend-state type boundary; the former `@cortx/store` compatibility package has been removed.
 
 Concrete coding tools are not built into core or runtime. Official workspace tools live in the sibling `cortx-plugins` repository and are mounted by runtime through plugin-provided tool profiles.
 
@@ -141,7 +141,7 @@ Cortx is past the main architecture-alignment phase. The next work is productiza
 - Expand end-to-end coverage of [session command hooks](docs/architecture/command-hooks.md) and MCP. The runtime already activates selected resources when a plugin registry is configured and the plugin/resource passes the host's trust and permission checks. Installation alone does not execute hooks or start MCP servers.
 - Operational hardening such as profiling, database-backed durable storage, archive policies, and SaaS-grade authorization.
 
-The core rule for future work is simple: only single-agent execution semantics belong in `@cortx/core`. Product capabilities should be added through runtime capabilities, plugins, server adapters, or frontends.
+The core rule for future work is simple: only single-agent execution semantics belong in `@cortx-ai/core`. Product capabilities should be added through runtime capabilities, plugins, server adapters, or frontends.
 
 ## Contributing
 

@@ -1,7 +1,7 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { computePluginArtifactDigest, MemoryPluginSecretsBackend } from '@nerax-ai/plugin';
-import { createFilesystemProjectDomain, createRestrictedPluginCandidateLoader, RestrictedPluginExecutionBoundary } from '@cortx/runtime';
+import { createFilesystemProjectDomain, createRestrictedPluginCandidateLoader, RestrictedPluginExecutionBoundary } from '@cortx-ai/runtime';
 import { loadRestrictedPluginWorker } from '../src/restricted-plugin-runtime';
 
 /** Real source installation, with the same fail-closed loader as the Server bin.

@@ -1,5 +1,5 @@
 import { formatNumber, useLocale, useTranslation } from '../../locales/locale';
-import type { PortableProjectSession } from '@cortx/sdk';
+import type { PortableProjectSession } from '@cortx-ai/sdk';
 import { useEffect, useRef, useState } from 'react';
 import { Dialog } from '@base-ui-components/react/dialog';
 import { Menu } from '@base-ui-components/react/menu';
@@ -14,8 +14,8 @@ export interface SessionLifecycleActionsProps {
   onRename(session: PortableProjectSession, title: string): PortableProjectSession | void | Promise<PortableProjectSession | void>;
   onSetPinned(session: PortableProjectSession, pinned: boolean): PortableProjectSession | void | Promise<PortableProjectSession | void>;
   onDuplicate(session: PortableProjectSession, title: string): PortableProjectSession | void | Promise<PortableProjectSession | void>;
-  loadForks?(sessionId: string): Promise<import('@cortx/client').ForkPreview[]>;
-  onFork(session: PortableProjectSession, title: string, point?: import('@cortx/client').ForkPoint): PortableProjectSession | void | Promise<PortableProjectSession | void>;
+  loadForks?(sessionId: string): Promise<import('@cortx-ai/client').ForkPreview[]>;
+  onFork(session: PortableProjectSession, title: string, point?: import('@cortx-ai/client').ForkPoint): PortableProjectSession | void | Promise<PortableProjectSession | void>;
   onArchive(session: PortableProjectSession): PortableProjectSession | void | Promise<PortableProjectSession | void>;
   onRestore(session: PortableProjectSession): PortableProjectSession | void | Promise<PortableProjectSession | void>;
   onTrash(session: PortableProjectSession, processPolicy: 'cancel' | 'detach'): PortableProjectSession | void | Promise<PortableProjectSession | void>;
@@ -44,7 +44,7 @@ export function SessionLifecycleActions(props: SessionLifecycleActionsProps) {
   const t = useTranslation();
   const { locale } = useLocale();
   const [dialog, setDialog] = useState<'rename' | 'fork' | 'trash' | 'delete' | null>(null);
-  const [points, setPoints] = useState<import('@cortx/client').ForkPreview[]>([]);
+  const [points, setPoints] = useState<import('@cortx-ai/client').ForkPreview[]>([]);
   const [index, setIndex] = useState(0);
   const selected = points[index];
   const source = useRef(props.session);

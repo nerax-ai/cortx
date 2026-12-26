@@ -1,7 +1,7 @@
-import type { AgentEvent } from '@cortx/sdk';
-import { formatToolSummary } from '@cortx/sdk';
-import { AgentStore } from '@cortx/client';
-import type { AgentState, PendingQuestion } from '@cortx/client';
+import type { AgentEvent } from '@cortx-ai/sdk';
+import { formatToolSummary } from '@cortx-ai/sdk';
+import { AgentStore } from '@cortx-ai/client';
+import type { AgentState, PendingQuestion } from '@cortx-ai/client';
 import type {
   TuiState,
   TuiSelector,

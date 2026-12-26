@@ -1,4 +1,4 @@
-import type { WorkspaceProviderBoundary } from '@cortx/sdk';
+import type { WorkspaceProviderBoundary } from '@cortx-ai/sdk';
 import { lstat, realpath } from 'node:fs/promises';
 import { isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { RuntimeError } from '../errors.js';

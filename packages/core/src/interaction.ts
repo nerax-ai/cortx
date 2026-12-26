@@ -1,4 +1,4 @@
-import type { AgentEvent, InteractionPort, InteractionInput, InteractionOptions, InteractionResult } from '@cortx/sdk';
+import type { AgentEvent, InteractionPort, InteractionInput, InteractionOptions, InteractionResult } from '@cortx-ai/sdk';
 import type { AgentController } from './types.js';
 
 export function createInteractionPort(options: {

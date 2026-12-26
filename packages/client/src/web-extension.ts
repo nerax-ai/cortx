@@ -1,6 +1,6 @@
 /** Browser-only author/host leaf. Never re-export this module from the client root. */
-import { validUiId, validateUiItems, validateUiHostPath, type UiDirectory, type UiItem, type UiProjection, type WebExtensionDescriptor } from '@cortx/sdk/ui';
-import type { JsonObject } from '@cortx/sdk';
+import { validUiId, validateUiItems, validateUiHostPath, type UiDirectory, type UiItem, type UiProjection, type WebExtensionDescriptor } from '@cortx-ai/sdk/ui';
+import type { JsonObject } from '@cortx-ai/sdk';
 import { authenticatedFetch, type HttpConnection } from './http/http-client.js';
 import { FetchSseTransport, type SseSubscription } from './session/sse-transport.js';
 import { CortxApiError } from './session/api-client.js';

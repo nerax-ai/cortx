@@ -3,7 +3,7 @@ import { existsSync, readFileSync, mkdtempSync, rmSync } from 'fs';
 import { tmpdir } from 'os';
 import { join } from 'path';
 import type { LanguageClient } from '@synax-ai/core';
-import { AGENT_RUN_CHECKPOINT_SCHEMA_VERSION, snapshotAgentData, type AgentEvent, type LanguageMessage } from '@cortx/sdk';
+import { AGENT_RUN_CHECKPOINT_SCHEMA_VERSION, snapshotAgentData, type AgentEvent, type LanguageMessage } from '@cortx-ai/sdk';
 import {
   CortxRuntime,
   FileDurableRunStore,

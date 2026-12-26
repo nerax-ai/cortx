@@ -6,7 +6,7 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { MemoryPluginSecretsBackend, createMemoryPluginRuntimeDomain } from '@nerax-ai/plugin';
-import { ProjectDomain } from '@cortx/runtime';
+import { ProjectDomain } from '@cortx-ai/runtime';
 import { TuiRegistry } from '../tui-registry.js';
 import { TuiStore } from '../store.js';
 import { OutputRegion } from '../components/output-region.js';
@@ -14,7 +14,7 @@ import { TUI_RENDERER, defineTuiContributionBinding } from '../types/tui-plugin.
 import { ContributionContent } from '../components/contribution-content.js';
 import { InteractionInput } from '../components/interaction-input.js';
 import { ContributionViews } from '../components/contribution-views.js';
-import type { InteractionAnswer, InteractionRequest } from '@cortx/sdk';
+import type { InteractionAnswer, InteractionRequest } from '@cortx-ai/sdk';
 import type { DeclarativePlugin } from '@nerax-ai/plugin';
 
 function rendererPlugin(mixed = false): DeclarativePlugin {

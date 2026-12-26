@@ -16,8 +16,8 @@ import {
   type PortableProtocolStreamLimits,
   type PortableQueryEnvelope,
   type PortableResourceReference,
-} from '@cortx/sdk';
-import { RuntimeError } from '@cortx/runtime';
+} from '@cortx-ai/sdk';
+import { RuntimeError } from '@cortx-ai/runtime';
 import { actorFromAuthPrincipal } from '../authorization.js';
 import { getAuthPrincipal } from '../auth.js';
 

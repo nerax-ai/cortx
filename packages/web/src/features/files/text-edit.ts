@@ -1,4 +1,4 @@
-import type { WorkbenchDownload } from '@cortx/client';
+import type { WorkbenchDownload } from '@cortx-ai/client';
 
 export class EditableFileError extends Error {
   constructor(message: string, readonly translationKey: string) { super(message); }

@@ -16,7 +16,7 @@ The default inventory is `<storageRoot>/agent-plugins/registry.json`, schemaVers
 import {
   installAgentPlugin, updateAgentPlugin, manageAgentPlugin,
   uninstallAgentPlugin, cleanupAgentPluginContent,
-} from '@cortx/runtime';
+} from '@cortx-ai/runtime';
 
 const actor = { registryPath: '/state/agent-plugins/registry.json', creatorPrincipalId: 'alice' };
 const installed = await installAgentPlugin({ ...actor, sourcePath: '/workspace/ops' });

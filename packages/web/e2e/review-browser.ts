@@ -2,7 +2,7 @@ import { chromium, type Page } from 'playwright';
 import assert from 'node:assert/strict';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
-import type { PortableCommandEnvelope } from '@cortx/sdk';
+import type { PortableCommandEnvelope } from '@cortx-ai/sdk';
 import { startWorkbenchBrowser } from './workbench-browser';
 
 const output = resolve(process.env.CORTX_E2E_OUTPUT ?? 'output/playwright/review');

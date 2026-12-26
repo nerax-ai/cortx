@@ -17,7 +17,7 @@ describe('U13 client authority boundary', () => {
       dependencies?: Record<string, string>;
     };
     expect(web.dependencies?.['@cortx/store']).toBeUndefined();
-    expect(web.dependencies?.['@cortx/client']).toBe('workspace:*');
+    expect(web.dependencies?.['@cortx-ai/client']).toBe('workspace:*');
   });
 
   test('Server drops store state and TUI depends on the React-free client without duplicate remote reducers', async () => {
@@ -30,7 +30,7 @@ describe('U13 client authority boundary', () => {
       dependencies?: Record<string, string>;
     };
     expect(tui.dependencies?.['@cortx/store']).toBeUndefined();
-    expect(tui.dependencies?.['@cortx/client']).toBe('workspace:*');
+    expect(tui.dependencies?.['@cortx-ai/client']).toBe('workspace:*');
 
     const duplicateCandidates = (await sourceFiles(join(root, 'packages')))
       .filter((file) => !file.includes('/packages/client/'));

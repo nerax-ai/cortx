@@ -1,5 +1,5 @@
-import type { AgentRunCheckpoint, LanguageMessage, LanguageToolResultContent } from '@cortx/sdk';
-import { recoveryCalls, type RecoveryCall } from '@cortx/core';
+import type { AgentRunCheckpoint, LanguageMessage, LanguageToolResultContent } from '@cortx-ai/sdk';
+import { recoveryCalls, type RecoveryCall } from '@cortx-ai/core';
 
 export function reviewCheckpoint(checkpoint: AgentRunCheckpoint, id: string, runId: number): RecoveryCall[] | undefined {
   if (checkpoint.sessionId !== id || (checkpoint.runId !== undefined && checkpoint.runId !== runId))

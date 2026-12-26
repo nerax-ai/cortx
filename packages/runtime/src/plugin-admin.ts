@@ -7,7 +7,7 @@ import {
   type ManagerOperationResult,
   type ManagerSnapshot,
 } from '@nerax-ai/plugin';
-import { isProjectContributionType } from '@cortx/sdk';
+import { isProjectContributionType } from '@cortx-ai/sdk';
 import {
   decodePluginAdminAction,
   normalizePluginAdminError,

@@ -1,5 +1,5 @@
 import type { LanguageClient } from '@synax-ai/core';
-import { parseCortxContributionReference, type CortxContributionConfig } from '@cortx/sdk';
+import { parseCortxContributionReference, type CortxContributionConfig } from '@cortx-ai/sdk';
 import { RuntimeError } from './errors.js';
 import type { RuntimeApprovalMode } from './session.js';
 

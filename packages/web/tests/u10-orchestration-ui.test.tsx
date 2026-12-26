@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 import { renderToStaticMarkup } from 'react-dom/server';
-import type { OrchestrationController, OrchestrationControllerSnapshot } from '@cortx/client';
+import type { OrchestrationController, OrchestrationControllerSnapshot } from '@cortx-ai/client';
 import { OrchestrationHub, SessionOrchestrationSummary } from '../src/features/orchestration/OrchestrationHub';
 import { SessionSidebar } from '../src/components/SessionSidebar';
 

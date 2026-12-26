@@ -1,6 +1,6 @@
 import { Synax } from '@synax-ai/core';
 import type { Logger } from '@nerax-ai/logger';
-import type { ProjectDomain } from '@cortx/runtime';
+import type { ProjectDomain } from '@cortx-ai/runtime';
 import type { CortxConfig } from './config.js';
 
 export interface TuiLanguageHost {

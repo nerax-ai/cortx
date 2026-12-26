@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { RuntimeError } from '@cortx/runtime';
+import { RuntimeError } from '@cortx-ai/runtime';
 import { errorResponse } from '../src/http';
 
 describe('final portable error envelope', () => {

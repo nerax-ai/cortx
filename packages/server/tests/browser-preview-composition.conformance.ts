@@ -5,8 +5,8 @@ import { join } from 'node:path';
 import { request as httpRequest } from 'node:http';
 import Ajv2020 from 'ajv/dist/2020.js';
 import { createMemoryPluginRuntimeDomain, MemoryPluginSecretsBackend } from '@nerax-ai/plugin';
-import { ProjectDomain } from '@cortx/runtime';
-import type { PortableBrowserPreviewBinding, PortableProcessOperation } from '@cortx/sdk';
+import { ProjectDomain } from '@cortx-ai/runtime';
+import type { PortableBrowserPreviewBinding, PortableProcessOperation } from '@cortx-ai/sdk';
 import { createServerRuntime, type ServerRuntimeHandle } from '../src/server';
 import { generateResourceOpenApi } from '../../../scripts/generate-resource-openapi';
 import { HttpProductTransport } from '../../client/src/http/product-http-transport';
@@ -18,7 +18,7 @@ const schemaId = 'https://cortx.test/browser-preview-contract';
 beforeAll(() => {
   api = generateResourceOpenApi();
   validator.addSchema({ $id: schemaId, components: api.components });
-});
+}, 30_000);
 function assertSchema(name: string, value: unknown) {
   const validate = validator.getSchema(`${schemaId}#/components/schemas/${name}`);
   expect(validate, `Missing generated ${name}`).toBeDefined();

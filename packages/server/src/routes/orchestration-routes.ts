@@ -1,7 +1,7 @@
 import type { Context } from 'hono';
 import { Hono } from 'hono';
-import { PORTABLE_ENVELOPE_PROTOCOL_VERSION, type PortableActorEnvelope, type PortableJsonValue, type PortableQueryEnvelope, type PortableResourceReference } from '@cortx/sdk';
-import { isRuntimeError, OrchestrationDomainError, ProductDomainError, type OrchestrationService, type ProductDomainService } from '@cortx/runtime';
+import { PORTABLE_ENVELOPE_PROTOCOL_VERSION, type PortableActorEnvelope, type PortableJsonValue, type PortableQueryEnvelope, type PortableResourceReference } from '@cortx-ai/sdk';
+import { isRuntimeError, OrchestrationDomainError, ProductDomainError, type OrchestrationService, type ProductDomainService } from '@cortx-ai/runtime';
 import { readOptionalJson, requireString } from '../http.js';
 import {
   authenticatedActor,

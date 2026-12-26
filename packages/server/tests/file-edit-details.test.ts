@@ -2,7 +2,7 @@ import { afterEach, beforeEach, expect, test } from 'bun:test';
 import { mkdtemp, realpath, rm, symlink, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
-import type { AgentEvent, RuntimeAgentEventEnvelope } from '@cortx/sdk';
+import type { AgentEvent, RuntimeAgentEventEnvelope } from '@cortx-ai/sdk';
 import { hydrateHistoricalFileEditDetails } from '../src/file-edit-details.js';
 
 let root: string;

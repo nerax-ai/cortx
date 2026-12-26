@@ -424,7 +424,7 @@ test('typed Web answer retries a lost response with the original receipt and onl
     override async getSession() { return { ...session('same'), isRunning: true, pendingRequests: [request] }; }
     override async getSessionBaseline() { return { sessions: [], cursor: 'cursor', runtimeIncarnation: 'same' }; }
     override async getEventHistory() { return { events: [], replayComplete: true, page: { hasMoreBefore: false } }; }
-    override async answerInteraction(_sessionId: string, _requestId: string, _answer: import('@cortx/sdk').InteractionAnswer, command: WebCommandMetadata) {
+    override async answerInteraction(_sessionId: string, _requestId: string, _answer: import('@cortx-ai/sdk').InteractionAnswer, command: WebCommandMetadata) {
       commands.push(command);
       if (commands.length < 3) throw new Error('response lost');
       return session('same');

@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { discoverSkills } from '../src/capabilities/skills/discover.js';
 import { createSkillExtensions } from '../src/capabilities/skills/extension.js';
 import { parseInvocation, substituteArgs } from '../src/capabilities/skills/substitute.js';
-import type { LanguageMessage } from '@cortx/sdk';
+import type { LanguageMessage } from '@cortx-ai/sdk';
 
 let testDir: string;
 

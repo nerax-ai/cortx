@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { RUNTIME_COMMAND, type AgentEvent, type RuntimeCommand, type CortxContributionHostContext } from '@cortx/sdk';
+import { RUNTIME_COMMAND, type AgentEvent, type RuntimeCommand, type CortxContributionHostContext } from '@cortx-ai/sdk';
 import type {
   ContributionBinding,
   DeclarativePlugin,
@@ -22,7 +22,7 @@ export interface TuiView {
   title: string;
   kind: 'view' | 'panel' | 'settings';
   scope: 'application' | 'session';
-  render(context: { state: Readonly<import('./tui-state.js').TuiState>; configure(configuration: import('@cortx/sdk').JsonObject): Promise<void> }): ReactNode;
+  render(context: { state: Readonly<import('./tui-state.js').TuiState>; configure(configuration: import('@cortx-ai/sdk').JsonObject): Promise<void> }): ReactNode;
 }
 
 export interface TuiContributionMap {

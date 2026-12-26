@@ -6,14 +6,14 @@ import {
   type PortableJsonValue,
   type PortableQueryEnvelope,
   type PortableSessionContextInventoryItem,
-} from '@cortx/sdk';
+} from '@cortx-ai/sdk';
 import {
   ChildAgentDomainError,
   type ChildAgentDomainService,
   type OrchestrationService,
   type ProductDomainService,
   type CortxRuntime,
-} from '@cortx/runtime';
+} from '@cortx-ai/runtime';
 import { readOptionalJson, requireString } from '../http.js';
 import {
   authenticatedActor,

@@ -25,6 +25,9 @@ test('release timeout kills only its owned process group, including TERM-resista
     expect(result.timedOut).toBe(true);
     const pids = [...result.stdout.matchAll(/(?:PARENT|DESCENDANT)=(\d+)/g)].map(match => Number(match[1]));
     expect(pids).toHaveLength(2);
+    // The parent's close event can precede the OS reaping its descendants.
+    const deadline = performance.now() + 1000;
+    while (pids.some(running) && performance.now() < deadline) await Bun.sleep(10);
     for (const pid of pids) expect(running(pid)).toBe(false);
     expect(running(unrelated.pid!)).toBe(true);
   } finally { unrelated.kill('SIGKILL'); await unrelatedExit; }

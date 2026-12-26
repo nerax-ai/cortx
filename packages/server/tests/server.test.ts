@@ -3,7 +3,7 @@ import {
   MemoryPluginSecretsBackend,
   createMemoryPluginRuntimeDomain,
 } from '@nerax-ai/plugin';
-import { FileDurableRunStore, ProjectDomain } from '@cortx/runtime';
+import { FileDurableRunStore, ProjectDomain } from '@cortx-ai/runtime';
 import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';

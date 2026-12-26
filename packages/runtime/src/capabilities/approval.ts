@@ -1,5 +1,5 @@
-import type { AgentRuntimeExtensions, AgentLifecycleContribution, Tool } from '@cortx/sdk';
-import { createEmptyAgentRuntimeExtensions } from '@cortx/sdk';
+import type { AgentRuntimeExtensions, AgentLifecycleContribution, Tool } from '@cortx-ai/sdk';
+import { createEmptyAgentRuntimeExtensions } from '@cortx-ai/sdk';
 
 const APPROVAL_RESPONSES = new Set(['y', 'yes', 'approve', 'approved', 'allow', 'allowed']);
 

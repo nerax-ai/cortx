@@ -6,13 +6,13 @@ import assert from 'node:assert/strict';
 import { PassThrough, Writable } from 'node:stream';
 import { Text, render } from 'ink';
 import type { ReactNode } from 'react';
-import type { SessionCommandRecovery, CommandRecoveryChoice, WebRuntimeSessionInfo, WebSkillInfo } from '@cortx/client';
+import type { SessionCommandRecovery, CommandRecoveryChoice, WebRuntimeSessionInfo, WebSkillInfo } from '@cortx-ai/client';
 
 const mode = process.argv[2] ?? 'switch';
 Object.assign(globalThis, { window: new EventTarget() });
 const skillRequests: ReturnType<typeof Promise.withResolvers<WebSkillInfo[]>>[] = [];
 
-const exports = { ...await import('@cortx/client') };
+const exports = { ...await import('@cortx-ai/client') };
 const { SessionController, CortxApiClient, FetchSseTransport } = exports;
 let rejectRetry!: (error: Error) => void;
 let requests = 0;
@@ -41,7 +41,7 @@ await controller.send('original input').catch(() => {});
 const original = controller.getSnapshot().commandRecovery!;
 const inertSnapshot = { phase: 'ready', error: null, projects: [], sessionsByProject: {}, activeProjectId: null, activeSessionId: 'original', draft: '' };
 const inert = { getSnapshot: () => inertSnapshot, subscribe: () => () => {}, async start() {}, stop() {} };
-mock.module('@cortx/client', () => ({ ...exports, SessionController: class { constructor() { return controller; } }, AdminController: class { constructor() { return inert; } } }));
+mock.module('@cortx-ai/client', () => ({ ...exports, SessionController: class { constructor() { return controller; } }, AdminController: class { constructor() { return inert; } } }));
 mock.module('../../web/src/startup', () => ({ resolveWebApiConnection: () => ({ apiKey: '', baseUrl: '' }), browserServerProfileBaseUrl: () => undefined }));
 mock.module('../../web/src/features/sessions/product-workspace-controller', () => ({ ProductWorkspaceController: class { constructor() { return inert; } } }));
 mock.module('../../web/src/workbench/extension-host', () => ({ ExtensionHostProvider: ({ children }: { children: ReactNode }) => <>{children}</> }));

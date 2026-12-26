@@ -1,5 +1,5 @@
-import { snapshotAgentData } from '@cortx/sdk';
-import type { AgentDurableRunStore, AgentRunCheckpoint } from '@cortx/sdk';
+import { snapshotAgentData } from '@cortx-ai/sdk';
+import type { AgentDurableRunStore, AgentRunCheckpoint } from '@cortx-ai/sdk';
 
 export class MemoryDurableRunStore implements AgentDurableRunStore {
   private readonly checkpoints = new Map<string, AgentRunCheckpoint>();

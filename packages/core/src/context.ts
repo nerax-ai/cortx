@@ -1,5 +1,5 @@
-import { snapshotAgentData } from '@cortx/sdk';
-import type { AgentCompaction, LanguageMessage } from '@cortx/sdk';
+import { snapshotAgentData } from '@cortx-ai/sdk';
+import type { AgentCompaction, LanguageMessage } from '@cortx-ai/sdk';
 
 export function activeMessages(history: LanguageMessage[], compaction?: AgentCompaction): LanguageMessage[] {
   return snapshotAgentData(compaction ? [...compaction.summary, ...history.slice(compaction.through)] : history);

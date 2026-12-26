@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Dialog } from '@base-ui-components/react/dialog';
-import type { ClientCommandIntent, CommandRecoveryChoice, PendingQuestion, SessionCommandRecovery } from '@cortx/client';
+import type { ClientCommandIntent, CommandRecoveryChoice, PendingQuestion, SessionCommandRecovery } from '@cortx-ai/client';
 import { surface } from '../design';
 import { ControlButton } from './ControlButton';
 import { CommandRecoveryNotice } from './CommandRecoveryNotice';

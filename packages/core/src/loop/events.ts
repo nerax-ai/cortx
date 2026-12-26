@@ -1,5 +1,5 @@
-import { snapshotAgentData } from '@cortx/sdk';
-import type { AgentEvent, AgentRuntimeExtensions, Logger } from '@cortx/sdk';
+import { snapshotAgentData } from '@cortx-ai/sdk';
+import type { AgentEvent, AgentRuntimeExtensions, Logger } from '@cortx-ai/sdk';
 import { emitPhaseEvent, type AgentLoopPhaseName, type AgentLoopRuntime } from './pipeline.js';
 
 export class AgentEventQueue {

@@ -1,5 +1,5 @@
-import type { AgentEvent, RuntimeAgentEventEnvelope, RuntimeAgentStreamFrameEnvelope } from '@cortx/sdk';
-import type { RuntimeSessionInfo, SessionSummaryChange } from '@cortx/runtime';
+import type { AgentEvent, RuntimeAgentEventEnvelope, RuntimeAgentStreamFrameEnvelope } from '@cortx-ai/sdk';
+import type { RuntimeSessionInfo, SessionSummaryChange } from '@cortx-ai/runtime';
 import type { JSONValue } from '@synax-ai/sdk';
 import type { publicSessionSummary } from './session-summary-serialization.js';
 

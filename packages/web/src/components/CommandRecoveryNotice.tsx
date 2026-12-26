@@ -1,6 +1,6 @@
 import { useTranslation } from '../locales/locale';
 import { useState } from 'react';
-import type { CommandRecoveryChoice, SessionCommandRecovery } from '@cortx/client';
+import type { CommandRecoveryChoice, SessionCommandRecovery } from '@cortx-ai/client';
 
 export function CommandRecoveryNotice({ pending, onChoose }: {
   pending: SessionCommandRecovery;

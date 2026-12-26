@@ -1,7 +1,7 @@
 import { formatNumber, translate, useLocale, useTranslation } from '../locales/locale';
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
-import type { TokenUsage } from '@cortx/client';
+import type { TokenUsage } from '@cortx-ai/client';
 import type { ContextUsageSummary } from '../context-usage';
 import {
   contextRowPercent,

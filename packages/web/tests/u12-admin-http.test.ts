@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
-import { AdminController } from '@cortx/client';
-import { HttpProductTransport } from '@cortx/client';
+import { AdminController } from '@cortx-ai/client';
+import { HttpProductTransport } from '@cortx-ai/client';
 
 describe('U12 admin HTTP projection', () => {
   test('maps typed client queries and commands onto the exact admin route inventory', async () => {

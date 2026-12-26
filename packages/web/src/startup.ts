@@ -1,4 +1,4 @@
-import type { WebToolProfileInfo } from '@cortx/client';
+import type { WebToolProfileInfo } from '@cortx-ai/client';
 
 export interface WebApiEnvironment {
   VITE_CORTX_API_KEY?: string;

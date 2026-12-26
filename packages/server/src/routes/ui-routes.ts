@@ -1,6 +1,6 @@
 import type { Hono, Context } from 'hono';
-import type { ProductDomainService } from '@cortx/runtime';
-import { RuntimeError } from '@cortx/runtime';
+import type { ProductDomainService } from '@cortx-ai/runtime';
+import { RuntimeError } from '@cortx-ai/runtime';
 import { authenticatedActor, portableError } from '../middleware/protocol.js';
 import { getAuthPrincipal } from '../auth.js';
 import { productErrorResponse } from './product-routes.js';

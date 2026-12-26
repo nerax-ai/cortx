@@ -6,14 +6,14 @@ import { PassThrough, Writable } from 'node:stream';
 import { Text, render } from 'ink';
 import { Component, type ReactNode } from 'react';
 import { MemoryPluginSecretsBackend, createMemoryPluginRuntimeDomain } from '@nerax-ai/plugin';
-import { CortxRuntime, ProjectDomain, installAgentPlugin } from '@cortx/runtime';
-import type { AgentLanguageClient, InteractionResult } from '@cortx/sdk';
-import { createServerRuntime } from '@cortx/server';
+import { CortxRuntime, ProjectDomain, installAgentPlugin } from '@cortx-ai/runtime';
+import type { AgentLanguageClient, InteractionResult } from '@cortx-ai/sdk';
+import { createServerRuntime } from '@cortx-ai/server';
 import { createLocalRuntimeSession, createRemoteRuntimeSession } from '../runtime-session.js';
 import { RemoteRuntimeClient } from '../remote-client.js';
 import { createTuiHost } from '../tui-host.js';
 import App from '../app.js';
-import { SessionController, CortxApiClient, FetchSseTransport } from '@cortx/client';
+import { SessionController, CortxApiClient, FetchSseTransport } from '@cortx-ai/client';
 import { TuiStore } from '../store.js';
 
 async function until(check: () => boolean, description: string) {

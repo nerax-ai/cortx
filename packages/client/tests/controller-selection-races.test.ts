@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 import { AgentsController, OperationsController, OrchestrationController, type PortableTransport, type PortableTransportResult } from '../src';
-import type { PortableCommandEnvelope, PortableProcessOperation, PortableQueryEnvelope } from '@cortx/sdk';
+import type { PortableCommandEnvelope, PortableProcessOperation, PortableQueryEnvelope } from '@cortx-ai/sdk';
 
 const actor = { principalId: 'owner', delegationChain: [] };
 const scope = (sessionId: string) => ({ projectId: 'project', sessionId });

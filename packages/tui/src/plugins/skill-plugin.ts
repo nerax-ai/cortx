@@ -8,8 +8,8 @@
  * asset bridge expands it through `agent.messagesTransform`.
  */
 
-import type { SkillInfo } from '@cortx/sdk';
-import { discoverSkills } from '@cortx/runtime';
+import type { SkillInfo } from '@cortx-ai/sdk';
+import { discoverSkills } from '@cortx-ai/runtime';
 
 export interface SkillItem {
   name: string;

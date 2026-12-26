@@ -2,7 +2,7 @@ import { formatNumber, translate, useLocale, useTranslation } from '../locales/l
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type RefObject } from 'react';
 import { createPortal } from 'react-dom';
 import { Select } from '@base-ui-components/react/select';
-import type { AgentStatus, TokenUsage, WebRuntimeSessionInfo } from '@cortx/client';
+import type { AgentStatus, TokenUsage, WebRuntimeSessionInfo } from '@cortx-ai/client';
 import type {
   WebAgentInfo,
   WebApprovalMode,
@@ -12,8 +12,8 @@ import type {
   WebAgentPluginInfo,
   WebToolProfileInfo,
   WebWorkspaceToolMode,
-} from '@cortx/client';
-import type { WebFollowUpAdmission } from '@cortx/client';
+} from '@cortx-ai/client';
+import type { WebFollowUpAdmission } from '@cortx-ai/client';
 import { compactPath, surface } from '../design';
 import type { ContextUsageSummary } from '../context-usage';
 import { ContextUsageButton } from './ContextUsageButton';

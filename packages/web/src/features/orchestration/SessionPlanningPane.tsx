@@ -1,7 +1,7 @@
 import { useTranslation } from '../../locales/locale';
 import { useState } from 'react';
 import { usePanelAction } from './use-panel-action';
-import type { OrchestrationController, OrchestrationControllerSnapshot } from '@cortx/client';
+import type { OrchestrationController, OrchestrationControllerSnapshot } from '@cortx-ai/client';
 
 export interface SessionPlanningPaneProps {
   controller: OrchestrationController;

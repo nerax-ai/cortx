@@ -1,4 +1,4 @@
-import type { RuntimeSessionInfo } from '@cortx/runtime';
+import type { RuntimeSessionInfo } from '@cortx-ai/runtime';
 
 /** Complete Host DTO; tests override only the facts relevant to their scenario. */
 export function sessionInfo(overrides: Partial<RuntimeSessionInfo> & Pick<RuntimeSessionInfo, 'id'>): RuntimeSessionInfo {

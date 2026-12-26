@@ -3,7 +3,7 @@ import { adminProviderFixture } from '../../../tests/fixtures/admin-provider';
 import { mkdtempSync, readFileSync, readdirSync, rmSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import type { PortableAdminCapabilityKind, PortableAdminInventoryItem, PortableAdminScope } from '@cortx/sdk';
+import type { PortableAdminCapabilityKind, PortableAdminInventoryItem, PortableAdminScope } from '@cortx-ai/sdk';
 import {
   ACTION_CAPABILITIES,
   AdminDomainService,

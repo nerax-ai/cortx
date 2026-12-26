@@ -3,7 +3,7 @@ import { mkdtemp, mkdir, readFile, realpath, rm, writeFile } from 'node:fs/promi
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createMemoryPluginRuntimeDomain, MemoryPluginSecretsBackend } from '@nerax-ai/plugin';
-import { ProjectDomain, EncryptedSecretStore, EphemeralKeyCustodian } from '@cortx/runtime';
+import { ProjectDomain, EncryptedSecretStore, EphemeralKeyCustodian } from '@cortx-ai/runtime';
 import {
   Server,
   WebStandardStreamableHTTPServerTransport,
@@ -15,7 +15,7 @@ import type {
   PortableProject,
   PortableProjectSession,
   PortableSessionContextSnapshot,
-} from '@cortx/sdk';
+} from '@cortx-ai/sdk';
 import { createServerRuntime } from '../src/server.js';
 import { CortxApiClient } from '../../client/src/session/api-client.js';
 import { createLocalRuntimeSession } from '../../tui/src/runtime-session.js';

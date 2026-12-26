@@ -13,7 +13,7 @@ import {
   toolResponse,
   textOfMessage,
 } from '../../core/tests/conformance/helpers.js';
-import type { AgentEvent, Tool, LanguageMessage } from '@cortx/sdk';
+import type { AgentEvent, Tool, LanguageMessage } from '@cortx-ai/sdk';
 import { agentLoop, AgentLoopController } from '../../core/src/index.js';
 
 const cleanups: (() => Promise<void>)[] = [];

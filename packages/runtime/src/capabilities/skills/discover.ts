@@ -1,4 +1,4 @@
-import type { SkillInfo } from '@cortx/sdk';
+import type { SkillInfo } from '@cortx-ai/sdk';
 import { readdir, readFile, stat } from 'node:fs/promises';
 import { join, resolve, relative } from 'node:path';
 import { homedir } from 'node:os';

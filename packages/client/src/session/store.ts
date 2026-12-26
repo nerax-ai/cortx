@@ -1,5 +1,5 @@
-import type { AgentDoneUsage } from '@cortx/sdk';
-import type { AgentEvent } from '@cortx/sdk';
+import type { AgentDoneUsage } from '@cortx-ai/sdk';
+import type { AgentEvent } from '@cortx-ai/sdk';
 import type {
   AgentState,
   ContextUsageState,
@@ -180,7 +180,7 @@ export class AgentStore {
     isRunning: boolean;
     tokenUsage?: AgentDoneUsage;
     contextUsage?: ContextUsageState;
-    pendingRequests?: import('@cortx/sdk').InteractionRequest[];
+    pendingRequests?: import('@cortx-ai/sdk').InteractionRequest[];
     pendingQuestion?: PendingQuestion | null;
   }): void {
     if (input.sessionId && input.sessionId !== this.state.sessionId) return;

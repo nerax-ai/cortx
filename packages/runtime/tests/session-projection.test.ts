@@ -3,7 +3,7 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { LanguageClient } from '@synax-ai/core';
-import type { AgentEvent, Tool } from '@cortx/sdk';
+import type { AgentEvent, Tool } from '@cortx-ai/sdk';
 import {
   CortxRuntime,
   FileDurableRunStore,

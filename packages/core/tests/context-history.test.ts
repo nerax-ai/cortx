@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test';
 import { Cortx } from '../src/index.js';
-import type { AgentEvent, AgentRunCheckpoint, LanguageMessage } from '@cortx/sdk';
+import type { AgentEvent, AgentRunCheckpoint, LanguageMessage } from '@cortx-ai/sdk';
 import { mockLanguage, runtimeExtensions, textResponse } from './conformance/helpers.js';
 
 const user = (text: string): LanguageMessage => ({ role: 'user', content: [{ type: 'text', text }] });

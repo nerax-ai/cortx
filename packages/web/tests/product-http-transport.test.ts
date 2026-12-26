@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test';
-import { ProductController } from '@cortx/client';
-import type { PortableProject, PortableProjectSession } from '@cortx/sdk';
-import { HttpProductTransport } from '@cortx/client';
+import { ProductController } from '@cortx-ai/client';
+import type { PortableProject, PortableProjectSession } from '@cortx-ai/sdk';
+import { HttpProductTransport } from '@cortx-ai/client';
 
 describe('HttpProductTransport', () => {
   test('projects ProductController commands and queries onto authenticated Product routes', async () => {

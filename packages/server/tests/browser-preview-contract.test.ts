@@ -1,9 +1,14 @@
-import { expect, test } from 'bun:test';
+import { beforeAll, expect, test } from 'bun:test';
 import Ajv2020 from 'ajv/dist/2020.js';
 import { generateResourceOpenApi } from '../../../scripts/generate-resource-openapi';
 
+let api: ReturnType<typeof generateResourceOpenApi>;
+beforeAll(() => {
+  // Compile the full resource type graph separately from the contract checks.
+  api = generateResourceOpenApi();
+}, 30_000);
+
 test('Browser contract describes command identity and root plus explicit wildcard proxy semantics', () => {
-  const api = generateResourceOpenApi();
   const validator = new Ajv2020({ strict: false, allErrors: true });
   const schemaId = 'https://cortx.test/browser-preview-contract';
   validator.addSchema({ $id: schemaId, components: api.components });

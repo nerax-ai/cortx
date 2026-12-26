@@ -1,6 +1,6 @@
-import { snapshotAgentData } from '@cortx/sdk';
+import { snapshotAgentData } from '@cortx-ai/sdk';
 import type { LanguageTokenUsage } from '@synax-ai/sdk';
-import type { AgentEvent, ErrorCode, LanguageMessage, LanguageToolCallContent, Tool } from '@cortx/sdk';
+import type { AgentEvent, ErrorCode, LanguageMessage, LanguageToolCallContent, Tool } from '@cortx-ai/sdk';
 import { applyModelRequestDecisions, boundaryContext, decide } from './decisions.js';
 import { classifyError, streamModel } from './stream.js';
 import { commitCompaction, emitPhaseEvent, withTurnDeadline, type AgentLoopPhaseInput, type AgentLoopRuntime } from './pipeline.js';

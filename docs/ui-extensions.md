@@ -17,10 +17,10 @@ Both clients share business capabilities and finite interaction data, not compon
 
 ## Entry points and dependency boundaries
 
-- `@cortx/sdk/ui`: DOM-free, framework-free descriptors, finite interaction types and validators; these are the same definitions as the SDK root exports.
-- `@cortx/client/web-extension`: browser author and host leaf entry point. `WebExtensionModule.activate` registers declared items; `WebExtensionRuntime` loads, mounts, updates and invalidates them. The Client root does not re-export DOM contracts.
-- `@cortx/tui`: `defineTuiContributionBinding`, `TUI_VIEW`, `TUI_RENDERER`. React/Ink types remain in the TUI package only.
-- `@cortx/server`: `authorizeWebExtensionAssets` authorizes files during trusted host composition and passes them to the Web host through ServerConfig.webExtensionAssets.
+- `@cortx-ai/sdk/ui`: DOM-free, framework-free descriptors, finite interaction types and validators; these are the same definitions as the SDK root exports.
+- `@cortx-ai/client/web-extension`: browser author and host leaf entry point. `WebExtensionModule.activate` registers declared items; `WebExtensionRuntime` loads, mounts, updates and invalidates them. The Client root does not re-export DOM contracts.
+- `@cortx-ai/tui`: `defineTuiContributionBinding`, `TUI_VIEW`, `TUI_RENDERER`. React/Ink types remain in the TUI package only.
+- `@cortx-ai/server`: `authorizeWebExtensionAssets` authorizes files during trusted host composition and passes them to the Web host through ServerConfig.webExtensionAssets.
 
 Production Server host configuration may also declare `webExtensionAssets`. Each entry contains a `reference` (such as `ops/web`), the reviewed candidate's `candidateFingerprint`, asset `root`, and `files` with `id/file/mediaType/sha256`. Relative roots resolve from the host project root; entries still use logical IDs. This configuration comes from the host and is not automatically read from plugin Manifests, Agent Plugins, chat content or arbitrary remote URLs. The review list may reference a candidate prepared for installation in the supply catalog, but actual admission and every read compare only against the active `ContributionLease.candidateFingerprint`. `registry.getCatalogEntry(id)` cannot prove the currently running identity. Each SHA-256 must match a reviewed build artifact; rehashing an arbitrary current file at runtime does not authorize it.
 
@@ -49,7 +49,7 @@ The Extension's `web.extension` factory returns data:
 A separate browser entry point:
 
 ```ts
-import type { WebExtensionModule } from '@cortx/client/web-extension';
+import type { WebExtensionModule } from '@cortx-ai/client/web-extension';
 
 export const activate: WebExtensionModule['activate'] = host => {
   host.register('ops', ({ element, signal, projection, command }) => {

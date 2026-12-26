@@ -1,4 +1,4 @@
-import type { AgentDoneUsage, AgentDurableRunStore, ContextUsageSource, CortxContributionConfig, RuntimeAgentEventEnvelope, Tool } from '@cortx/sdk';
+import type { AgentDoneUsage, AgentDurableRunStore, ContextUsageSource, CortxContributionConfig, RuntimeAgentEventEnvelope, Tool } from '@cortx-ai/sdk';
 import type { RuntimeDefaultCapabilities } from '../default-capabilities.js';
 import type { PluginPromptResource } from '../assets/agent-plugin.js';
 import type { RuntimeAgentBinding } from '../assets/agent-role.js';

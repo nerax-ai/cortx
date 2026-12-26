@@ -1,5 +1,5 @@
 import { useTranslation } from '../../locales/locale';
-import type { PortableAdminDiagnostics } from '@cortx/sdk/admin';
+import type { PortableAdminDiagnostics } from '@cortx-ai/sdk/admin';
 
 export function AdminDiagnostics({ diagnostics }: { diagnostics: PortableAdminDiagnostics }) {
   const t = useTranslation();

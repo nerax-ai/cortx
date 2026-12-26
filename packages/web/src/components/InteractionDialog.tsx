@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Dialog } from '@base-ui-components/react/dialog';
-import type { InteractionAnswer, InteractionRequest } from '@cortx/sdk';
-import type { ClientCommandIntent } from '@cortx/client';
+import type { InteractionAnswer, InteractionRequest } from '@cortx-ai/sdk';
+import type { ClientCommandIntent } from '@cortx-ai/client';
 import { ControlButton } from './ControlButton';
 import { useTranslation } from '../locales/locale';
 

@@ -6,11 +6,11 @@ This document records the current official plugin split: Cortx core packages do 
 
 | Layer | Responsibility |
 | --- | --- |
-| `@cortx/core` | Single-agent loop, tool pipeline, events, checkpoint, extension hooks |
-| `@cortx/runtime` | Multiple sessions, workspace validation, plugin tool profile mounting, approval/sub-agent/skill host capabilities |
-| `@cortx/server` | Load plugin sources, expose REST/SSE, control sessions by config/API key |
-| `@cortx/tui` | Load plugin sources in local mode or connect to server in remote mode |
-| `@cortx/web` | Remote-only; consumes server API without loading local tool plugins |
+| `@cortx-ai/core` | Single-agent loop, tool pipeline, events, checkpoint, extension hooks |
+| `@cortx-ai/runtime` | Multiple sessions, workspace validation, plugin tool profile mounting, approval/sub-agent/skill host capabilities |
+| `@cortx-ai/server` | Load plugin sources, expose REST/SSE, control sessions by config/API key |
+| `@cortx-ai/tui` | Load plugin sources in local mode or connect to server in remote mode |
+| `@cortx-ai/web` | Remote-only; consumes server API without loading local tool plugins |
 | `cortx-plugins` | Official tools, policies, observers, and optional capability implementations |
 
 ## Current official plugin
@@ -107,4 +107,4 @@ All file actions undergo lexical, realpath, denied-path, and actor capability ch
 - `git-tools`: more granular Git tools such as diff/status/commit/branch.
 - `diagnostics`: event observer, trace exporter, and usage exporter.
 
-New official capabilities should preferentially go into `cortx-plugins`. Consider `@cortx/core` only when a capability is unavoidable single-agent execution semantics for every agent.
+New official capabilities should preferentially go into `cortx-plugins`. Consider `@cortx-ai/core` only when a capability is unavoidable single-agent execution semantics for every agent.

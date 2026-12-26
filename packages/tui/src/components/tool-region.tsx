@@ -1,7 +1,7 @@
 import { formatNumber, translate, useDisplayLocale, type DisplayLocale } from '../display-locale.js';
 import { useSyncExternalStore, useCallback } from 'react';
 import { Box, Text, useInput, useWindowSize } from 'ink';
-import { formatToolSummary } from '@cortx/sdk';
+import { formatToolSummary } from '@cortx-ai/sdk';
 import type { TuiStore } from '../store.js';
 import type { AgentSessionSummary, TuiState, ToolCallEntry } from '../types/tui-state.js';
 import { colors } from '../theme.js';

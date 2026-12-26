@@ -1,4 +1,4 @@
-import type { PortableProject, PortableProjectSession } from '@cortx/sdk';
+import type { PortableProject, PortableProjectSession } from '@cortx-ai/sdk';
 import type { AggregateCommitInput } from '../commit-log/index.js';
 
 export const PRODUCT_DOMAIN_STORE_SCHEMA_VERSION = 4 as const;

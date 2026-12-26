@@ -1,5 +1,5 @@
 import { useTranslation } from '../../locales/locale';
-import type { WorkbenchController, WorkbenchControllerSnapshot } from '@cortx/client';
+import type { WorkbenchController, WorkbenchControllerSnapshot } from '@cortx-ai/client';
 import { useEffect } from 'react';
 import { Empty, PaneHeader, RecoveryError, buttonClass } from '../files/FilesPane';
 import { MarkdownContent } from '../../components/MarkdownContent';

@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test';
 import { createMemoryPluginRuntimeDomain, MemoryPluginSecretsBackend } from '@nerax-ai/plugin';
-import { defineCortxPlugin, defineContributionBinding, WORKSPACE_PROVIDER_CONTRIBUTION, type WorkspaceProviderBoundary } from '@cortx/sdk';
+import { defineCortxPlugin, defineContributionBinding, WORKSPACE_PROVIDER_CONTRIBUTION, type WorkspaceProviderBoundary } from '@cortx-ai/sdk';
 import { ProjectDomain } from '../src/project-domain.js';
 import { CortxHostScope } from '../src/host-scope.js';
 

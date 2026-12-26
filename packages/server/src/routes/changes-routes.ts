@@ -3,8 +3,8 @@ import { Hono } from 'hono';
 import {
   type PortableJsonValue,
   type PortableResourceReference,
-} from '@cortx/sdk';
-import { WorkbenchDomainError, type ChangesDomainService, type ProductDomainService } from '@cortx/runtime';
+} from '@cortx-ai/sdk';
+import { WorkbenchDomainError, type ChangesDomainService, type ProductDomainService } from '@cortx-ai/runtime';
 import { readOptionalJson, requireString } from '../http.js';
 import {
   authenticatedActor,

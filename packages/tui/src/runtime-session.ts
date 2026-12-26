@@ -1,9 +1,9 @@
-import type { AgentCatalogEntry, AgentPluginCatalogEntry, AgentPluginChange, LanguageMessage } from '@cortx/sdk';
+import type { AgentCatalogEntry, AgentPluginCatalogEntry, AgentPluginChange, LanguageMessage } from '@cortx-ai/sdk';
 import { realpath } from 'node:fs/promises';
 import type {
   RuntimeDefaultCapabilities,
   WorkspaceToolMode,
-} from '@cortx/runtime';
+} from '@cortx-ai/runtime';
 import {
   CortxRuntime,
   awaitHostOperation,
@@ -18,10 +18,10 @@ import {
   resolveWorkspace,
   type RuntimeSessionCreateRequest,
   type RuntimeSessionInfo,
-} from '@cortx/runtime';
+} from '@cortx-ai/runtime';
 import { RemoteRuntimeClient } from './remote-client.js';
-import { forkPreviews, type ForkPreview } from '@cortx/client';
-import type { ClientCommandIntent, PendingQuestion, WebPendingInteraction } from '@cortx/client';
+import { forkPreviews, type ForkPreview } from '@cortx-ai/client';
+import type { ClientCommandIntent, PendingQuestion, WebPendingInteraction } from '@cortx-ai/client';
 
 export type TuiRuntimeMode = 'local' | 'remote';
 export type TuiAgentInfo = AgentCatalogEntry;
@@ -37,17 +37,17 @@ export interface TuiProjectionCallbacks {
 }
 
 export interface TuiSessionAdapter {
-  readonly projectDomain?: import('@cortx/runtime').ProjectDomain;
+  readonly projectDomain?: import('@cortx-ai/runtime').ProjectDomain;
   readonly mode: TuiRuntimeMode;
   readonly agentSessions: SubAgentSessionStore;
   readonly supportsMessageRestore: boolean;
   getInfo(): RuntimeSessionInfo;
   inspectInputs?(change?: { action: 'steer' | 'cancel'; inputId: string }): Promise<RuntimeSessionInfo>;
-  subscribe(listener: (event: import('@cortx/sdk').AgentEvent, requestOrigin?: PendingQuestion['origin']) => void, callbacks?: TuiProjectionCallbacks): TuiEventSubscription;
+  subscribe(listener: (event: import('@cortx-ai/sdk').AgentEvent, requestOrigin?: PendingQuestion['origin']) => void, callbacks?: TuiProjectionCallbacks): TuiEventSubscription;
   prompt(message: string, intent?: ClientCommandIntent): Promise<void>;
   forkPreviews?(): Promise<ForkPreview[]>;
   forkAt?(preview: ForkPreview): Promise<string>;
-  changeHistory?: import('@cortx/client').ChangeReader;
+  changeHistory?: import('@cortx-ai/client').ChangeReader;
   listSessions(): Promise<RuntimeSessionInfo[]>;
   switchSession(sessionId: string): Promise<TuiSessionAdapter>;
   createSessionForWorkspace(workingDirectory: string): Promise<TuiSessionAdapter>;
@@ -64,7 +64,7 @@ export interface TuiSessionAdapter {
   followUp(message: string, intent?: ClientCommandIntent): void | Promise<void>;
   resume(intent?: ClientCommandIntent): Promise<void>;
   answerUser(toolCallId: string, response: string, expectedRequest: WebPendingInteraction, intent?: ClientCommandIntent): void | Promise<void>;
-  answerInteraction?(requestId: string, answer: import('@cortx/sdk').InteractionAnswer): Promise<void>;
+  answerInteraction?(requestId: string, answer: import('@cortx-ai/sdk').InteractionAnswer): Promise<void>;
   abort(reason?: string, intent?: ClientCommandIntent): void | Promise<void>;
   getAgentMessages(): LanguageMessage[];
   replaceAgentMessages(messages: LanguageMessage[]): void;
@@ -235,7 +235,7 @@ class LocalRuntimeSessionAdapter implements TuiSessionAdapter {
     await this.runtime.answer(this.sessionId, toolCallId, response, { expectedRequest });
   }
 
-  async answerInteraction(requestId: string, answer: import('@cortx/sdk').InteractionAnswer): Promise<void> {
+  async answerInteraction(requestId: string, answer: import('@cortx-ai/sdk').InteractionAnswer): Promise<void> {
     await this.runtime.answerInteraction(this.sessionId, requestId, answer);
   }
 
@@ -418,7 +418,7 @@ class RemoteRuntimeSessionAdapter implements TuiSessionAdapter {
     await this.client.answer(this.info.id, toolCallId, response, expectedRequest, intent);
   }
 
-  answerInteraction(requestId: string, answer: import('@cortx/sdk').InteractionAnswer): Promise<void> {
+  answerInteraction(requestId: string, answer: import('@cortx-ai/sdk').InteractionAnswer): Promise<void> {
     return this.client.answerInteraction(this.info.id, requestId, answer);
   }
 

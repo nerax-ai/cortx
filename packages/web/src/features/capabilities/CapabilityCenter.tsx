@@ -1,13 +1,13 @@
 import { useTranslation } from '../../locales/locale';
-import type { AdminController } from '@cortx/client';
+import type { AdminController } from '@cortx-ai/client';
 import {
   ADMIN_CAPABILITY_KINDS,
   type PortableAdminCommandAction,
   type PortableAdminInventory,
   type PortableAdminInventoryItem,
   type PortableAdminCapabilityKind,
-} from '@cortx/sdk/admin';
-import type { PortableJsonValue } from '@cortx/sdk/envelopes';
+} from '@cortx-ai/sdk/admin';
+import type { PortableJsonValue } from '@cortx-ai/sdk/envelopes';
 import { useEffect, useRef, useState } from 'react';
 import { ChevronIcon, RefreshIcon } from '../../components/Icons';
 import { ProviderOnboarding } from './ProviderOnboarding';

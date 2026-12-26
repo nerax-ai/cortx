@@ -12,10 +12,10 @@
     "../synax/packages/sdk"
   ],
   "scripts": {
-    "build": "bun run --filter '@cortx/*' build",
-    "dev": "bun run --filter '@cortx/*' dev",
+    "build": "bun run --filter '@cortx-ai/*' build",
+    "dev": "bun run --filter '@cortx-ai/*' dev",
     "start:web": "bun scripts/start-web.ts",
-    "lint": "bun run --filter '@cortx/*' lint",
+    "lint": "bun run --filter '@cortx-ai/*' lint",
     "test": "bun test",
     "test:inventory": "bun test tests/capability-parity.test.ts",
     "test:lifecycle-http": "bun --no-env-file test packages/server/tests/lifecycle-http.test.ts",
@@ -55,7 +55,7 @@
     "test:lockfile": "bun --no-env-file install --frozen-lockfile --ignore-scripts",
     "test:package": "bun run test:lockfile && bun run build && bun scripts/test-package.ts",
     "test:headless": "bun --no-env-file scripts/test-package.ts --headless",
-    "clean": "bun run --filter '@cortx/*' clean && rm -rf node_modules",
+    "clean": "bun run --filter '@cortx-ai/*' clean && rm -rf node_modules",
     "format": "prettier --write \"**/*.{ts,tsx,md,json}\"",
     "openapi:resources": "bun scripts/generate-resource-openapi.ts",
     "openapi:web": "bun --no-env-file scripts/generate-web-openapi.ts",

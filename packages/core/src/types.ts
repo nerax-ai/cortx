@@ -1,5 +1,5 @@
 import type { LanguageMessage } from '@synax-ai/sdk';
-import { validateInteraction, validInteractionAnswer, type InteractionRequest, type InteractionAnswer, type InteractionOptions, type InteractionResult } from '@cortx/sdk';
+import { validateInteraction, validInteractionAnswer, type InteractionRequest, type InteractionAnswer, type InteractionOptions, type InteractionResult } from '@cortx-ai/sdk';
 import type {
   AgentDurableRunStore,
   AgentRunLimits,
@@ -10,7 +10,7 @@ import type {
   AgentDoneUsage,
   Tool,
   ErrorCode,
-} from '@cortx/sdk';
+} from '@cortx-ai/sdk';
 
 export type { AgentDoneUsage, AgentEvent, ErrorCode };
 
@@ -242,7 +242,7 @@ export interface CortxConfig {
   /** Explicit host capability. Headless Core defaults to false. */
   hasUI?: boolean | (() => boolean);
   /** Nested loops borrow the parent's typed port, without owning another pending map. */
-  ui?: import('@cortx/sdk').InteractionPort;
+  ui?: import('@cortx-ai/sdk').InteractionPort;
   maxIterations?: number;
   maxOutputTokens?: number;
   responseFormat?: import('@synax-ai/sdk').LanguageResponseFormat;
@@ -251,7 +251,7 @@ export interface CortxConfig {
   tracer?: AgentTracer;
   recorder?: AgentRunRecorder;
   durableStore?: AgentDurableRunStore;
-  extensions?: import('@cortx/sdk').AgentRuntimeExtensions;
+  extensions?: import('@cortx-ai/sdk').AgentRuntimeExtensions;
   sessionId?: string;
   runId?: number;
   workingDirectory?: string;

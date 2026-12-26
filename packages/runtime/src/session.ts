@@ -1,5 +1,5 @@
-import type { AgentDoneUsage, AgentEvent, ContextUsageSource, CortxContributionConfig, LanguageMessage, RuntimeAgentStreamEnvelope, Tool } from '@cortx/sdk';
-import type { Cortx } from '@cortx/core';
+import type { AgentDoneUsage, AgentEvent, ContextUsageSource, CortxContributionConfig, LanguageMessage, RuntimeAgentStreamEnvelope, Tool } from '@cortx-ai/sdk';
+import type { Cortx } from '@cortx-ai/core';
 import type { RuntimeDefaultCapabilities } from './default-capabilities.js';
 import type { SubAgentSessionStore } from './capabilities/sub-agent/session-store.js';
 import type { CortxHostScope } from './host-scope.js';
@@ -9,7 +9,7 @@ import type { RuntimeCommandLedger } from './sessions/runtime-command-ledger.js'
 import type { AggregateCommitInput } from './commit-log/index.js';
 import type { WorkspaceCapabilityResource } from './workspaces/index.js';
 import type { PluginPromptResource } from './assets/agent-plugin.js';
-import type { SkillInfo } from '@cortx/sdk';
+import type { SkillInfo } from '@cortx-ai/sdk';
 import type { RuntimeAgentBinding } from './assets/agent-role.js';
 
 export interface RuntimeSessionMetadata {
@@ -112,11 +112,11 @@ export interface RuntimeSessionInfo {
   /** Start timestamp for the current active run, derived from its durable event envelope. */
   runStartedAt?: number;
   sessionHealth: RuntimeSessionHealth;
-  recoveryReview?: import('@cortx/core').RecoveryCall[];
+  recoveryReview?: import('@cortx-ai/core').RecoveryCall[];
   resumable: boolean;
   acceptsPrompt: boolean;
   pendingInteraction: RuntimePendingInteraction | null;
-  pendingRequests?: import('@cortx/sdk').InteractionRequest[];
+  pendingRequests?: import('@cortx-ai/sdk').InteractionRequest[];
   runId?: number;
   inputReceipts?: RuntimeFollowUpAdmission[];
   queuedInputs: RuntimeFollowUpAdmission[];
@@ -128,7 +128,7 @@ export interface RuntimeSessionInfo {
 
 export interface RuntimeSessionCreateRequest {
   /** Bind an installed Agent resource without starting a run. Never an execution or trust declaration. */
-  agent?: Pick<import('@cortx/sdk').AgentCatalogEntry, 'plugin' | 'id'>;
+  agent?: Pick<import('@cortx-ai/sdk').AgentCatalogEntry, 'plugin' | 'id'>;
   id?: string;
   creatorPrincipalId?: string;
   workingDirectory?: string;
@@ -214,12 +214,12 @@ export interface ManagedRuntimeSession {
   runScope?: CortxHostScope;
   creatorPrincipalId?: string;
   events: AgentEvent[];
-  eventEnvelopes: import('@cortx/sdk').RuntimeAgentEventEnvelope[];
+  eventEnvelopes: import('@cortx-ai/sdk').RuntimeAgentEventEnvelope[];
   usage?: AgentDoneUsage;
   /** Latest context when the run has no complete, billable usage. */
   contextUsage?: AgentDoneUsage['context'];
   subscribers: Set<(event: AgentEvent) => void>;
-  envelopeSubscribers: Set<(event: import('@cortx/sdk').RuntimeAgentEventEnvelope) => void>;
+  envelopeSubscribers: Set<(event: import('@cortx-ai/sdk').RuntimeAgentEventEnvelope) => void>;
   streamSubscribers: Set<(event: RuntimeAgentStreamEnvelope) => void>;
   idleTimer: ReturnType<typeof setTimeout> | undefined;
   isRunning: boolean;
@@ -228,7 +228,7 @@ export interface ManagedRuntimeSession {
   pendingInteraction?: RuntimePendingInteraction;
   /** Live human UI channels; never persisted or inferred from observers. */
   interactionHosts?: Set<symbol>;
-  recoveryReview?: import('@cortx/core').RecoveryCall[];
+  recoveryReview?: import('@cortx-ai/core').RecoveryCall[];
   resumable: boolean;
   inputSource: RuntimeInputSource;
   commandLedger: RuntimeCommandLedger;

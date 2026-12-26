@@ -94,11 +94,11 @@ describe('capability parity baseline', () => {
   test('command recovery distinguishes receipt probing, human-confirmed execution and local-only controls', () => {
     const button = 'web-ui:packages/web/src/components/CommandRecoveryNotice.tsx:button:onClick:';
     const cases = [
-      ['web-controller:SessionController.recoverCommand', 'resolve', 'write', 'human-only', 'network', ['Web', '@cortx/client']],
-      [`${button}518b9807d8a3:1`, 'receipt', 'read', 'direct', 'network', ['Web', '@cortx/client']],
+      ['web-controller:SessionController.recoverCommand', 'resolve', 'write', 'human-only', 'network', ['Web', '@cortx-ai/client']],
+      [`${button}518b9807d8a3:1`, 'receipt', 'read', 'direct', 'network', ['Web', '@cortx-ai/client']],
       [`${button}337c8b6a61d6:1`, 'confirm', 'presentation', 'ui-only', 'none', ['Web']],
-      [`${button}29888d8eb42a:1`, 'execute', 'write', 'human-only', 'network', ['Web', '@cortx/client']],
-      [`${button}0531e470977e:1`, 'dismiss', 'presentation', 'ui-only', 'none', ['Web', '@cortx/client']],
+      [`${button}29888d8eb42a:1`, 'execute', 'write', 'human-only', 'network', ['Web', '@cortx-ai/client']],
+      [`${button}0531e470977e:1`, 'dismiss', 'presentation', 'ui-only', 'none', ['Web', '@cortx-ai/client']],
     ] as const;
     for (const [key, action, effect, agentClass, egress, supportedAdapters] of cases) {
       const owners = CAPABILITY_PARITY_MATRIX.filter(row => row.evidenceKeys.includes(key));
@@ -214,7 +214,7 @@ describe('capability parity baseline', () => {
     });
     expect(row('cortx.child-session.create')).toMatchObject({
       owningUnit: 'U11', effect: 'write', agentClass: 'direct', migrationStatus: 'migrated',
-      supportedAdapters: ['Runtime use case', 'HTTP', '@cortx/client', 'Web', 'Agent Tool'],
+      supportedAdapters: ['Runtime use case', 'HTTP', '@cortx-ai/client', 'Web', 'Agent Tool'],
     });
     expect(row('cortx.child-agent.open')).toMatchObject({
       owningUnit: 'U11', effect: 'presentation', agentClass: 'ui-only', migrationStatus: 'migrated',
@@ -235,7 +235,7 @@ describe('capability parity baseline', () => {
     });
     expect(row('cortx.admin.provider.configure')).toMatchObject({
       owningUnit: 'U12', effect: 'write', agentClass: 'human-only', migrationStatus: 'migrated',
-      supportedAdapters: ['Runtime use case', 'HTTP', '@cortx/client', 'Web', 'Agent policy'],
+      supportedAdapters: ['Runtime use case', 'HTTP', '@cortx-ai/client', 'Web', 'Agent policy'],
     });
     expect(row('cortx.admin.plugin.lifecycle')).toMatchObject({
       owningUnit: 'U12', effect: 'write', agentClass: 'proposal', egress: 'plugin-source', migrationStatus: 'migrated',
@@ -257,7 +257,7 @@ describe('capability parity baseline', () => {
 
     expect(row('cortx.shell.navigate')).toMatchObject({
       owningUnit: 'U14', effect: 'presentation', agentClass: 'ui-only', migrationStatus: 'migrated',
-      supportedAdapters: ['Web', '@cortx/client'],
+      supportedAdapters: ['Web', '@cortx-ai/client'],
       tests: expect.arrayContaining(['packages/web/tests/u14-product-shell.test.tsx']),
     });
     expect(row('cortx.composer.attachment.add')).toMatchObject({

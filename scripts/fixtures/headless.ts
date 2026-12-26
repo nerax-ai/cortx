@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
-import { Cortx } from '@cortx/core';
-import { createEmptyAgentRuntimeExtensions } from '@cortx/sdk';
-import type { AgentEvent, AgentLanguageClient, AgentRunCheckpoint } from '@cortx/sdk';
+import { Cortx } from '@cortx-ai/core';
+import { createEmptyAgentRuntimeExtensions } from '@cortx-ai/sdk';
+import type { AgentEvent, AgentLanguageClient, AgentRunCheckpoint } from '@cortx-ai/sdk';
 import { createDiagnosticAgent } from './headless-diagnostic.js';
-import { validateInteraction, type InteractionInput } from '@cortx/sdk/ui';
+import { validateInteraction, type InteractionInput } from '@cortx-ai/sdk/ui';
 
 // @ts-expect-error The installed headless consumer must not acquire the DOM lib.
 type NoDomCanary = HTMLElement;

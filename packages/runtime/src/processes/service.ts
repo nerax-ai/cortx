@@ -14,7 +14,7 @@ import {
   type WorkspaceProcessSnapshot,
   type WorkspaceRequestContext,
   type WorkspaceStartProcessRequest,
-} from '@cortx/sdk';
+} from '@cortx-ai/sdk';
 import { createHash } from 'node:crypto';
 import { SessionCommandQueue } from '../runs/session-command-queue.js';
 import { stableJson } from '../serialization/stable-json.js';

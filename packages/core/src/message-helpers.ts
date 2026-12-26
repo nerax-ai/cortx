@@ -1,4 +1,4 @@
-import type { LanguageMessage, LanguageToolCallContent } from '@cortx/sdk';
+import type { LanguageMessage, LanguageToolCallContent } from '@cortx-ai/sdk';
 
 export function createUserMessage(text: string): LanguageMessage {
   return { role: 'user', content: [{ type: 'text', text }] } as LanguageMessage;

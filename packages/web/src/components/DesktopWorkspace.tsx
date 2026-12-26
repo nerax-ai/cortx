@@ -1,7 +1,7 @@
 import { useLocale, useTranslation } from '../locales/locale';
-import type { AgentState } from '@cortx/client';
-import type { PortableProject, PortableProjectSession, PortableSearchAnchor } from '@cortx/sdk';
-import type { AgentsController, AgentsControllerSnapshot, ChangesController, ChangesControllerSnapshot, OperationsController, OperationsControllerSnapshot, OrchestrationController, OrchestrationControllerSnapshot, WorkbenchController, WorkbenchControllerSnapshot } from '@cortx/client';
+import type { AgentState } from '@cortx-ai/client';
+import type { PortableProject, PortableProjectSession, PortableSearchAnchor } from '@cortx-ai/sdk';
+import type { AgentsController, AgentsControllerSnapshot, ChangesController, ChangesControllerSnapshot, OperationsController, OperationsControllerSnapshot, OrchestrationController, OrchestrationControllerSnapshot, WorkbenchController, WorkbenchControllerSnapshot } from '@cortx-ai/client';
 import { lazy, Suspense, useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 import { ExtensionContent, ExtensionCommands, useWebExtensions } from '../workbench/extension-host';
 import type { QueuedPrompt } from './PromptInput';
@@ -18,7 +18,7 @@ import type {
   WebToolProfileInfo,
   WebWorkspaceDirectoryListing,
   WebWorkspaceToolMode,
-} from '@cortx/client';
+} from '@cortx-ai/client';
 import { sessionDisplayTitle, surface } from '../design';
 import { ChatView } from './ChatView';
 import { InspectorPanel, type WorkspacePanelTab } from './InspectorPanel';
@@ -77,7 +77,7 @@ interface DesktopWorkspaceProps {
   onSend: (message: string) => void | Promise<void>;
   onAbort: () => void;
   onResume: () => void;
-  readContext?: import('@cortx/client').ChangeReader;
+  readContext?: import('@cortx-ai/client').ChangeReader;
   onAbandon?: (runId: number) => void;
   onSteerQueuedPrompt: (id: string) => void;
   onDeleteQueuedPrompt: (id: string) => void | Promise<boolean>;

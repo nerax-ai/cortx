@@ -1,9 +1,9 @@
 import { describe, expect, test } from 'bun:test';
-import type { PortableTransport, PortableTransportResult } from '@cortx/client';
-import type { PortableCommandEnvelope, PortableQueryEnvelope } from '@cortx/sdk';
+import type { PortableTransport, PortableTransportResult } from '@cortx-ai/client';
+import type { PortableCommandEnvelope, PortableQueryEnvelope } from '@cortx-ai/sdk';
 import { WorkbenchController } from '../src/index';
 
-describe('@cortx/client WorkbenchController', () => {
+describe('@cortx-ai/client WorkbenchController', () => {
   for (const fail of [false, true]) test(`late file reads cannot replace the selected workspace or its error (${fail ? 'failure' : 'success'})`, async () => {
     const transport = new MemoryWorkbenchTransport();
     const query = transport.query.bind(transport);

@@ -4,7 +4,7 @@ import type {
   PortableProject,
   PortableProjectSession,
   PortableQueryEnvelope,
-} from '@cortx/sdk';
+} from '@cortx-ai/sdk';
 import {
   ProductController,
   type PortableTransport,
@@ -12,7 +12,7 @@ import {
   type SessionControllerSnapshot,
   type WebCreateSessionRequest,
   type WebRuntimeSessionInfo,
-} from '@cortx/client';
+} from '@cortx-ai/client';
 import {
   ProductWorkspaceController,
   type ProductSelection,

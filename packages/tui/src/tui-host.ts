@@ -2,12 +2,11 @@ import { TuiDisplayError } from './display-error.js';
 import { localizeContextRow, localizeContextTitle, localizeReceipt } from './display-inspection.js';
 import { formatNumber, translate, type DisplayLocale } from './display-locale.js';
 import type { Logger } from '@nerax-ai/logger';
-import type { RuntimeSessionCreateRequest } from '@cortx/runtime';
+import type { RuntimeSessionCreateRequest } from '@cortx-ai/runtime';
 import type { DeclarativePlugin } from '@nerax-ai/plugin';
-import { commandOutcomeUnknown, type ClientCommandIntent, type SessionCommandRecovery, type RecoverableSessionCommand, type CommandRecoveryChoice } from '@cortx/client';
-import { contextLog, recoveryLines, readAgentChanges } from '@cortx/client';
+import { commandOutcomeUnknown, type ClientCommandIntent, type SessionCommandRecovery, type RecoverableSessionCommand, type CommandRecoveryChoice } from '@cortx-ai/client';
+import { contextLog, recoveryLines, readAgentChanges } from '@cortx-ai/client';
 import { formatChangeReview } from './change-review.js';
-import { commandPlugin } from './plugins/command-plugin.js';
 import type { ExtensionExecutor } from './plugins/extension-command.js';
 import type {
   TuiAgentInfo,
@@ -108,7 +107,7 @@ export class TuiSessionAuthority {
   installAgentPlugin(path: string, id?: string): Promise<TuiAgentPluginInfo> {
     return this.#current.installAgentPlugin(path, id);
   }
-  manageAgentPlugin(id: string, change: import('@cortx/sdk').AgentPluginChange): Promise<TuiAgentPluginInfo> { return this.#current.manageAgentPlugin(id, change); }
+  manageAgentPlugin(id: string, change: import('@cortx-ai/sdk').AgentPluginChange): Promise<TuiAgentPluginInfo> { return this.#current.manageAgentPlugin(id, change); }
   updateAgentPlugin(id: string): Promise<TuiAgentPluginInfo> { return this.#current.updateAgentPlugin(id); }
   uninstallAgentPlugin(id: string): Promise<{ id: string; cleanupPending: boolean }> { return this.#current.uninstallAgentPlugin(id); }
 
@@ -235,7 +234,7 @@ export async function createTuiHost(options: CreateTuiHostOptions): Promise<TuiH
   let actions: Partial<TuiHostActions> = { ...options.actions };
   let closeResult: Promise<void> | undefined;
   let inspection = 0;
-  let fork: { owner: TuiSessionAdapter; preview: import('@cortx/client').ForkPreview; request: number } | undefined;
+  let fork: { owner: TuiSessionAdapter; preview: import('@cortx-ai/client').ForkPreview; request: number } | undefined;
 
   const action = <TKey extends keyof TuiHostActions>(key: TKey, ...args: Parameters<TuiHostActions[TKey]>) => {
     const handler = actions[key] as ((...input: Parameters<TuiHostActions[TKey]>) => ReturnType<TuiHostActions[TKey]>) | undefined;
@@ -246,7 +245,7 @@ export async function createTuiHost(options: CreateTuiHostOptions): Promise<TuiH
   const t = (key: string, values?: Record<string, string | number>) => translate(locale(), key, values);
 
   try {
-    await registry.registerPlugin(commandPlugin({
+    await registry.registerBuiltinCommands({
       getLocale: locale,
       recovery: async args => {
         const request = ++inspection;
@@ -412,7 +411,7 @@ export async function createTuiHost(options: CreateTuiHostOptions): Promise<TuiH
       uninstallAgentPlugin: (id) => sessions.uninstallAgentPlugin(id),
       createAgentPluginSession: async (ids) => { await sessions.createSession({ plugins: ids }); },
       getCommands: () => registry.getCommands(),
-    }));
+    });
     for (const plugin of options.plugins ?? []) await registry.registerPlugin(plugin);
   } catch (error) {
     await closeOwners('TUI Host startup', [sessions, registry]).catch(() => undefined);

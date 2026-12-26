@@ -4,7 +4,7 @@ import {
   type PortableActionExecutionReceipt,
   type PortableActionProposal,
   type PortableStructuredResult,
-} from '@cortx/sdk';
+} from '@cortx-ai/sdk';
 import { isAuthenticatedHuman } from '../actors/index.js';
 import { normalizeEgressPolicy, normalizeDestination } from '../policy/egress.js';
 import { ActionProposalError } from './errors.js';

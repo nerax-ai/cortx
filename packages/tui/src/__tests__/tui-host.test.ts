@@ -1,5 +1,10 @@
+import { mkdtemp, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { MemoryPluginSecretsBackend, createMemoryPluginRuntimeDomain } from '@nerax-ai/plugin';
+import { ProjectDomain } from '@cortx-ai/runtime';
 import { describe, expect, mock, test } from 'bun:test';
-import type { AgentEvent, LanguageMessage } from '@cortx/sdk';
+import type { AgentEvent, LanguageMessage } from '@cortx-ai/sdk';
 import { sessionInfo } from './helpers/session-info.js';
 import { createTuiHost } from '../tui-host.js';
 import type { TuiSessionAdapter } from '../runtime-session.js';
@@ -57,6 +62,27 @@ function session(id: string, next?: TuiSessionAdapter) {
 }
 
 describe('createTuiHost', () => {
+  test('built-in commands belong to the host, not the persistent project catalog', async () => {
+    const root = await mkdtemp(join(tmpdir(), 'tui-restart-'));
+    const projectDomain = new ProjectDomain({ domain: createMemoryPluginRuntimeDomain({
+      runtimeDomainId: 'test:tui-restart', root,
+      secretsBackend: new MemoryPluginSecretsBackend('tui-restart'),
+    }) });
+    try {
+      for (const id of ['first', 'second']) {
+        const exit = mock(() => {});
+        const host = await createTuiHost({ session: { ...session(id).value, projectDomain }, actions: { exit } });
+        const command = host.registry.getCommands().find(item => item.name === '/exit')!;
+        try {
+          expect(await projectDomain.registry.listCatalog()).toEqual([]);
+          await command.handler('', { abort() {} });
+          expect(exit).toHaveBeenCalledTimes(1);
+        } finally { await host.close(); }
+        await expect(Promise.resolve().then(() => command.handler('', { abort() {} }))).rejects.toThrow();
+      }
+    } finally { await projectDomain.close(); await rm(root, { recursive: true, force: true }); }
+  });
+
   test('UI attach failure is not treated as a lost command result', async () => {
     const first = session('first');
     first.value.awaitInteractionHost = async () => { throw new Error('attachment failed'); };

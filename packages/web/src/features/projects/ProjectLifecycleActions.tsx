@@ -2,8 +2,8 @@ import { useTranslation } from '../../locales/locale';
 import { useRef, useState } from 'react';
 import { Dialog } from '@base-ui-components/react/dialog';
 import { Menu } from '@base-ui-components/react/menu';
-import type { ProductController } from '@cortx/client';
-import type { PortableProject } from '@cortx/sdk';
+import type { ProductController } from '@cortx-ai/client';
+import type { PortableProject } from '@cortx-ai/sdk';
 import { usePanelAction } from '../orchestration/use-panel-action';
 
 /** Project metadata only: these commands neither stop Sessions nor remove files. */

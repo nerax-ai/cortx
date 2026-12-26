@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { isSecretRef, type SecretRef } from '@nerax-ai/plugin';
-import type { PortableActorEnvelope, PortableAdminInventoryItem, PortableJsonValue } from '@cortx/sdk';
+import type { PortableActorEnvelope, PortableAdminInventoryItem, PortableJsonValue } from '@cortx-ai/sdk';
 import {
   ACTION_CAPABILITIES,
   AdminDomainError,
@@ -8,7 +8,7 @@ import {
   isSensitiveAdminFieldName,
   type AdminDomainService,
   type SynaxProviderConfiguration,
-} from '@cortx/runtime';
+} from '@cortx-ai/runtime';
 import type { ProviderConfig } from '@synax-ai/sdk';
 
 export interface ProviderAdminBootstrapOptions {

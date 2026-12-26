@@ -1,4 +1,4 @@
-import type { SkillInfo } from '@cortx/sdk';
+import type { SkillInfo } from '@cortx-ai/sdk';
 
 const GUIDANCE = `
 To load a skill's full instructions, use the \`skill\` tool with the skill name. Call it only when the user's task clearly matches a listed skill description or the user explicitly names that skill. Never use it as a generic tool-call example.`;

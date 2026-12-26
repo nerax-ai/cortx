@@ -1,6 +1,6 @@
 import { translate, useLocale, useTranslation } from '../locales/locale';
-import type { WebRuntimeSessionInfo, WorkbenchController } from '@cortx/client';
-import type { PortableProject, PortableProjectSession, PortableSearchAnchor, PortableSearchResult, PortableSearchResultKind } from '@cortx/sdk';
+import type { WebRuntimeSessionInfo, WorkbenchController } from '@cortx-ai/client';
+import type { PortableProject, PortableProjectSession, PortableSearchAnchor, PortableSearchResult, PortableSearchResultKind } from '@cortx-ai/sdk';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { buildCanonicalSessionCollections } from '../features/home/session-index';
 import type { AppRoute } from './routes';

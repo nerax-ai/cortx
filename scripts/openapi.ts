@@ -62,8 +62,8 @@ export function generateOpenApi(options: {
     // Runtime imports the SDK by package name; use that same current source
     // symbol graph rather than emitting a second copy from stale build output.
     paths: {
-      '@cortx/sdk': [resolve(import.meta.dir, '../packages/sdk/src/index.ts')],
-      '@cortx/sdk/*': [resolve(import.meta.dir, '../packages/sdk/src/*.ts'), resolve(import.meta.dir, '../packages/sdk/src/*/index.ts')],
+      '@cortx-ai/sdk': [resolve(import.meta.dir, '../packages/sdk/src/index.ts')],
+      '@cortx-ai/sdk/*': [resolve(import.meta.dir, '../packages/sdk/src/*.ts'), resolve(import.meta.dir, '../packages/sdk/src/*/index.ts')],
     },
   });
   const generator = buildGenerator(program, { required: true, ref: true, aliasRef: false });

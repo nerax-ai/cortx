@@ -1,6 +1,12 @@
 {
   "license": "MIT",
-  "name": "@cortx/client",
+  "name": "@cortx-ai/client",
+  "description": "Typed transports and session projections for Cortx clients.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nerax-ai/cortx.git",
+    "directory": "packages/client"
+  },
   "version": "0.2.0",
   "type": "module",
   "main": "./dist/index.js",
@@ -25,7 +31,7 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@cortx/sdk": "workspace:*"
+    "@cortx-ai/sdk": "workspace:*"
   },
   "devDependencies": {
     "bun-types": "^1.3.9"

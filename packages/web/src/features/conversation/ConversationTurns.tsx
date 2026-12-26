@@ -1,5 +1,5 @@
 import { useTranslation, formatNumber, useLocale } from '../../locales/locale';
-import type { ActivityEntry, TurnEntry } from '@cortx/client';
+import type { ActivityEntry, TurnEntry } from '@cortx-ai/client';
 import { memo, useEffect, useMemo, useState } from 'react';
 import { ChevronIcon } from '../../components/Icons';
 import { ActivityCard } from '../../components/ActivityTimeline';

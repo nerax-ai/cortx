@@ -6,7 +6,7 @@ import {
   type PortableJsonValue,
   type PortableQueryEnvelope,
   type PortableResourceReference,
-} from '@cortx/sdk/envelopes';
+} from '@cortx-ai/sdk/envelopes';
 import type {
   PortableArtifact,
   PortableArtifactPreview,
@@ -16,7 +16,7 @@ import type {
   PortableWorkspaceMutationResult,
   PortableWorkspacePage,
   PortableWorkspacePreview,
-} from '@cortx/sdk';
+} from '@cortx-ai/sdk';
 import type { PortableTransport } from '../transport/index.js';
 import { immutable } from '../shared/immutable.js';
 

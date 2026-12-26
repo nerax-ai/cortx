@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test';
 import {
   PORTABLE_ENVELOPE_PROTOCOL_VERSION,
   type PortableCommandEnvelope,
-} from '@cortx/sdk';
+} from '@cortx-ai/sdk';
 import {
   ChildAgentDomainError,
   ChildAgentDomainService,

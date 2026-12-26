@@ -20,7 +20,7 @@ import {
   type RuntimeAgentEventEnvelope,
   type RuntimeAgentStreamEnvelope,
   type Tool,
-} from '@cortx/sdk';
+} from '@cortx-ai/sdk';
 import type {
   RuntimeDurableRunStore,
   RuntimeEventEnvelopeSnapshot,

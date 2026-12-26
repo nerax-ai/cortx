@@ -1,8 +1,8 @@
 import { describe, test, expect } from 'bun:test';
 import { agentLoop } from '../src/index';
-import type { AgentLanguageClient } from '@cortx/sdk';
+import type { AgentLanguageClient } from '@cortx-ai/sdk';
 import type { LanguageStreamPart } from '@synax-ai/sdk';
-import type { Tool } from '@cortx/sdk';
+import type { Tool } from '@cortx-ai/sdk';
 
 type StreamParts = LanguageStreamPart[];
 

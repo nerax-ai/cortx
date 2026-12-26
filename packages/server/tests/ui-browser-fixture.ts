@@ -3,11 +3,11 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { createHash } from 'node:crypto';
 import { MemoryPluginSecretsBackend, createMemoryPluginRuntimeDomain } from '@nerax-ai/plugin';
-import { ProjectDomain, ProductDomainService, MemoryProductDomainRepository } from '@cortx/runtime';
+import { ProjectDomain, ProductDomainService, MemoryProductDomainRepository } from '@cortx-ai/runtime';
 import { createServerRuntime } from '../src/server.js';
 import { createWebExtensionAssetResolver } from '../src/web-extension-host.js';
 import { buildUiFixture } from '../../web/e2e/build-fixture.js';
-import type { AgentLanguageClient, InteractionInput, InteractionResult, Tool } from '@cortx/sdk';
+import type { AgentLanguageClient, InteractionInput, InteractionResult, Tool } from '@cortx-ai/sdk';
 import { createRecoveryBrowserControls } from './recovery-browser-controls.js';
 
 const recovery = process.argv.includes('--recovery') ? createRecoveryBrowserControls('fixture-key') : undefined;

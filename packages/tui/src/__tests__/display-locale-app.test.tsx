@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { PassThrough, Writable } from 'node:stream';
 import { render } from 'ink';
-import { SubAgentSessionStore } from '@cortx/runtime';
+import { SubAgentSessionStore } from '@cortx-ai/runtime';
 import App from '../app.js';
 import { createTuiHost } from '../tui-host.js';
 import { loadDisplayLocale, zhCN } from '../display-locale.js';

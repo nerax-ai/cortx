@@ -1,6 +1,6 @@
 // Offline request replay, no provider credentials, network or billing.
 import { strict as assert } from 'node:assert';
-import type { LanguageMessage } from '@cortx/sdk';
+import type { LanguageMessage } from '@cortx-ai/sdk';
 import { reduceRepeatedOutputs } from '../packages/core/src/context.js';
 
 for (const sample of ['large copies', 'dense tools', 'steering']) {

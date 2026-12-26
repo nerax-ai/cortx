@@ -3,8 +3,8 @@
 Applications can reuse Cortx's native server and browser hosts without starting the full Cortx product service or creating another UI plugin protocol:
 
 ```ts
-import { WebExtensionHost, createWebExtensionAssetResolver } from '@cortx/server/web-extension-host';
-import { WebExtensionRuntime } from '@cortx/client/web-extension';
+import { WebExtensionHost, createWebExtensionAssetResolver } from '@cortx-ai/server/web-extension-host';
+import { WebExtensionRuntime } from '@cortx-ai/client/web-extension';
 
 const host = new WebExtensionHost(project, createWebExtensionAssetResolver(project, reviews, assetRoot));
 const basePath = '/v1/instances/instance-1/ui';

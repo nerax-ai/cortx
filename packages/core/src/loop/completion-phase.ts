@@ -1,6 +1,6 @@
 import type { LanguageTokenUsage } from '@synax-ai/sdk';
 import type { AgentDoneUsage, AgentEvent, AgentInputDelivery } from '../types.js';
-import type { LanguageMessage } from '@cortx/sdk';
+import type { LanguageMessage } from '@cortx-ai/sdk';
 import { boundaryContext, decide } from './decisions.js';
 import { submitInput } from './input.js';
 import { messageText } from '../message-helpers.js';

@@ -1,7 +1,7 @@
 import type {
   AgentEvent,
   LanguageToolResultContent,
-} from '@cortx/sdk';
+} from '@cortx-ai/sdk';
 import { checkControlInterruption, type ControlInterruption } from './control.js';
 import {
   executePendingOutput,

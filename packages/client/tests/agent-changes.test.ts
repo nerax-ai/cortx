@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test';
-import type { AgentEvent, RuntimeAgentEventEnvelope } from '@cortx/sdk';
+import type { AgentEvent, RuntimeAgentEventEnvelope } from '@cortx-ai/sdk';
 import { readAgentChanges } from '../src/changes/agent-changes.js';
 
 function row(sequence: number, event: AgentEvent, runId = 1): RuntimeAgentEventEnvelope {

@@ -1,4 +1,4 @@
-import type { AgentEvent, RuntimeAgentEventEnvelope } from '@cortx/sdk';
+import type { AgentEvent, RuntimeAgentEventEnvelope } from '@cortx-ai/sdk';
 
 const DIFF_CONTEXT_LINES = 3;
 

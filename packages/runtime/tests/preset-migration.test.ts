@@ -3,7 +3,7 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
-import type { PortableCommandEnvelope, PortableTemplate } from '@cortx/sdk';
+import type { PortableCommandEnvelope, PortableTemplate } from '@cortx-ai/sdk';
 import {
   AggregateCommitLog, FileOrchestrationRepository, FileProductDomainRepository,
   OrchestrationService, ProductDomainService, createActor,

@@ -1,7 +1,7 @@
 import { useTranslation } from '../../locales/locale';
 import { useEffect, useRef, useState } from 'react';
-import type { ChangesController, ChangesControllerSnapshot } from '@cortx/client';
-import type { PortableSourceReference } from '@cortx/sdk';
+import type { ChangesController, ChangesControllerSnapshot } from '@cortx-ai/client';
+import type { PortableSourceReference } from '@cortx-ai/sdk';
 import { AgentHistory } from './AgentHistory';
 import { DiffFile } from './DiffFile';
 

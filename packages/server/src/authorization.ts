@@ -6,7 +6,7 @@ import type {
   PortableEffectFact,
   PortableEgressPolicy,
   PortableJsonValue,
-} from '@cortx/sdk';
+} from '@cortx-ai/sdk';
 import {
   ACTION_CAPABILITIES,
   ActionAdmissionBoundary,
@@ -16,7 +16,7 @@ import {
   RuntimeError,
   type InstalledAgentPlugin,
   type ActionAdmissionDecision,
-} from '@cortx/runtime';
+} from '@cortx-ai/runtime';
 import type { AuthPrincipal } from './auth.js';
 
 export interface ServerAuthorizationRequest<TInput extends PortableJsonValue = PortableJsonValue> {

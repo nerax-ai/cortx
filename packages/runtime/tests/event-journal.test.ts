@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import type { AgentRunCheckpoint } from '@cortx/sdk';
+import type { AgentRunCheckpoint } from '@cortx-ai/sdk';
 import { RuntimeEventJournal } from '../src/event-journal/event-journal.js';
 import {
   RUNTIME_EVENT_ENVELOPE_SNAPSHOT_SCHEMA_VERSION,

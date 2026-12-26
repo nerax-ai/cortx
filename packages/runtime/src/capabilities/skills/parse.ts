@@ -1,4 +1,4 @@
-import type { SkillInfo } from '@cortx/sdk';
+import type { SkillInfo } from '@cortx-ai/sdk';
 import { parsePluginMarkdown } from '../../assets/plugin-markdown.js';
 
 export class SkillParseError extends Error {

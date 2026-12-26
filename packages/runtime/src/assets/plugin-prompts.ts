@@ -1,5 +1,5 @@
 import { dirname } from 'node:path';
-import type { SkillInfo } from '@cortx/sdk';
+import type { SkillInfo } from '@cortx-ai/sdk';
 import type { AgentPlugin, PluginPromptResource } from './agent-plugin.js';
 
 /** Hooks, MCP credentials and Agent roles do not belong in a prompt mount. */

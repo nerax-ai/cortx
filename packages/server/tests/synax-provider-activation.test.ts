@@ -8,7 +8,7 @@ import {
 } from '@nerax-ai/plugin';
 import { Synax, type SynaxContributionAuthorizationRequest } from '@synax-ai/core';
 import type { Provider } from '@synax-ai/sdk';
-import { ACTION_CAPABILITIES, AdminDomainService, EncryptedSecretStore, EphemeralKeyCustodian, MemoryAdminRepository, createActor, ProjectDomain, type SynaxProviderConfiguration } from '@cortx/runtime';
+import { ACTION_CAPABILITIES, AdminDomainService, EncryptedSecretStore, EphemeralKeyCustodian, MemoryAdminRepository, createActor, ProjectDomain, type SynaxProviderConfiguration } from '@cortx-ai/runtime';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -19,7 +19,7 @@ import { Hono } from 'hono';
 import { createAuthMiddleware } from '../src/auth';
 import { mountAdminRoutes } from '../src/routes/admin-routes';
 import { currentSynaxModelCatalog } from '../src/synax-model-catalog';
-import { CortxRuntime } from '@cortx/runtime';
+import { CortxRuntime } from '@cortx-ai/runtime';
 
 const roots: string[] = [];
 const domains: ProjectDomain[] = [];

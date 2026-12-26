@@ -1,4 +1,4 @@
-import type { PortableProjectSession } from '@cortx/sdk/envelopes';
+import type { PortableProjectSession } from '@cortx-ai/sdk/envelopes';
 
 export interface ProjectionCommitFrame {
   cursor: string;

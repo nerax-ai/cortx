@@ -1,6 +1,6 @@
 import { forkPreviews } from './fork.js';
 import { durablePage } from './durable-history.js';
-import type { AgentEvent, RuntimeAgentEventEnvelope, RuntimeAgentStreamFrameEnvelope } from '@cortx/sdk';
+import type { AgentEvent, RuntimeAgentEventEnvelope, RuntimeAgentStreamFrameEnvelope } from '@cortx-ai/sdk';
 import { consumeSse } from '../http/sse-reader.js';
 import { ClientCommandNotSentError, ClientCommandReceipts, type ClientCommandIntent } from '../profile/runtime.js';
 import { isRuntimeEnvelope } from './api-client.js';
@@ -167,7 +167,7 @@ export class RemoteRuntimeClient {
     return this.#command(sessionId, 'prompt', { message }, intent);
   }
 
-  async manageAgentPlugin(id: string, change: import('@cortx/sdk').AgentPluginChange): Promise<RemoteAgentPluginInfo> {
+  async manageAgentPlugin(id: string, change: import('@cortx-ai/sdk').AgentPluginChange): Promise<RemoteAgentPluginInfo> {
     return (
       await this.#request<{ plugin: RemoteAgentPluginInfo }>(`/agent-plugins/${encodeURIComponent(id)}`, {
         method: 'PATCH',
@@ -207,7 +207,7 @@ export class RemoteRuntimeClient {
     return this.#command(sessionId, 'answer', { toolCallId, response, expectedRequest }, intent);
   }
 
-  answerInteraction(sessionId: string, requestId: string, answer: import('@cortx/sdk').InteractionAnswer, intent: ClientCommandIntent = {}): Promise<void> {
+  answerInteraction(sessionId: string, requestId: string, answer: import('@cortx-ai/sdk').InteractionAnswer, intent: ClientCommandIntent = {}): Promise<void> {
     return this.#command(sessionId, 'answer', { requestId, answer }, intent);
   }
 

@@ -14,6 +14,7 @@ const selectError = (s: TuiState) => s.error;
 
 export interface OutputRegionProps {
   store: TuiStore;
+  setupPath?: string;
   registry?: TuiRegistry;
 }
 
@@ -114,7 +115,7 @@ export function buildOutputLines(input: {
   return lines;
 }
 
-export function OutputRegion({ store, registry }: OutputRegionProps) {
+export function OutputRegion({ store, registry, setupPath }: OutputRegionProps) {
   const locale = useDisplayLocale();
   const messages = useSyncExternalStore(
     useCallback((listener) => store.select(selectMessages).subscribe(listener), [store]),
@@ -134,7 +135,7 @@ export function OutputRegion({ store, registry }: OutputRegionProps) {
   if (!hasContent) {
     return (
       <Box paddingX={1} marginTop={1}>
-        <Text dimColor>{translate(locale, 'output.empty')}</Text>
+        <Text dimColor>{setupPath ? translate(locale, 'setup.hint', { path: setupPath }) : translate(locale, 'output.empty')}</Text>
       </Box>
     );
   }

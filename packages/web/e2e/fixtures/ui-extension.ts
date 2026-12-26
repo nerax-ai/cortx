@@ -1,4 +1,4 @@
-import type { WebExtensionApi } from '@cortx/client/web-extension';
+import type { WebExtensionApi } from '@cortx-ai/client/web-extension';
 
 export function activate(host: WebExtensionApi) {
   host.register('panel', async ({ element, projection, signal, command, asset }) => {

@@ -3,9 +3,9 @@ import { mkdtemp, mkdir, readFile, realpath, rm, writeFile } from 'node:fs/promi
 import { join, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
 import { createFilesystemPluginRegistry, MemoryPluginSecretsBackend } from '@nerax-ai/plugin';
-import { CortxRuntime, CortxPluginAdminService, ProjectDomain } from '@cortx/runtime';
+import { CortxRuntime, CortxPluginAdminService, ProjectDomain } from '@cortx-ai/runtime';
 import { HttpPluginAdminClient, type PluginAdminAction, type PluginAdminResult } from '@synax-ai/sdk';
-import { createServerRuntime } from '@cortx/server';
+import { createServerRuntime } from '@cortx-ai/server';
 import { createLocalRuntimeSession } from '../runtime-session.js';
 import { createTuiHost } from '../tui-host.js';
 import { submitInput } from '../app.js';

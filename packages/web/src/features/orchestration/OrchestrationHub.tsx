@@ -1,7 +1,7 @@
 import { useTranslation } from '../../locales/locale';
 import { useEffect, useState } from 'react';
-import type { OrchestrationController, OrchestrationControllerSnapshot } from '@cortx/client';
-import type { PortableSessionOrchestrationContext } from '@cortx/sdk/orchestration';
+import type { OrchestrationController, OrchestrationControllerSnapshot } from '@cortx-ai/client';
+import type { PortableSessionOrchestrationContext } from '@cortx-ai/sdk/orchestration';
 import { SessionPlanningPane } from './SessionPlanningPane';
 import { TemplateLibrary } from '../templates/TemplateLibrary';
 import { WorkflowEditor } from './WorkflowEditor';

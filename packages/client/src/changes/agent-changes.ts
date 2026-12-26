@@ -1,4 +1,4 @@
-import type { RuntimeAgentEventEnvelope } from '@cortx/sdk';
+import type { RuntimeAgentEventEnvelope } from '@cortx-ai/sdk';
 import { durablePage } from '../session/durable-history.js';
 
 export interface ChangePage {

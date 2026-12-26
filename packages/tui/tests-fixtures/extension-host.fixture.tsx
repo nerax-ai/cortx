@@ -4,7 +4,7 @@ import { mock } from 'bun:test';
 import assert from 'node:assert/strict';
 import { PassThrough, Writable } from 'node:stream';
 import { Text, render } from 'ink';
-import { CortxApiClient } from '@cortx/client';
+import { CortxApiClient } from '@cortx-ai/client';
 
 const snapshot = { connected: true, items: [], commands: [{ name: '/fixture', owner: 'fixture', contributionId: 'command', generation: 1 }], diagnostics: [] };
 class Runtime {
@@ -16,7 +16,7 @@ class Runtime {
   setProjection() {}
   setLiveUpdates() {}
 }
-mock.module('@cortx/client/web-extension', () => ({ WebExtensionRuntime: Runtime }));
+mock.module('@cortx-ai/client/web-extension', () => ({ WebExtensionRuntime: Runtime }));
 Object.assign(globalThis, { document: { visibilityState: 'visible', addEventListener() {}, removeEventListener() {} } });
 Object.assign(globalThis, { window: new EventTarget() });
 Object.defineProperty(navigator, 'onLine', { value: true, configurable: true });

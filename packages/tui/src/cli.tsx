@@ -14,15 +14,30 @@ import {
   createRemoteCortxTopology,
   createStandaloneCortxTopology,
   type AsyncCloseable,
-} from '@cortx/runtime';
+} from '@cortx-ai/runtime';
 import { join } from 'node:path';
 import { HttpPluginAdminClient, type PluginAdminAction } from '@synax-ai/sdk';
-import { ensureConfig, type CortxConfig } from './config.js';
+import { ensureConfig, getConfigDir, type CortxConfig } from './config.js';
 import { createLanguageHost } from './language.js';
 import { RemoteRuntimeClient } from './remote-client.js';
 import { createLocalRuntimeSession, createRemoteRuntimeSession, type TuiRuntimeMode } from './runtime-session.js';
 import { createTuiHost } from './tui-host.js';
 import App from './app.js';
+
+const args = process.argv.slice(2);
+if (args.length === 1 && ['--version', '-v'].includes(args[0]!)) {
+  const { default: { version } } = await import('../package.json', { with: { type: 'json' } });
+  console.log(version);
+  process.exit(0);
+}
+if (args.length === 1 && ['--help', '-h'].includes(args[0]!)) {
+  console.log('Usage: cortx [--help | --version]\nStart an interactive local or remote Cortx session. Requires Bun and a terminal.');
+  process.exit(0);
+}
+if (args.length || !process.stdin.isTTY || !process.stdout.isTTY) {
+  console.error(args.length ? 'Unknown arguments. Run cortx --help.' : 'Cortx requires an interactive terminal. Run cortx --help.');
+  process.exit(1);
+}
 
 const log = createLogger({
   appName: 'cortx',
@@ -159,13 +174,16 @@ async function main(): Promise<void> {
   const config = await ensureConfig();
   const displayLocale = await loadDisplayLocale();
   const cwd = config.workingDirectory ?? process.cwd();
-  const composition = runtimeMode(config) === 'remote'
+  const mode = runtimeMode(config);
+  const setupPath = mode === 'local' && !config.groups?.length && !config.providers?.length
+    ? join(getConfigDir(), 'cortx.json') : undefined;
+  const composition = mode === 'remote'
     ? await createRemoteComposition(config, cwd)
     : await createLocalComposition(config, cwd);
   let host: Awaited<ReturnType<typeof createTuiHost>> | undefined;
   try {
     host = await createTuiHost({ session: composition.session, executeExtension: composition.executeExtension, logger: log.scope('tui') });
-    const { waitUntilExit } = render(<App host={host} initialDisplayLocale={displayLocale} />, {
+    const { waitUntilExit } = render(<App host={host} setupPath={setupPath} initialDisplayLocale={displayLocale} />, {
       exitOnCtrlC: false,
       patchConsole: true,
     });

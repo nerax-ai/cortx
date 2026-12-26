@@ -1,7 +1,7 @@
 import { formatDate, useLocale, useTranslation } from '../../locales/locale';
 import { useEffect, useRef, useState } from 'react';
 import { Dialog } from '@base-ui-components/react/dialog';
-import type { PortableReviewApproval } from '@cortx/sdk';
+import type { PortableReviewApproval } from '@cortx-ai/sdk';
 
 interface ProposalApprovalProps {
   proposal: PortableReviewApproval;

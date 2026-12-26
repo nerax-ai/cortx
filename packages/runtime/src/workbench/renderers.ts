@@ -1,4 +1,4 @@
-import type { PortableRendererDescriptor } from '@cortx/sdk';
+import type { PortableRendererDescriptor } from '@cortx-ai/sdk';
 
 export const ACTIVE_ARTIFACT_CSP = "default-src 'none'; img-src data: blob:; media-src data: blob:; style-src 'unsafe-inline'; sandbox";
 

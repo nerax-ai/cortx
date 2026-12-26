@@ -1804,7 +1804,7 @@ function metadataForEvidenceKey(key: string): ActionMetadata {
       agentClass: localOnly ? 'ui-only' : receipt ? 'direct' : 'human-only',
       effect: localOnly ? 'presentation' : receipt ? 'read' : 'write',
       egress: localOnly ? 'none' : 'network', owningUnit: localOnly ? 'U15' : 'U13',
-      migrationDestination: '@cortx/client SessionController.recoverCommand + @cortx/web CommandRecoveryNotice; existing command receipt path, no new endpoint',
+      migrationDestination: '@cortx-ai/client SessionController.recoverCommand + @cortx-ai/web CommandRecoveryNotice; existing command receipt path, no new endpoint',
     };
   }
   const owningUnit = owningUnitForUseCase(useCaseId);
@@ -1966,60 +1966,60 @@ function owningUnitForUseCase(useCaseId: string): OwningUnit {
 
 function migrationDestinationForUnit(unit: OwningUnit, useCaseId: string): string {
   if (unit === 'U4' && IMPLEMENTED_U4_PRODUCT_USE_CASES.has(useCaseId)) {
-    return `@cortx/runtime ProductDomainService + @cortx/server product routes + @cortx/client ProductController for ${useCaseId}`;
+    return `@cortx-ai/runtime ProductDomainService + @cortx-ai/server product routes + @cortx-ai/client ProductController for ${useCaseId}`;
   }
   if (unit === 'U4' && IMPLEMENTED_U4_WEB_USE_CASES.has(useCaseId)) {
-    return `@cortx/web ProductWorkspaceController for ${useCaseId}`;
+    return `@cortx-ai/web ProductWorkspaceController for ${useCaseId}`;
   }
   if (unit === 'U5') {
-    return `@cortx/runtime aggregate commit log and projections + @cortx/server feed routes + @cortx/client projection controllers for ${useCaseId}`;
+    return `@cortx-ai/runtime aggregate commit log and projections + @cortx-ai/server feed routes + @cortx-ai/client projection controllers for ${useCaseId}`;
   }
   if (unit === 'U6') {
-    return `@cortx/runtime WorkspaceCapabilityRuntime + @cortx-ai/workspace-tools provider and Agent adapter for ${useCaseId}`;
+    return `@cortx-ai/runtime WorkspaceCapabilityRuntime + @cortx-ai/workspace-tools provider and Agent adapter for ${useCaseId}`;
   }
   if (unit === 'U7' && IMPLEMENTED_U7_DOMAIN_USE_CASES.has(useCaseId)) {
-    return `@cortx/runtime WorkbenchDomainService + @cortx/server workbench routes + @cortx/client WorkbenchController for ${useCaseId}`;
+    return `@cortx-ai/runtime WorkbenchDomainService + @cortx-ai/server workbench routes + @cortx-ai/client WorkbenchController for ${useCaseId}`;
   }
   if (unit === 'U7' && IMPLEMENTED_U7_WEB_USE_CASES.has(useCaseId)) {
-    return `@cortx/web Files, Artifacts, Knowledge and Search panes for ${useCaseId}`;
+    return `@cortx-ai/web Files, Artifacts, Knowledge and Search panes for ${useCaseId}`;
   }
   if (unit === 'U8' && IMPLEMENTED_U8_DOMAIN_USE_CASES.has(useCaseId)) {
-    return `@cortx/runtime ChangesDomainService + @cortx/server changes routes + @cortx/client ChangesController for ${useCaseId}`;
+    return `@cortx-ai/runtime ChangesDomainService + @cortx-ai/server changes routes + @cortx-ai/client ChangesController for ${useCaseId}`;
   }
   if (unit === 'U8' && IMPLEMENTED_U8_WEB_USE_CASES.has(useCaseId)) {
-    return `@cortx/web Changes and Review panes for ${useCaseId}`;
+    return `@cortx-ai/web Changes and Review panes for ${useCaseId}`;
   }
   if (unit === 'U9' && IMPLEMENTED_U9_DOMAIN_USE_CASES.has(useCaseId)) {
-    return `@cortx/runtime ProcessDomainService or BrowserPreviewDomainService + @cortx/server operation routes + @cortx/client OperationsController for ${useCaseId}`;
+    return `@cortx-ai/runtime ProcessDomainService or BrowserPreviewDomainService + @cortx-ai/server operation routes + @cortx-ai/client OperationsController for ${useCaseId}`;
   }
   if (unit === 'U9' && IMPLEMENTED_U9_WEB_USE_CASES.has(useCaseId)) {
-    return `@cortx/web Terminal, Jobs and Browser panes for ${useCaseId}`;
+    return `@cortx-ai/web Terminal, Jobs and Browser panes for ${useCaseId}`;
   }
   if (unit === 'U10' && IMPLEMENTED_U10_DOMAIN_USE_CASES.has(useCaseId)) {
-    return `@cortx/runtime OrchestrationService + @cortx/server orchestration routes + @cortx/client OrchestrationController for ${useCaseId}`;
+    return `@cortx-ai/runtime OrchestrationService + @cortx-ai/server orchestration routes + @cortx-ai/client OrchestrationController for ${useCaseId}`;
   }
   if (unit === 'U10' && IMPLEMENTED_U10_WEB_USE_CASES.has(useCaseId)) {
-    return `@cortx/web Goal, Plan, Template, Workflow and Automation surfaces for ${useCaseId}`;
+    return `@cortx-ai/web Goal, Plan, Template, Workflow and Automation surfaces for ${useCaseId}`;
   }
   if (unit === 'U11' && IMPLEMENTED_U11_DOMAIN_USE_CASES.has(useCaseId)) {
-    return `@cortx/runtime ChildAgentDomainService + @cortx/server child-agent routes + @cortx/client AgentsController for ${useCaseId}`;
+    return `@cortx-ai/runtime ChildAgentDomainService + @cortx-ai/server child-agent routes + @cortx-ai/client AgentsController for ${useCaseId}`;
   }
   if (unit === 'U11' && IMPLEMENTED_U11_WEB_USE_CASES.has(useCaseId)) {
-    return `@cortx/web ChildAgentsHub for ${useCaseId}`;
+    return `@cortx-ai/web ChildAgentsHub for ${useCaseId}`;
   }
   if (unit === 'U12' && IMPLEMENTED_U12_DOMAIN_USE_CASES.has(useCaseId)) {
-    return `@cortx/runtime AdminDomainService + @cortx/server admin routes + @cortx/client AdminController for ${useCaseId}`;
+    return `@cortx-ai/runtime AdminDomainService + @cortx-ai/server admin routes + @cortx-ai/client AdminController for ${useCaseId}`;
   }
   if (unit === 'U12' && IMPLEMENTED_U12_WEB_USE_CASES.has(useCaseId)) {
-    return `@cortx/web capability onboarding and scoped Settings surfaces for ${useCaseId}`;
+    return `@cortx-ai/web capability onboarding and scoped Settings surfaces for ${useCaseId}`;
   }
   if (unit === 'U14' && IMPLEMENTED_U14_WEB_USE_CASES.has(useCaseId)) {
-    return `@cortx/web ProductShell, Home, conversation, composer and discovery surfaces for ${useCaseId}`;
+    return `@cortx-ai/web ProductShell, Home, conversation, composer and discovery surfaces for ${useCaseId}`;
   }
-  if (unit === 'U13') return `@cortx/client transport + @cortx/server adapter for ${useCaseId}`;
-  if (unit === 'U15' || unit === 'U14') return `@cortx/web product surface for ${useCaseId}`;
+  if (unit === 'U13') return `@cortx-ai/client transport + @cortx-ai/server adapter for ${useCaseId}`;
+  if (unit === 'U15' || unit === 'U14') return `@cortx-ai/web product surface for ${useCaseId}`;
   if (unit === 'U7' || unit === 'U9') return `WorkspaceCapabilityProvider use case for ${useCaseId}`;
-  return `@cortx/runtime application use case for ${useCaseId}`;
+  return `@cortx-ai/runtime application use case for ${useCaseId}`;
 }
 
 function uiDestinationForUseCase(useCaseId: string): string {
@@ -2186,45 +2186,45 @@ function currentRows(): CapabilityParityRow[] {
           ? 'explicit source reconciliation; mapping and test locations are not a release acceptance result.'
           : 'Existing Cortx behavior frozen before destructive replacement.'),
       supportedAdapters: COMMAND_RECOVERY_REASONS[useCaseId]
-        ? useCaseId.endsWith('.confirm') ? ['Web'] : ['Web', '@cortx/client']
+        ? useCaseId.endsWith('.confirm') ? ['Web'] : ['Web', '@cortx-ai/client']
         : useCaseId.endsWith('.lifecycle.execute') || useCaseId === 'uc.client.live-updates.observe' || useCaseId === 'uc.client.extension-connection.recover' || useCaseId === 'uc.client.connection.recover'
-          ? ['Web', '@cortx/client']
+          ? ['Web', '@cortx-ai/client']
         : useCaseId === 'uc.workspace.save'
-          ? ['Runtime use case', 'HTTP', '@cortx/client', 'Web']
+          ? ['Runtime use case', 'HTTP', '@cortx-ai/client', 'Web']
         : IMPLEMENTED_U4_PRODUCT_USE_CASES.has(useCaseId)
-        ? ['Runtime use case', 'HTTP', '@cortx/client', ...(kinds.has('web-ui') ? ['Web'] : [])]
+        ? ['Runtime use case', 'HTTP', '@cortx-ai/client', ...(kinds.has('web-ui') ? ['Web'] : [])]
         : IMPLEMENTED_U4_WEB_USE_CASES.has(useCaseId)
-          ? ['Web', '@cortx/client']
+          ? ['Web', '@cortx-ai/client']
           : IMPLEMENTED_U5_PROJECTION_USE_CASES.has(useCaseId)
-            ? ['Runtime projection', 'HTTP', '@cortx/client', 'Web']
+            ? ['Runtime projection', 'HTTP', '@cortx-ai/client', 'Web']
             : IMPLEMENTED_U6_WORKSPACE_USE_CASES.has(useCaseId)
               ? ['Runtime workspace provider', 'Agent Tool']
               : IMPLEMENTED_U7_DOMAIN_USE_CASES.has(useCaseId)
-                ? ['Runtime use case', 'HTTP', '@cortx/client', 'Web', 'Agent Tool']
+                ? ['Runtime use case', 'HTTP', '@cortx-ai/client', 'Web', 'Agent Tool']
                 : IMPLEMENTED_U7_WEB_USE_CASES.has(useCaseId)
                   ? ['Web']
                   : IMPLEMENTED_U8_DOMAIN_USE_CASES.has(useCaseId)
-                    ? ['Runtime use case', 'HTTP', '@cortx/client', 'Web', 'Agent Tool']
+                    ? ['Runtime use case', 'HTTP', '@cortx-ai/client', 'Web', 'Agent Tool']
                     : IMPLEMENTED_U8_WEB_USE_CASES.has(useCaseId)
                       ? ['Web']
                       : IMPLEMENTED_U9_DOMAIN_USE_CASES.has(useCaseId)
-                        ? ['Runtime use case', 'HTTP', '@cortx/client', 'Web', 'WorkspaceCapabilityProvider']
+                        ? ['Runtime use case', 'HTTP', '@cortx-ai/client', 'Web', 'WorkspaceCapabilityProvider']
                         : IMPLEMENTED_U9_WEB_USE_CASES.has(useCaseId)
                           ? ['Web']
                           : IMPLEMENTED_U10_DOMAIN_USE_CASES.has(useCaseId)
-                            ? ['Runtime use case', 'HTTP', '@cortx/client', 'Web', 'Automation']
+                            ? ['Runtime use case', 'HTTP', '@cortx-ai/client', 'Web', 'Automation']
                             : IMPLEMENTED_U10_WEB_USE_CASES.has(useCaseId)
                               ? ['Web']
                               : IMPLEMENTED_U11_DOMAIN_USE_CASES.has(useCaseId)
-                                ? ['Runtime use case', 'HTTP', '@cortx/client', 'Web', 'Agent Tool']
+                                ? ['Runtime use case', 'HTTP', '@cortx-ai/client', 'Web', 'Agent Tool']
                                 : IMPLEMENTED_U11_WEB_USE_CASES.has(useCaseId)
                                   ? ['Web']
                                   : IMPLEMENTED_U12_DOMAIN_USE_CASES.has(useCaseId)
-                                    ? ['Runtime use case', 'HTTP', '@cortx/client', 'Web', 'Agent policy']
+                                    ? ['Runtime use case', 'HTTP', '@cortx-ai/client', 'Web', 'Agent policy']
                                     : IMPLEMENTED_U12_WEB_USE_CASES.has(useCaseId)
                                       ? ['Web']
                                     : IMPLEMENTED_U14_WEB_USE_CASES.has(useCaseId)
-                                      ? ['Web', '@cortx/client']
+                                      ? ['Web', '@cortx-ai/client']
                                   : adaptersForKinds(kinds),
       requirementIds: [
         ...(IMPLEMENTED_U14_WEB_USE_CASES.has(useCaseId)

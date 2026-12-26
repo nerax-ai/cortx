@@ -6,7 +6,7 @@ import type {
   WorkspaceCapabilityProvider,
   WorkspaceProviderAdvertisement,
   WorkspaceProviderBoundary,
-} from '@cortx/sdk';
+} from '@cortx-ai/sdk';
 import {
   AGENT_TOOL,
   RUNTIME_TOOL_PROFILE,
@@ -14,7 +14,7 @@ import {
   WORKSPACE_PROVIDER_CONTRIBUTION,
   WorkspaceCapabilityError,
   defineContributionBinding,
-} from '@cortx/sdk';
+} from '@cortx-ai/sdk';
 import {
   MemoryPluginSecretsBackend,
   createMemoryPluginRuntimeDomain,

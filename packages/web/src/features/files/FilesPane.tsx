@@ -1,6 +1,6 @@
 import { formatNumber, useLocale, useTranslation } from '../../locales/locale';
-import type { WorkbenchController, WorkbenchControllerSnapshot } from '@cortx/client';
-import type { PortableWorkspaceEntry, PortableWorkspacePreview } from '@cortx/sdk';
+import type { WorkbenchController, WorkbenchControllerSnapshot } from '@cortx-ai/client';
+import type { PortableWorkspaceEntry, PortableWorkspacePreview } from '@cortx-ai/sdk';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { MarkdownContent } from '../../components/MarkdownContent';
 import { SurfaceState } from '../../design-system/SurfaceState';

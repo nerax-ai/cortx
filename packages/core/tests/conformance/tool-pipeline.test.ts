@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import type { AgentEvent, Tool } from '@cortx/sdk';
+import type { AgentEvent, Tool } from '@cortx-ai/sdk';
 import { agentLoop } from '../../src/index.js';
 import { AgentLoopController } from '../../src/types.js';
 import {

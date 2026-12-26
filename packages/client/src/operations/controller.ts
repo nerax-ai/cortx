@@ -6,9 +6,9 @@ import {
   type PortableJsonValue,
   type PortableQueryEnvelope,
   type PortableResourceReference,
-} from '@cortx/sdk/envelopes';
-import type { PortableBrowserPreviewBinding } from '@cortx/sdk/browser';
-import type { PortableProcessListPage, PortableProcessOperation } from '@cortx/sdk/operations';
+} from '@cortx-ai/sdk/envelopes';
+import type { PortableBrowserPreviewBinding } from '@cortx-ai/sdk/browser';
+import type { PortableProcessListPage, PortableProcessOperation } from '@cortx-ai/sdk/operations';
 import type { PortableTransport } from '../transport/index.js';
 import { immutable } from '../shared/immutable.js';
 import { stableJson } from '../shared/stable-json.js';

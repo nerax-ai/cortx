@@ -8,9 +8,9 @@ import {
   ACTION_CAPABILITIES, ChangesDomainService, CortxRuntime, createActor, createWorkspaceBoundary,
   MemoryActionProposalRepository, MemoryArtifactRepository, MemoryProductDomainRepository,
   ProductDomainService, ProjectDomain,
-} from '@cortx/runtime';
-import type { WorkspaceCapabilityRuntime } from '@cortx/runtime';
-import type { PortableActionExecutionReceipt, PortableActionProposal, PortableCommandEnvelope, PortableProject } from '@cortx/sdk';
+} from '@cortx-ai/runtime';
+import type { WorkspaceCapabilityRuntime } from '@cortx-ai/runtime';
+import type { PortableActionExecutionReceipt, PortableActionProposal, PortableCommandEnvelope, PortableProject } from '@cortx-ai/sdk';
 import type { LanguageClient } from '@synax-ai/core';
 import { generateResourceOpenApi, MANAGEMENT_HTTP_OPERATIONS, RESOURCE_HTTP_OPERATIONS, WORKSPACE_HTTP_OPERATIONS, PROCESS_HTTP_OPERATIONS, BROWSER_HTTP_OPERATIONS, WEB_HTTP_OPERATIONS } from '../../../scripts/generate-resource-openapi.js';
 import { createServerRuntime } from '../src/server.js';
@@ -35,7 +35,7 @@ beforeAll(() => {
   api = generateResourceOpenApi();
   schemas = new Ajv2020({ strict: false, allErrors: true });
   schemas.addSchema({ $id: 'https://cortx.test/management', components: api.components });
-});
+}, 30_000);
 
 test('the existing resource contract covers all fourteen delivered management and projection operations', () => {
   const key = (operation: { method: string; path: string }) => `${operation.method} ${operation.path.replace(/:(\w+)/g, '{$1}')}`;

@@ -1,8 +1,8 @@
 import { describe, expect, test } from 'bun:test';
 import { ChangesController, type PortableTransport, type PortableTransportResult } from '../src/index';
-import type { PortableCommandEnvelope, PortableQueryEnvelope } from '@cortx/sdk';
+import type { PortableCommandEnvelope, PortableQueryEnvelope } from '@cortx-ai/sdk';
 
-describe('@cortx/client ChangesController', () => {
+describe('@cortx-ai/client ChangesController', () => {
   test('errors retain their owning surface and clearing removes that ownership', async () => {
     const transport = new MemoryChangesTransport();
     transport.query = transport.command = async () => { throw new Error('failed'); };

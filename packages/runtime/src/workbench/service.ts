@@ -20,7 +20,7 @@ import {
   type PortableWorkspacePreview,
   type RuntimeAgentEventEnvelope,
   type WorkspaceRequestContext,
-} from '@cortx/sdk';
+} from '@cortx-ai/sdk';
 import { ACTION_CAPABILITIES, actorHasCapabilities } from '../actors/index.js';
 import { ActionAdmissionBoundary, type ActionAdmissionDecision } from '../policy/index.js';
 import type { ProductDomainService } from '../product-sessions/service.js';

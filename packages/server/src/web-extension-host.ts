@@ -2,10 +2,10 @@ import { open, realpath, stat } from 'node:fs/promises';
 import { constants } from 'node:fs';
 import { isAbsolute, relative, resolve } from 'node:path';
 import { createHash } from 'node:crypto';
-import { CortxHostScope, awaitHostOperation, RuntimeError, type ProjectDomain } from '@cortx/runtime';
+import { CortxHostScope, awaitHostOperation, RuntimeError, type ProjectDomain } from '@cortx-ai/runtime';
 import { noopLogger, validateUiItems, validateUiHostPath, validUiId, WEB_EXTENSION, RUNTIME_COMMAND,
   type ContributionLease, type CortxContributionLease, type CortxContributionConfig, type WebExtensionContribution, type UiDirectory, type UiAsset, type WebExtensionDescriptor, type RuntimeCommand,
-} from '@cortx/sdk';
+} from '@cortx-ai/sdk';
 
 /** Only host assembly can grant assets, bound to a resolved executable lease. */
 export interface TrustedWebExtensionAssets {

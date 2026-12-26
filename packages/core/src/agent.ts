@@ -1,12 +1,12 @@
-import { snapshotAgentData } from '@cortx/sdk';
-import type { AgentLanguageClient as LanguageClient } from '@cortx/sdk';
+import { snapshotAgentData } from '@cortx-ai/sdk';
+import type { AgentLanguageClient as LanguageClient } from '@cortx-ai/sdk';
 import type { AgentEvent, AgentController, CortxConfig } from './types.js';
-import type { AgentCompaction, AgentRunCheckpoint, LanguageMessage, Tool } from '@cortx/sdk';
-import { AGENT_RUN_CHECKPOINT_SCHEMA_VERSION, createEmptyAgentRuntimeExtensions } from '@cortx/sdk';
+import type { AgentCompaction, AgentRunCheckpoint, LanguageMessage, Tool } from '@cortx-ai/sdk';
+import { AGENT_RUN_CHECKPOINT_SCHEMA_VERSION, createEmptyAgentRuntimeExtensions } from '@cortx-ai/sdk';
 import { AgentLoopController } from './types.js';
 import { agentLoop } from './loop.js';
 import { emit } from './loop/events.js';
-import { noopLogger } from '@cortx/sdk';
+import { noopLogger } from '@cortx-ai/sdk';
 import { cancellableStream } from './stream-control.js';
 import { validateCompaction } from './context.js';
 import { claimCheckpointOwnership, loadAgentCheckpoint } from './loop/pipeline.js';

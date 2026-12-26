@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import type { PortableActorEnvelope, PortableProcessOperation } from '@cortx/sdk';
+import type { PortableActorEnvelope, PortableProcessOperation } from '@cortx-ai/sdk';
 import { BrowserPreviewDomainService, BrowserPreviewDomainError } from '../src/index';
 
 describe('U9 BrowserPreviewDomainService', () => {

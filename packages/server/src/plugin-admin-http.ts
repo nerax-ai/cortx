@@ -7,7 +7,7 @@ import {
   type PluginAdminService,
 } from '@synax-ai/sdk';
 import type { Hono } from 'hono';
-import { isRuntimeError } from '@cortx/runtime';
+import { isRuntimeError } from '@cortx-ai/runtime';
 import type { ServerConfig } from './types.js';
 import { resolvePluginAdminContext } from './security.js';
 

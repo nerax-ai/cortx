@@ -1,6 +1,6 @@
-import { validateUiItems, type WebExtensionContribution } from '@cortx/sdk/ui';
-import { WebExtensionRuntime, type WebExtensionModule } from '@cortx/client/web-extension';
-import { CortxApiClient } from '@cortx/client';
+import { validateUiItems, type WebExtensionContribution } from '@cortx-ai/sdk/ui';
+import { WebExtensionRuntime, type WebExtensionModule } from '@cortx-ai/client/web-extension';
+import { CortxApiClient } from '@cortx-ai/client';
 
 export const contribution: WebExtensionContribution = { entry: 'main', items: [{ id: 'panel', kind: 'panel', title: 'Ops', scope: 'application' }] };
 validateUiItems(contribution.items);

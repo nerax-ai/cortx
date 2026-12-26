@@ -28,7 +28,7 @@ import {
   type WorkspaceGitMutationAction,
   type WorkspaceProviderBoundary,
   type WorkspaceRequestContext,
-} from '@cortx/sdk';
+} from '@cortx-ai/sdk';
 import { ACTION_CAPABILITIES, actorHasCapabilities, isAuthenticatedHuman } from '../actors/index.js';
 import { ArtifactService } from '../artifacts/service.js';
 import type { ArtifactRepository } from '../artifacts/repository.js';

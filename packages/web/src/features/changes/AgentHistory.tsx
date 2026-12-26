@@ -2,7 +2,7 @@ import { useTranslation } from '../../locales/locale';
 import { resolveResponsiveLayout } from '../../design-system/responsive';
 import { RefreshIcon } from '../../components/Icons';
 import { useEffect, useState } from 'react';
-import type { AgentChanges, ChangesController } from '@cortx/client';
+import type { AgentChanges, ChangesController } from '@cortx-ai/client';
 
 function Patch({ lines }: { lines: readonly string[] }) {
   return (

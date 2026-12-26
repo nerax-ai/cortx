@@ -9,7 +9,7 @@ import {
   type ChangesDomainService,
   type ProcessDomainService,
   type WorkbenchDomainService,
-} from '@cortx/runtime';
+} from '@cortx-ai/runtime';
 import { mkdir, mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';

@@ -1,4 +1,4 @@
-import { OPERATION_ENVELOPE_SCHEMA_VERSION, type PortableOperationKindDescriptor } from '@cortx/sdk';
+import { OPERATION_ENVELOPE_SCHEMA_VERSION, type PortableOperationKindDescriptor } from '@cortx-ai/sdk';
 
 export const OPERATION_KIND_DESCRIPTORS = {
   process: {

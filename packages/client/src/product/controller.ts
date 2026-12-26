@@ -9,8 +9,8 @@ import {
   type PortableQueryEnvelope,
   type PortableResourceReference,
   type PortableProjectSession,
-} from '@cortx/sdk/envelopes';
-import type { PortableSessionProcessPolicy } from '@cortx/sdk/operations';
+} from '@cortx-ai/sdk/envelopes';
+import type { PortableSessionProcessPolicy } from '@cortx-ai/sdk/operations';
 import type {
   PortableStreamSubscription,
   PortableTransport,

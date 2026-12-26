@@ -1,14 +1,10 @@
 import { displayErrorMessage } from '../display-error.js';
 import { formatNumber, translate, type DisplayLocale } from '../display-locale.js';
-import { definePlugin } from '@nerax-ai/plugin';
-import { RUNTIME_COMMAND, defineContributionBinding, type RuntimeCommand } from '@cortx/sdk';
-import type { RuntimeSessionInfo } from '@cortx/runtime';
+import type { Logger } from '@nerax-ai/logger';
+import type { RuntimeCommand } from '@cortx-ai/sdk';
+import type { RuntimeSessionInfo } from '@cortx-ai/runtime';
 import type { TuiAgentInfo, TuiAgentPluginInfo } from '../runtime-session.js';
 import { executeExtensionCommand, type ExtensionExecutor } from './extension-command.js';
-import {
-  type TuiPlugin,
-  type TuiPluginContext,
-} from '../types/tui-plugin.js';
 
 export interface CommandPluginDeps {
   getLocale(): DisplayLocale;
@@ -21,7 +17,7 @@ export interface CommandPluginDeps {
   clear(): void;
   steer(message: string): void | Promise<void>;
   resume(): void | Promise<void>;
-  recoverCommand(choice: import('@cortx/client').CommandRecoveryChoice): Promise<boolean | void>;
+  recoverCommand(choice: import('@cortx-ai/client').CommandRecoveryChoice): Promise<boolean | void>;
   getConfig(): Record<string, unknown>;
   listAgents(): Promise<TuiAgentInfo[]>;
   launchAgent(identifier: string, prompt: string): void | Promise<void>;
@@ -31,7 +27,7 @@ export interface CommandPluginDeps {
   createWorkspaceSession(workingDirectory: string): void | Promise<void>;
   listAgentPlugins(): Promise<TuiAgentPluginInfo[]>;
   installAgentPlugin(path: string, id?: string): Promise<TuiAgentPluginInfo>;
-  manageAgentPlugin(id: string, change: import('@cortx/sdk').AgentPluginChange): Promise<TuiAgentPluginInfo>;
+  manageAgentPlugin(id: string, change: import('@cortx-ai/sdk').AgentPluginChange): Promise<TuiAgentPluginInfo>;
   updateAgentPlugin(id: string): Promise<TuiAgentPluginInfo>;
   uninstallAgentPlugin(id: string): Promise<{ id: string; cleanupPending: boolean }>;
   createAgentPluginSession(ids: string[]): void | Promise<void>;
@@ -131,174 +127,156 @@ export function formatRuntimeSessionList(sessions: RuntimeSessionInfo[], locale:
   ].join('\n');
 }
 
-export function commandPlugin(deps: Partial<CommandPluginDeps> = {}): TuiPlugin {
-  let fallbackLogger: TuiPluginContext['logger'] | undefined;
+export function createBuiltinCommands(deps: Partial<CommandPluginDeps>, logger: Logger): RuntimeCommand[] {
+  const commands: RuntimeCommand[] = [];
+  const bind = (id: CommandId, handler: RuntimeCommand['handler']) => {
+    const [name, description] = commandMetadata[id];
+    commands.push({ name, description, handler });
+  };
   const locale = () => deps.getLocale?.() ?? 'en';
   const t = (key: string, values?: Record<string, string | number>) => translate(locale(), key, values);
   const exit = deps.exit ?? (() => {});
   const clear = deps.clear ?? (() => {});
   const steer = deps.steer ?? (() => {});
   const resume = deps.resume ?? (() => {});
-  const showNotice = deps.showNotice ?? ((message) => fallbackLogger?.info(message));
-  const showError = deps.showError ?? ((message) => fallbackLogger?.error(message));
+  const showNotice = deps.showNotice ?? ((message) => logger.info(message));
+  const showError = deps.showError ?? ((message) => logger.error(message));
 
-  return definePlugin({
-    manifest: {
-      manifestVersion: 1,
-      id: '@cortx/tui-commands',
-      name: 'TUI Built-in Commands',
-      version: '1.0.0',
-      runtime: { main: 'inline' },
-      description: 'Core slash commands for the Cortx TUI',
-      contributes: {
-        [RUNTIME_COMMAND]: Object.entries(commandMetadata).map(([id, [displayName, description]]) =>
-          ({ id, displayName, description, executable: true }),
-        ),
-      },
-    },
-    setup(ctx: TuiPluginContext): void {
-      fallbackLogger = ctx.logger;
-      const bind = (id: CommandId, handler: RuntimeCommand['handler']) => {
-        const [name, description] = commandMetadata[id];
-        ctx.bind(defineContributionBinding(RUNTIME_COMMAND, id, () => ({ name, description, handler })));
-      };
-
-      bind('recovery', async args => { await deps.recovery?.(args.trim()); });
-      bind('context', async args => { await deps.context?.(args.trim()); });
-      bind('fork', async args => { await deps.fork?.(args.trim()); });
-      bind('inputs', async args => { await deps.inputs?.(args.trim()); });
-      bind('changes', async args => { await deps.changes?.(args.trim()); });
-      bind('exit', () => exit());
-      bind('quit', () => exit());
-      bind('clear', () => clear());
-      bind('config', () => ctx.logger.info(JSON.stringify(deps.getConfig?.() ?? {}, null, 2)));
-      bind('steer', async (args) => {
-        const message = args.trim();
-        if (message) await steer(message);
-      });
-      bind('resume', async () => {
-        try {
-          await resume();
-          showNotice(t('notice.resume'));
-        } catch (error) {
-          showError(t('error.resume', { reason: displayErrorMessage(error, locale()) }));
-        }
-      });
-      bind('retry', async args => {
-        const input = args.trim();
-        if (!['', 'new confirm', 'cancel'].includes(input)) return showError(t('error.retryUsage'));
-        if (!deps.recoverCommand) return showError(t('error.recoveryUnavailable'));
-        try {
-          if (await deps.recoverCommand(input === 'new confirm' ? 'new-confirmed' : input === 'cancel' ? 'cancel' : 'retry') === false) return;
-          showNotice(input === 'cancel' ? t('notice.recoveryDismissed') : t('notice.commandAcknowledged'));
-        } catch (error) { showError(displayErrorMessage(error, locale())); }
-      });
-      bind('sessions', async () => {
-        if (!deps.listSessions) return showError(t('error.sessionsUnavailable'));
-        try { showNotice(formatRuntimeSessionList(await deps.listSessions(), locale())); }
-        catch (error) { showError(t('error.sessionsFailed', { reason: displayErrorMessage(error, locale()) })); }
-      });
-      bind('session', async (args) => {
-        const [action, ...rest] = args.trim().split(/\s+/).filter(Boolean);
-        if (!action) return showError(t('error.sessionUsage'));
-        if (action === 'new') {
-          const workingDirectory = rest.join(' ').trim();
-          if (!deps.createWorkspaceSession) return showError(t('error.sessionCreateUnavailable'));
-          if (!workingDirectory) return showError(t('error.sessionNewUsage'));
-          try {
-            await deps.createWorkspaceSession(workingDirectory);
-            showNotice(t('notice.sessionStarted', { path: workingDirectory }));
-          } catch (error) { showError(t('error.sessionCreateFailed', { reason: displayErrorMessage(error, locale()) })); }
-          return;
-        }
-        if (!deps.switchSession) return showError(t('error.sessionSwitchUnavailable'));
-        try {
-          await deps.switchSession(action);
-          showNotice(t('notice.sessionSwitched', { id: action }));
-        } catch (error) { showError(t('error.sessionSwitchFailed', { reason: displayErrorMessage(error, locale()) })); }
-      });
-      bind('agents', async () => {
-        if (!deps.listAgents) return showError(t('error.agentsUnavailable'));
-        try { showNotice(formatAgentList(await deps.listAgents(), locale())); }
-        catch (error) { showError(t('error.agentsFailed', { reason: displayErrorMessage(error, locale()) })); }
-      });
-      bind('agent', async (args) => {
-        const input = args.trim();
-        const separator = input.search(/\s/);
-        const identifier = separator < 0 ? input : input.slice(0, separator);
-        const prompt = separator < 0 ? '' : input.slice(separator).trim();
-        try {
-          if (identifier) {
-            if (!prompt.trim()) return showError(t('error.agentUsage'));
-            if (!deps.launchAgent) return showError(t('error.agentLaunchUnavailable'));
-            await deps.launchAgent(identifier, prompt);
-            showNotice(t('notice.agentLaunched', { id: identifier }));
-          } else if (deps.openAgentPicker) {
-            await deps.openAgentPicker();
-          } else {
-            showError(t('error.agentPickerUnavailable'));
-          }
-        } catch (error) { showError(t('error.agentLaunchFailed', { reason: displayErrorMessage(error, locale()) })); }
-      });
-      bind('plugins', async () => {
-        if (!deps.listAgentPlugins) return showError(t('error.pluginsUnavailable'));
-        try { showNotice(formatAgentPluginList(await deps.listAgentPlugins(), locale())); }
-        catch (error) { showError(t('error.pluginsFailed', { reason: displayErrorMessage(error, locale()) })); }
-      });
-      for (const id of ['extensions', 'extension'] as const) bind(id, async args => {
-        if (!deps.executeExtension) return showError(t('error.extensionUnavailable'));
-        try { showNotice(await executeExtensionCommand(id === 'extensions' ? 'list' : args, deps.executeExtension, locale())); }
-        catch (error) { showError(t('error.extensionFailed', { reason: displayErrorMessage(error, locale()) })); }
-      });
-      bind('plugin', async (args) => {
-        const [action, ...rest] = args.trim().split(/\s+/).filter(Boolean);
-        if (['enable', 'disable', 'select', 'trust', 'revoke', 'update', 'uninstall'].includes(action!)) {
-          const [id, value] = rest;
-          if (!id) return showError(t('error.pluginId'));
-          try {
-            if (action === 'update') { if (!deps.updateAgentPlugin) return showError(t('error.pluginManage')); await deps.updateAgentPlugin(id); showNotice(t('notice.pluginUpdated', { id })); }
-            else if (action === 'uninstall') { if (!deps.uninstallAgentPlugin) return showError(t('error.pluginManage')); const result = await deps.uninstallAgentPlugin(id); showNotice(t('notice.pluginRemoved', { id, pending: result.cleanupPending ? t('notice.cleanupPending') : '' })); }
-            else {
-              if (!deps.manageAgentPlugin) return showError(t('error.pluginManage'));
-              if ((action === 'trust' || action === 'revoke') && !value) return showError(t('error.pluginFingerprint'));
-              if (action === 'select' && value === undefined) return showError(t('error.pluginSelect'));
-              const change: import('@cortx/sdk').AgentPluginChange = action === 'enable' || action === 'disable' ? { enabled: action === 'enable' }
-                : action === 'select' ? { selection: value === 'all' ? null : value === 'none' ? [] : value!.split(',') }
-                : { trust: { fingerprint: value!, granted: action === 'trust' } };
-              await deps.manageAgentPlugin(id, change);
-              showNotice(t('notice.pluginUpdated', { id }));
-            }
-          } catch (error) { showError(t('error.pluginFailed', { reason: displayErrorMessage(error, locale()) })); }
-          return;
-        }
-        if (action === 'install') {
-          const [path, id] = rest;
-          if (!deps.installAgentPlugin) return showError(t('error.pluginInstallUnavailable'));
-          if (!path) return showError(t('error.pluginInstallUsage'));
-          try { showNotice(t('notice.pluginInstalled', { id: (await deps.installAgentPlugin(path, id)).id })); }
-          catch (error) { showError(t('error.pluginInstallFailed', { reason: displayErrorMessage(error, locale()) })); }
-          return;
-        }
-        if (action === 'session') {
-          const ids = parseAgentPluginSessionIds(rest.join(' '));
-          if (!deps.createAgentPluginSession) return showError(t('error.pluginSessionUnavailable'));
-          if (ids.length === 0) return showError(t('error.pluginSessionUsage'));
-          try {
-            await deps.createAgentPluginSession(ids);
-            showNotice(t('notice.pluginSession', { ids: ids.join(', ') }));
-          } catch (error) { showError(t('error.pluginSessionFailed', { reason: displayErrorMessage(error, locale()) })); }
-          return;
-        }
-        showError(t('error.pluginUsage'));
-      });
-      bind('help', () => {
-        const commands = deps.getCommands?.();
-        if (!commands?.length) return ctx.logger.info(t('palette.available') + ' ' + Object.values(commandMetadata).map(([name]) => name).join(', '));
-        const maxNameLen = Math.max(...commands.map((command) => command.name.length));
-        ctx.logger.info([t('palette.available'), ...commands.slice().sort((a, b) => a.name.localeCompare(b.name)).map((command) =>
-          `  ${command.name.padEnd(maxNameLen)}  - ${commandDescription(command.name, command.description, locale())}`,
-        )].join('\n'));
-      });
-    },
+  bind('recovery', async args => { await deps.recovery?.(args.trim()); });
+  bind('context', async args => { await deps.context?.(args.trim()); });
+  bind('fork', async args => { await deps.fork?.(args.trim()); });
+  bind('inputs', async args => { await deps.inputs?.(args.trim()); });
+  bind('changes', async args => { await deps.changes?.(args.trim()); });
+  bind('exit', () => exit());
+  bind('quit', () => exit());
+  bind('clear', () => clear());
+  bind('config', () => logger.info(JSON.stringify(deps.getConfig?.() ?? {}, null, 2)));
+  bind('steer', async (args) => {
+    const message = args.trim();
+    if (message) await steer(message);
   });
+  bind('resume', async () => {
+    try {
+      await resume();
+      showNotice(t('notice.resume'));
+    } catch (error) {
+      showError(t('error.resume', { reason: displayErrorMessage(error, locale()) }));
+    }
+  });
+  bind('retry', async args => {
+    const input = args.trim();
+    if (!['', 'new confirm', 'cancel'].includes(input)) return showError(t('error.retryUsage'));
+    if (!deps.recoverCommand) return showError(t('error.recoveryUnavailable'));
+    try {
+      if (await deps.recoverCommand(input === 'new confirm' ? 'new-confirmed' : input === 'cancel' ? 'cancel' : 'retry') === false) return;
+      showNotice(input === 'cancel' ? t('notice.recoveryDismissed') : t('notice.commandAcknowledged'));
+    } catch (error) { showError(displayErrorMessage(error, locale())); }
+  });
+  bind('sessions', async () => {
+    if (!deps.listSessions) return showError(t('error.sessionsUnavailable'));
+    try { showNotice(formatRuntimeSessionList(await deps.listSessions(), locale())); }
+    catch (error) { showError(t('error.sessionsFailed', { reason: displayErrorMessage(error, locale()) })); }
+  });
+  bind('session', async (args) => {
+    const [action, ...rest] = args.trim().split(/\s+/).filter(Boolean);
+    if (!action) return showError(t('error.sessionUsage'));
+    if (action === 'new') {
+      const workingDirectory = rest.join(' ').trim();
+      if (!deps.createWorkspaceSession) return showError(t('error.sessionCreateUnavailable'));
+      if (!workingDirectory) return showError(t('error.sessionNewUsage'));
+      try {
+        await deps.createWorkspaceSession(workingDirectory);
+        showNotice(t('notice.sessionStarted', { path: workingDirectory }));
+      } catch (error) { showError(t('error.sessionCreateFailed', { reason: displayErrorMessage(error, locale()) })); }
+      return;
+    }
+    if (!deps.switchSession) return showError(t('error.sessionSwitchUnavailable'));
+    try {
+      await deps.switchSession(action);
+      showNotice(t('notice.sessionSwitched', { id: action }));
+    } catch (error) { showError(t('error.sessionSwitchFailed', { reason: displayErrorMessage(error, locale()) })); }
+  });
+  bind('agents', async () => {
+    if (!deps.listAgents) return showError(t('error.agentsUnavailable'));
+    try { showNotice(formatAgentList(await deps.listAgents(), locale())); }
+    catch (error) { showError(t('error.agentsFailed', { reason: displayErrorMessage(error, locale()) })); }
+  });
+  bind('agent', async (args) => {
+    const input = args.trim();
+    const separator = input.search(/\s/);
+    const identifier = separator < 0 ? input : input.slice(0, separator);
+    const prompt = separator < 0 ? '' : input.slice(separator).trim();
+    try {
+      if (identifier) {
+        if (!prompt.trim()) return showError(t('error.agentUsage'));
+        if (!deps.launchAgent) return showError(t('error.agentLaunchUnavailable'));
+        await deps.launchAgent(identifier, prompt);
+        showNotice(t('notice.agentLaunched', { id: identifier }));
+      } else if (deps.openAgentPicker) {
+        await deps.openAgentPicker();
+      } else {
+        showError(t('error.agentPickerUnavailable'));
+      }
+    } catch (error) { showError(t('error.agentLaunchFailed', { reason: displayErrorMessage(error, locale()) })); }
+  });
+  bind('plugins', async () => {
+    if (!deps.listAgentPlugins) return showError(t('error.pluginsUnavailable'));
+    try { showNotice(formatAgentPluginList(await deps.listAgentPlugins(), locale())); }
+    catch (error) { showError(t('error.pluginsFailed', { reason: displayErrorMessage(error, locale()) })); }
+  });
+  for (const id of ['extensions', 'extension'] as const) bind(id, async args => {
+    if (!deps.executeExtension) return showError(t('error.extensionUnavailable'));
+    try { showNotice(await executeExtensionCommand(id === 'extensions' ? 'list' : args, deps.executeExtension, locale())); }
+    catch (error) { showError(t('error.extensionFailed', { reason: displayErrorMessage(error, locale()) })); }
+  });
+  bind('plugin', async (args) => {
+    const [action, ...rest] = args.trim().split(/\s+/).filter(Boolean);
+    if (['enable', 'disable', 'select', 'trust', 'revoke', 'update', 'uninstall'].includes(action!)) {
+      const [id, value] = rest;
+      if (!id) return showError(t('error.pluginId'));
+      try {
+        if (action === 'update') { if (!deps.updateAgentPlugin) return showError(t('error.pluginManage')); await deps.updateAgentPlugin(id); showNotice(t('notice.pluginUpdated', { id })); }
+        else if (action === 'uninstall') { if (!deps.uninstallAgentPlugin) return showError(t('error.pluginManage')); const result = await deps.uninstallAgentPlugin(id); showNotice(t('notice.pluginRemoved', { id, pending: result.cleanupPending ? t('notice.cleanupPending') : '' })); }
+        else {
+          if (!deps.manageAgentPlugin) return showError(t('error.pluginManage'));
+          if ((action === 'trust' || action === 'revoke') && !value) return showError(t('error.pluginFingerprint'));
+          if (action === 'select' && value === undefined) return showError(t('error.pluginSelect'));
+          const change: import('@cortx-ai/sdk').AgentPluginChange = action === 'enable' || action === 'disable' ? { enabled: action === 'enable' }
+            : action === 'select' ? { selection: value === 'all' ? null : value === 'none' ? [] : value!.split(',') }
+            : { trust: { fingerprint: value!, granted: action === 'trust' } };
+          await deps.manageAgentPlugin(id, change);
+          showNotice(t('notice.pluginUpdated', { id }));
+        }
+      } catch (error) { showError(t('error.pluginFailed', { reason: displayErrorMessage(error, locale()) })); }
+      return;
+    }
+    if (action === 'install') {
+      const [path, id] = rest;
+      if (!deps.installAgentPlugin) return showError(t('error.pluginInstallUnavailable'));
+      if (!path) return showError(t('error.pluginInstallUsage'));
+      try { showNotice(t('notice.pluginInstalled', { id: (await deps.installAgentPlugin(path, id)).id })); }
+      catch (error) { showError(t('error.pluginInstallFailed', { reason: displayErrorMessage(error, locale()) })); }
+      return;
+    }
+    if (action === 'session') {
+      const ids = parseAgentPluginSessionIds(rest.join(' '));
+      if (!deps.createAgentPluginSession) return showError(t('error.pluginSessionUnavailable'));
+      if (ids.length === 0) return showError(t('error.pluginSessionUsage'));
+      try {
+        await deps.createAgentPluginSession(ids);
+        showNotice(t('notice.pluginSession', { ids: ids.join(', ') }));
+      } catch (error) { showError(t('error.pluginSessionFailed', { reason: displayErrorMessage(error, locale()) })); }
+      return;
+    }
+    showError(t('error.pluginUsage'));
+  });
+  bind('help', () => {
+    const commands = deps.getCommands?.();
+    if (!commands?.length) return logger.info(t('palette.available') + ' ' + Object.values(commandMetadata).map(([name]) => name).join(', '));
+    const maxNameLen = Math.max(...commands.map((command) => command.name.length));
+    logger.info([t('palette.available'), ...commands.slice().sort((a, b) => a.name.localeCompare(b.name)).map((command) =>
+      `  ${command.name.padEnd(maxNameLen)}  - ${commandDescription(command.name, command.description, locale())}`,
+    )].join('\n'));
+  });
+  return commands;
 }

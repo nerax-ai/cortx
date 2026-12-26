@@ -1,5 +1,5 @@
 import type { RuntimeEventEnvelopeSnapshot } from '../durable/types.js';
-import type { AgentEvent, RuntimeAgentEventEnvelope } from '@cortx/sdk';
+import type { AgentEvent, RuntimeAgentEventEnvelope } from '@cortx-ai/sdk';
 import type { ManagedRuntimeSession } from '../session.js';
 export function appendPromptHistory(history: string[], message: string): string[] {
   const prompt = message.trim();

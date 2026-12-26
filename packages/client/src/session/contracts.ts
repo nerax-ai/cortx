@@ -4,7 +4,7 @@ import type {
   AgentDoneUsage,
   ContextUsageSource,
   RuntimeAgentEventEnvelope,
-} from '@cortx/sdk';
+} from '@cortx-ai/sdk';
 import type { AgentState } from './types.js';
 
 export type WebWorkspaceToolMode = string;
@@ -123,7 +123,7 @@ export interface WebRuntimeSessionInfo {
   resumable: boolean;
   acceptsPrompt: boolean;
   pendingInteraction: WebPendingInteraction | null;
-  pendingRequests?: import('@cortx/sdk').InteractionRequest[];
+  pendingRequests?: import('@cortx-ai/sdk').InteractionRequest[];
   runId?: number;
   inputReceipts?: WebFollowUpAdmission[];
   queuedInputs: WebFollowUpAdmission[];
@@ -199,8 +199,8 @@ export interface WebAgentLaunchRequest {
 export type WebAgentInfo = AgentCatalogEntry;
 export type WebAgentPluginInfo = AgentPluginCatalogEntry;
 
-export type WebAgentPluginInstallRequest = import('@cortx/sdk').AgentPluginInstallRequest;
-export type WebAgentPluginUpdateRequest = import('@cortx/sdk').AgentPluginUpdateRequest;
+export type WebAgentPluginInstallRequest = import('@cortx-ai/sdk').AgentPluginInstallRequest;
+export type WebAgentPluginUpdateRequest = import('@cortx-ai/sdk').AgentPluginUpdateRequest;
 
 export interface WebToolProfileInfo {
   id: string;

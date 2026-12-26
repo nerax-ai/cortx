@@ -1,5 +1,5 @@
-import type { AgentLifecycleContribution, ToolResult } from '@cortx/sdk';
-import { snapshotAgentData } from '@cortx/sdk';
+import type { AgentLifecycleContribution, ToolResult } from '@cortx-ai/sdk';
+import { snapshotAgentData } from '@cortx-ai/sdk';
 import type { EffectScope } from '@nerax-ai/plugin';
 import { withInstalledHook, installedAuthorizationRevision, type InstalledHookReference, type InstalledAgentPlugin } from './agent-plugin-registry.js';
 import {

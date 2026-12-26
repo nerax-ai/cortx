@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test';
-import type { AgentEvent } from '@cortx/sdk';
+import type { AgentEvent } from '@cortx-ai/sdk';
 import { RemoteRuntimeClient } from '../src/session/remote-runtime-client.js';
 
 const encoder = new TextEncoder();

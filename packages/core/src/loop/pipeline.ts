@@ -1,5 +1,5 @@
-import { snapshotAgentData } from '@cortx/sdk';
-import type { AgentLanguageClient as LanguageClient } from '@cortx/sdk';
+import { snapshotAgentData } from '@cortx-ai/sdk';
+import type { AgentLanguageClient as LanguageClient } from '@cortx-ai/sdk';
 import type {
   AgentDurableRunStore,
   AgentCompaction,
@@ -12,8 +12,8 @@ import type {
   Logger,
   LanguageMessage,
   LanguageToolResultContent,
-} from '@cortx/sdk';
-import { AGENT_RUN_CHECKPOINT_SCHEMA_VERSION as CHECKPOINT_SCHEMA_VERSION } from '@cortx/sdk';
+} from '@cortx-ai/sdk';
+import { AGENT_RUN_CHECKPOINT_SCHEMA_VERSION as CHECKPOINT_SCHEMA_VERSION } from '@cortx-ai/sdk';
 import type { AgentController, CortxConfig } from '../types.js';
 import { emit } from './events.js';
 import { userAbortError } from './errors.js';

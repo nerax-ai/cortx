@@ -1,4 +1,4 @@
-import type { PortableArtifact } from '@cortx/sdk';
+import type { PortableArtifact } from '@cortx-ai/sdk';
 import { readFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { isNodeError, writeAtomicJson } from '../durable/files.js';

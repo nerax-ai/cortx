@@ -1,7 +1,7 @@
 import { useTranslation } from '../../locales/locale';
 import { useState } from 'react';
 import { usePanelAction } from '../orchestration/use-panel-action';
-import type { OrchestrationController, OrchestrationControllerSnapshot } from '@cortx/client';
+import type { OrchestrationController, OrchestrationControllerSnapshot } from '@cortx-ai/client';
 
 export function WorkflowEditor({ controller, snapshot, projectId, sessionId }: { controller: OrchestrationController; snapshot: OrchestrationControllerSnapshot; projectId: string; sessionId: string }) {
   const t = useTranslation();

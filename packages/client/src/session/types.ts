@@ -42,7 +42,7 @@ export interface TokenUsage {
   reasoningTokens?: number;
 }
 
-export type ContextUsageState = import('@cortx/sdk').ContextUsageFacts;
+export type ContextUsageState = import('@cortx-ai/sdk').ContextUsageFacts;
 
 /** Summary of a sub-agent session. */
 export interface AgentSessionSummary {
@@ -79,14 +79,14 @@ export interface PendingQuestion {
   origin?: { runId: number; runtimeIncarnation: string; createdAt: number };
   toolCallId: string;
   question: string;
-  kind?: import('@cortx/sdk').RuntimeUserRequestKind;
+  kind?: import('@cortx-ai/sdk').RuntimeUserRequestKind;
   allowedResponses?: string[];
-  context?: import('@cortx/sdk').RuntimeUserRequestContext;
+  context?: import('@cortx-ai/sdk').RuntimeUserRequestContext;
 }
 
 /** The UI-agnostic state object held by AgentStore. */
 export interface AgentState {
-  pendingRequests?: import('@cortx/sdk').InteractionRequest[];
+  pendingRequests?: import('@cortx-ai/sdk').InteractionRequest[];
   /** Unique session identifier. */
   sessionId: string;
   /** Accumulated turns plus the current streaming text and thinking. */
@@ -172,7 +172,7 @@ export type SerializedActivityEntry =
 
 /** Serializable form of AgentState where Maps become Records. */
 export interface SerializedAgentState {
-  pendingRequests?: import('@cortx/sdk').InteractionRequest[];
+  pendingRequests?: import('@cortx-ai/sdk').InteractionRequest[];
   sessionId: string;
   messages: {
     turns: TurnEntry[];

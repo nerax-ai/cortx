@@ -7,14 +7,14 @@ import {
   type PortableQueryEnvelope,
   type PortableResourceReference,
   type PortableProjectSession,
-} from '@cortx/sdk/envelopes';
+} from '@cortx-ai/sdk/envelopes';
 import type {
   PortableAgentActionCatalog,
   PortableChildDelegation,
   PortableChildSessionBudget,
   PortableChildSessionCreationResult,
   PortableSessionContextSnapshot,
-} from '@cortx/sdk/agents';
+} from '@cortx-ai/sdk/agents';
 import type { PortableTransport } from '../transport/index.js';
 import { immutable } from '../shared/immutable.js';
 import { stableJson } from '../shared/stable-json.js';

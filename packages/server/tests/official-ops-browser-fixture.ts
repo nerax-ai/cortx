@@ -4,8 +4,8 @@ import { createHash } from 'node:crypto';
 import { isAbsolute, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import type { DeclarativePlugin } from '@nerax-ai/plugin';
-import type { ProjectDomain } from '@cortx/runtime';
-import type { CortxContributionConfig } from '@cortx/sdk';
+import type { ProjectDomain } from '@cortx-ai/runtime';
+import type { CortxContributionConfig } from '@cortx-ai/sdk';
 import { authorizeWebExtensionAssets } from '../src/web-extension-host';
 
 /** Consume the independently installed official author, never its source checkout. */

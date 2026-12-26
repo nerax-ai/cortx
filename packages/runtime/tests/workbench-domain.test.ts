@@ -9,7 +9,7 @@ import type {
   RuntimeAgentEventEnvelope,
   WorkspaceCapabilityProvider,
   WorkspaceProviderAdvertisement,
-} from '@cortx/sdk';
+} from '@cortx-ai/sdk';
 import {
   ACTION_CAPABILITIES,
   CortxHostScope,

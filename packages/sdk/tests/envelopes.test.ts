@@ -56,7 +56,7 @@ describe('portable SDK envelopes', () => {
       .map((file) => readFileSync(join(root, file), 'utf8'))
       .join('\n');
 
-    expect(source).not.toMatch(/@cortx\/(runtime|server)/);
+    expect(source).not.toMatch(/@cortx-ai\/(runtime|server)/);
     expect(source).not.toMatch(/from ['"]react['"]|react-dom/);
   });
 });

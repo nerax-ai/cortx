@@ -1,6 +1,12 @@
 {
   "license": "MIT",
-  "name": "@cortx/core",
+  "name": "@cortx-ai/core",
+  "description": "Headless agent loop and sessions without a UI or server.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nerax-ai/cortx.git",
+    "directory": "packages/core"
+  },
   "version": "0.2.0",
   "type": "module",
   "main": "./dist/index.js",
@@ -22,7 +28,7 @@
   },
   "dependencies": {
     "ajv": "8.20.0",
-    "@cortx/sdk": "workspace:*",
+    "@cortx-ai/sdk": "workspace:*",
     "@synax-ai/sdk": "^0.2.0"
   },
   "devDependencies": {
